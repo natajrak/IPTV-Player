@@ -2969,6 +2969,7 @@ playerOverlay.addEventListener("touchmove", e => {
   if (!_swipeHandled) {
     if (Math.abs(dx) < 10 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
     _swipeHandled = true;
+    cancelSideTap();
     showSeekOnlyUI({
       hold: true
     });
@@ -2986,6 +2987,7 @@ playerOverlay.addEventListener("touchmove", e => {
   passive: false
 });
 function endSwipe() {
+  _lastTouchEndAt = Date.now();
   _swipeStart = null;
   if (!_swipeHandled) {
     showPlayerUI();
@@ -3001,11 +3003,61 @@ playerOverlay.addEventListener("touchend", endSwipe, {
 playerOverlay.addEventListener("touchcancel", endSwipe, {
   passive: true
 });
-playerVideo.addEventListener("click", () => {
+let _lastTouchEndAt = 0;
+const TOUCH_CLICK_MS = 600;
+const DOUBLE_TAP_MS = 300;
+let _sideTap = null;
+function flushSideTap() {
+  if (!_sideTap) return;
+  clearTimeout(_sideTap.timer);
+  const action = _sideTap.action;
+  _sideTap = null;
+  if (action) action();
+}
+function cancelSideTap() {
+  if (_sideTap) clearTimeout(_sideTap.timer);
+  _sideTap = null;
+}
+function tapZone(clientX) {
+  const rect = playerVideo.getBoundingClientRect();
+  if (!(rect.width > 0)) return 0;
+  const x = (clientX - rect.left) / rect.width;
+  return x < 1 / 3 ? -1 : x > 2 / 3 ? 1 : 0;
+}
+function handleSideTap(zone, singleAction) {
+  const now = Date.now();
+  if (_sideTap && _sideTap.zone === zone && now - _sideTap.at < DOUBLE_TAP_MS) {
+    clearTimeout(_sideTap.timer);
+    _sideTap = {
+      zone,
+      at: now,
+      action: null,
+      timer: null
+    };
+    seekBySeconds(zone * seekStepSeconds());
+    return;
+  }
+  flushSideTap();
+  _sideTap = {
+    zone,
+    at: now,
+    action: singleAction,
+    timer: setTimeout(flushSideTap, DOUBLE_TAP_MS)
+  };
+}
+playerVideo.addEventListener("click", e => {
   if (_swipeHandled) {
     _swipeHandled = false;
     return;
   }
+  const zone = Date.now() - _lastTouchEndAt < TOUCH_CLICK_MS ? tapZone(e.clientX) : 0;
+  if (zone) {
+    const revealed = _tapRevealedUI;
+    _tapRevealedUI = false;
+    handleSideTap(zone, revealed ? null : togglePlayPause);
+    return;
+  }
+  flushSideTap();
   if (_tapRevealedUI) {
     _tapRevealedUI = false;
     return;
@@ -3490,6 +3542,7 @@ function closePlayer() {
     restoreFocus: false
   });
   clearTimeout(idleTimer);
+  cancelSideTap();
   mouseOverPlayerControls = false;
   document.body.style.overflow = "";
   crossSeasonQueue = [];

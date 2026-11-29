@@ -1,4 +1,4 @@
-const CACHE_NAME = "bkl-play-v96";
+const CACHE_NAME = "bkl-play-v97";
 const PLAYLIST_CACHE = "bkl-playlists-v1";
 const APP_SHELL = [
   "./",

@@ -1171,6 +1171,8 @@ body.ptr-settling #ptr {
   height: 100%;
   max-height: 100vh;
   object-fit: contain;
+  /* กัน double-tap zoom ของ browser มือถือ — double tap ฝั่งซ้าย/ขวาใช้ seek */
+  touch-action: manipulation;
 }
 
 /* Player loading spinner */

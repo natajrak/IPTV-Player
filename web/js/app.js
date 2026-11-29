@@ -3909,6 +3909,7 @@ playerOverlay.addEventListener(
     if (!_swipeHandled) {
       if (Math.abs(dx) < 10 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
       _swipeHandled = true;
+      cancelSideTap();
       showSeekOnlyUI({ hold: true });
       _swipeWasPlaying = !playerVideo.paused;
       if (_swipeWasPlaying) playerVideo.pause();
@@ -3937,6 +3938,7 @@ playerOverlay.addEventListener(
  * - swipe → ซ่อนภาพตัวอย่าง, seekbar ค้างไว้สักพักแล้วหายเอง, เล่นต่อถ้าเดิมเล่นอยู่
  */
 function endSwipe() {
+  _lastTouchEndAt = Date.now();
   _swipeStart = null;
   if (!_swipeHandled) {
     showPlayerUI();
@@ -3949,12 +3951,71 @@ function endSwipe() {
 playerOverlay.addEventListener("touchend", endSwipe, { passive: true });
 playerOverlay.addEventListener("touchcancel", endSwipe, { passive: true });
 
+/** เวลายกนิ้วล่าสุด — click ที่ตามมาหลัง touchend ภายใน TOUCH_CLICK_MS นับเป็นการแตะจอ (ไม่ใช่เมาส์) */
+let _lastTouchEndAt = 0;
+const TOUCH_CLICK_MS = 600;
+/** ช่วงเวลาระหว่างแตะที่นับเป็น double tap (และแตะรัวต่อเพื่อ seek เพิ่ม) */
+const DOUBLE_TAP_MS = 300;
+/**
+ * แตะที่ฝั่งซ้าย/ขวา 1/3 ของจอ: { zone: -1|1, at, action } — action = สิ่งที่แตะเดียวจะทำ (รอดูว่ามีแตะที่สองไหม)
+ * แตะที่สองในฝั่งเดียวกันภายใน DOUBLE_TAP_MS → seek ย้อน/ข้ามตาม seekStepSeconds() และแตะรัวต่อ seek เพิ่ม
+ */
+let _sideTap = null;
+
+function flushSideTap() {
+  if (!_sideTap) return;
+  clearTimeout(_sideTap.timer);
+  const action = _sideTap.action;
+  _sideTap = null;
+  if (action) action();
+}
+
+function cancelSideTap() {
+  if (_sideTap) clearTimeout(_sideTap.timer);
+  _sideTap = null;
+}
+
+function tapZone(clientX) {
+  const rect = playerVideo.getBoundingClientRect();
+  if (!(rect.width > 0)) return 0;
+  const x = (clientX - rect.left) / rect.width;
+  return x < 1 / 3 ? -1 : x > 2 / 3 ? 1 : 0;
+}
+
+/** @param {() => void | null} singleAction สิ่งที่ต้องทำถ้าเป็นแตะเดียว */
+function handleSideTap(zone, singleAction) {
+  const now = Date.now();
+  if (_sideTap && _sideTap.zone === zone && now - _sideTap.at < DOUBLE_TAP_MS) {
+    clearTimeout(_sideTap.timer);
+    _sideTap = { zone, at: now, action: null, timer: null };
+    seekBySeconds(zone * seekStepSeconds());
+    return;
+  }
+  flushSideTap();
+  _sideTap = {
+    zone,
+    at: now,
+    action: singleAction,
+    timer: setTimeout(flushSideTap, DOUBLE_TAP_MS),
+  };
+}
+
 // Click on video toggles play/pause (ยกเว้นหลัง swipe / แตะเพื่อเรียกแถบควบคุม)
-playerVideo.addEventListener("click", () => {
+// แตะจอ (touch) ฝั่งซ้าย/ขวา → รอแยก single / double tap ก่อน (handleSideTap)
+playerVideo.addEventListener("click", (e) => {
   if (_swipeHandled) {
     _swipeHandled = false;
     return;
   }
+  const zone =
+    Date.now() - _lastTouchEndAt < TOUCH_CLICK_MS ? tapZone(e.clientX) : 0;
+  if (zone) {
+    const revealed = _tapRevealedUI;
+    _tapRevealedUI = false;
+    handleSideTap(zone, revealed ? null : togglePlayPause);
+    return;
+  }
+  flushSideTap();
   if (_tapRevealedUI) {
     _tapRevealedUI = false;
     return;
@@ -4569,6 +4630,7 @@ function closePlayer() {
   hideSeekOnlyUI();
   resetSkipSegments({ restoreFocus: false });
   clearTimeout(idleTimer);
+  cancelSideTap();
   mouseOverPlayerControls = false;
   document.body.style.overflow = "";
   crossSeasonQueue = [];
