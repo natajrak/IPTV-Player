@@ -3937,10 +3937,13 @@ playerOverlay.addEventListener(
  * - ไม่ใช่ swipe (แตะ) → เรียกแถบควบคุม
  * - swipe → ซ่อนภาพตัวอย่าง, seekbar ค้างไว้สักพักแล้วหายเอง, เล่นต่อถ้าเดิมเล่นอยู่
  */
-function endSwipe() {
+function endSwipe(e) {
   _lastTouchEndAt = Date.now();
   _swipeStart = null;
   if (!_swipeHandled) {
+    /** แตะบน video ฝั่งซ้าย/ขวา → ยังไม่เรียกแถบ รอ handleSideTap ตัดสินว่าแตะเดียว (เรียกแถบ) หรือ double tap (seek เงียบๆ) */
+    const touch = e && e.type === "touchend" && e.changedTouches && e.changedTouches[0];
+    if (touch && e.target === playerVideo && tapZone(touch.clientX)) return;
     showPlayerUI();
     return;
   }
@@ -4012,7 +4015,10 @@ playerVideo.addEventListener("click", (e) => {
   if (zone) {
     const revealed = _tapRevealedUI;
     _tapRevealedUI = false;
-    handleSideTap(zone, revealed ? null : togglePlayPause);
+    handleSideTap(zone, () => {
+      showPlayerUI();
+      if (!revealed) togglePlayPause();
+    });
     return;
   }
   flushSideTap();

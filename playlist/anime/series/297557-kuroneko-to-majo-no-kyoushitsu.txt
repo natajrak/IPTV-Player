@@ -17,7 +17,11 @@
                             "url": "https://app.akuma-stream.com/watch/c22a019b-e71f-4223-ae13-516f61c1f182",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2026-04-12"
+                            "release_date": "2026-04-12",
+                            "skip": {
+                                "source": "audit",
+                                "segments": []
+                            }
                         },
                         {
                             "name": "ตอน 2 - Magic of the Zodiac",
@@ -457,7 +461,22 @@
                             "url": "https://app.akuma-stream.com/watch/dd49a9ba-89af-4e10-bbd8-bf6d88d412a4",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2026-08-30"
+                            "release_date": "2026-08-30",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "mixed-op",
+                                        "start": 0.5,
+                                        "end": 90.1
+                                    },
+                                    {
+                                        "type": "mixed-ed",
+                                        "start": 1315.2,
+                                        "end": 1404
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "ตอน 22 - Aria's Dream",
@@ -465,7 +484,22 @@
                             "url": "https://app.akuma-stream.com/watch/308afb6c-011f-4fd8-a82a-b69abe393297",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2026-09-06"
+                            "release_date": "2026-09-06",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 0.5,
+                                        "end": 90
+                                    },
+                                    {
+                                        "type": "mixed-ed",
+                                        "start": 1156.7,
+                                        "end": 1245.1
+                                    }
+                                ]
+                            }
                         }
                     ]
                 },

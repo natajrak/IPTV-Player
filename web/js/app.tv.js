@@ -2986,10 +2986,12 @@ playerOverlay.addEventListener("touchmove", e => {
 }, {
   passive: false
 });
-function endSwipe() {
+function endSwipe(e) {
   _lastTouchEndAt = Date.now();
   _swipeStart = null;
   if (!_swipeHandled) {
+    const touch = e && e.type === "touchend" && e.changedTouches && e.changedTouches[0];
+    if (touch && e.target === playerVideo && tapZone(touch.clientX)) return;
     showPlayerUI();
     return;
   }
@@ -3054,7 +3056,10 @@ playerVideo.addEventListener("click", e => {
   if (zone) {
     const revealed = _tapRevealedUI;
     _tapRevealedUI = false;
-    handleSideTap(zone, revealed ? null : togglePlayPause);
+    handleSideTap(zone, () => {
+      showPlayerUI();
+      if (!revealed) togglePlayPause();
+    });
     return;
   }
   flushSideTap();
