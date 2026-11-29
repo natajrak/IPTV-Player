@@ -17,7 +17,22 @@
                             "url": "https://app.akuma-stream.com/watch/c7a98c3f-18e5-41cb-8670-b279e389d5b6",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2026-11-06"
+                            "release_date": "2026-11-06",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 101.1,
+                                        "end": 190.4
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1315.1,
+                                        "end": 1404.9
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "ตอน 2 - Transformation",
@@ -25,7 +40,22 @@
                             "url": "https://app.akuma-stream.com/watch/e28a917c-7686-44d0-8fa3-2fd854d1bb90",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2026-11-06"
+                            "release_date": "2026-11-06",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 130.2,
+                                        "end": 219.5
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1315.2,
+                                        "end": 1405.1
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "ตอน 3 - Awakening",
@@ -33,7 +63,27 @@
                             "url": "https://app.akuma-stream.com/watch/22cfed19-4b6c-4e67-9078-53972caa27b0",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2026-11-13"
+                            "release_date": "2026-11-13",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 64.2,
+                                        "end": 153.5
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1318.3,
+                                        "end": 1408.3
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1423.6,
+                                        "end": 1489.1
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "ตอน 4 - Suspicion",
@@ -41,7 +91,27 @@
                             "url": "https://app.akuma-stream.com/watch/afad82cf-eba0-44a1-b39c-5da06e82d325",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2026-11-20"
+                            "release_date": "2026-11-20",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 34.3,
+                                        "end": 123.5
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1318.2,
+                                        "end": 1407.9
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1423.4,
+                                        "end": 1491
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "ตอน 5 - Devil",
@@ -49,7 +119,22 @@
                             "url": "https://app.akuma-stream.com/watch/271e191d-d8f5-4041-9bbc-cf7026c53c64",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2026-11-27"
+                            "release_date": "2026-11-27",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 66.5,
+                                        "end": 158.2
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1314.8,
+                                        "end": 1405.2
+                                    }
+                                ]
+                            }
                         }
                     ]
                 },
@@ -148,7 +233,27 @@
                             "url": "https://app.akuma-stream.com/watch/c834f6e5-6e9c-4ef8-80aa-81f844836916",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2026-11-20"
+                            "release_date": "2026-11-20",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 34.3,
+                                        "end": 123.5
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1318.2,
+                                        "end": 1407.9
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1423.3,
+                                        "end": 1491
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "Ep. 5 - Devil",
@@ -156,7 +261,27 @@
                             "url": "https://app.akuma-stream.com/watch/501c370e-2e21-4f1d-acca-6a8113697c37",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2026-11-27"
+                            "release_date": "2026-11-27",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 69.2,
+                                        "end": 158.5
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1318.2,
+                                        "end": 1408.4
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1423.2,
+                                        "end": 1491
+                                    }
+                                ]
+                            }
                         }
                     ]
                 }
