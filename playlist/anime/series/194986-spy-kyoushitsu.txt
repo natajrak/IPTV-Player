@@ -17,7 +17,11 @@
                             "url": "https://app.akuma-stream.com/watch/90b4b0d4-fe49-44ed-85d2-91dab5e7e33e",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2023-01-05"
+                            "release_date": "2023-01-05",
+                            "skip": {
+                                "source": "audit",
+                                "segments": []
+                            }
                         },
                         {
                             "name": "Ep. 2 - MISSION: Flower Garden II",
@@ -25,7 +29,11 @@
                             "url": "https://app.akuma-stream.com/watch/30c89467-b9cf-4545-9d41-166fdcbe7799",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2023-01-12"
+                            "release_date": "2023-01-12",
+                            "skip": {
+                                "source": "audit",
+                                "segments": []
+                            }
                         },
                         {
                             "name": "Ep. 3 - MISSION: Flower Garden III",
@@ -33,7 +41,11 @@
                             "url": "https://app.akuma-stream.com/watch/024b207c-0166-4542-97ba-f15181e20f19",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2023-01-19"
+                            "release_date": "2023-01-19",
+                            "skip": {
+                                "source": "audit",
+                                "segments": []
+                            }
                         },
                         {
                             "name": "Ep. 4 - FILE: Fool Erna",
@@ -48,7 +60,17 @@
                             "url": "https://app.akuma-stream.com/watch/81552eee-228b-4419-9205-46c616e1f9ac",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2023-02-02"
+                            "release_date": "2023-02-02",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 0.5,
+                                        "end": 91.5
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "Ep. 6 - FILE: Pandemonium Sybilla",
@@ -56,7 +78,17 @@
                             "url": "https://app.akuma-stream.com/watch/ed3369aa-e7b8-4e53-8356-9ba86ee26b5b",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2023-02-09"
+                            "release_date": "2023-02-09",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 141.9,
+                                        "end": 231.5
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "Ep. 7 - FILE: Meadow Sara",
@@ -64,7 +96,17 @@
                             "url": "https://app.akuma-stream.com/watch/26a1c280-58e9-4a7f-acfc-adf3bc9aff59",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2023-02-16"
+                            "release_date": "2023-02-16",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 85,
+                                        "end": 174.5
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "Ep. 8 - MISSION: Daughter Dearest I",
@@ -72,7 +114,22 @@
                             "url": "https://app.akuma-stream.com/watch/ba408ccc-da19-4581-a716-81878dca99dc",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2023-03-02"
+                            "release_date": "2023-03-02",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 169.5,
+                                        "end": 258.5
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1330.2,
+                                        "end": 1420
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "Ep. 9 - MISSION: Daughter Dearest II",
@@ -80,7 +137,22 @@
                             "url": "https://app.akuma-stream.com/watch/7ac636a8-da2e-40ad-b683-7eb12334f457",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2023-03-09"
+                            "release_date": "2023-03-09",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 47.3,
+                                        "end": 139.3
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1330.2,
+                                        "end": 1420
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "Ep. 10 - MISSION: Daughter Dearest III",
@@ -88,7 +160,22 @@
                             "url": "https://app.akuma-stream.com/watch/b99ad2fd-bed6-456d-9b04-1933d74bf906",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2023-03-16"
+                            "release_date": "2023-03-16",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 225.7,
+                                        "end": 316.5
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1330.2,
+                                        "end": 1420
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "Ep. 11 - MISSION: Daughter Dearest IV",
@@ -96,7 +183,17 @@
                             "url": "https://app.akuma-stream.com/watch/be48c9e0-9a66-4776-bbba-0aa3f4fc7097",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2023-03-23"
+                            "release_date": "2023-03-23",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "ed",
+                                        "start": 1108.2,
+                                        "end": 1199.1
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "Ep. 12 - FILE: Daughter Dearest Grete",
@@ -104,7 +201,11 @@
                             "url": "https://app.akuma-stream.com/watch/4eaee330-de4f-4797-a994-4eec93c682ab",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2023-03-30"
+                            "release_date": "2023-03-30",
+                            "skip": {
+                                "source": "audit",
+                                "segments": []
+                            }
                         },
                         {
                             "name": "Ep. 13 - MISSION: Forgetter I",
@@ -112,7 +213,17 @@
                             "url": "https://app.akuma-stream.com/watch/afb6fec7-607a-4641-b561-83c022383242",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2023-07-13"
+                            "release_date": "2023-07-13",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "ed",
+                                        "start": 1275.3,
+                                        "end": 1364.8
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "Ep. 14 - MISSION: Forgetter II",
@@ -120,7 +231,22 @@
                             "url": "https://app.akuma-stream.com/watch/c87763ed-717d-4689-95c9-43479eb41c12",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2023-07-20"
+                            "release_date": "2023-07-20",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 64.2,
+                                        "end": 154
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1346.3,
+                                        "end": 1420
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "Ep. 15 - MISSION: Forgetter III",
@@ -128,7 +254,17 @@
                             "url": "https://app.akuma-stream.com/watch/1c09dd44-e545-4258-9681-7092f10c8cd8",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2023-07-27"
+                            "release_date": "2023-07-27",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "ed",
+                                        "start": 1340.4,
+                                        "end": 1420
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "Ep. 16 - MISSION: Forgetter IV",
@@ -136,7 +272,11 @@
                             "url": "https://app.akuma-stream.com/watch/2bc0d408-7039-4f90-b201-71c596b9f95f",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2023-08-03"
+                            "release_date": "2023-08-03",
+                            "skip": {
+                                "source": "audit",
+                                "segments": []
+                            }
                         },
                         {
                             "name": "Ep. 17 - FILE: Glint",
@@ -144,7 +284,17 @@
                             "url": "https://app.akuma-stream.com/watch/674e09ed-6f71-4954-91c3-7ceec752b557",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2023-08-10"
+                            "release_date": "2023-08-10",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 74.3,
+                                        "end": 163.6
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "Ep. 18 - FILE: Dreamspeaker Thea",
@@ -152,7 +302,17 @@
                             "url": "https://app.akuma-stream.com/watch/df63fc90-6a41-4adf-8266-ac0496ad9d95",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2023-08-17"
+                            "release_date": "2023-08-17",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 66.2,
+                                        "end": 155.5
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "Ep. 19 - FILE: Forgetter Annette",
@@ -160,7 +320,17 @@
                             "url": "https://app.akuma-stream.com/watch/92d96599-60b3-4cd8-9190-642b2d909588",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2023-08-24"
+                            "release_date": "2023-08-24",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 13.2,
+                                        "end": 102.6
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "Ep. 20 - MISSION: Dreamspeaker I",
@@ -168,7 +338,22 @@
                             "url": "https://app.akuma-stream.com/watch/822d5c45-2d68-4f65-a044-ef36ad95e46b",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2023-08-31"
+                            "release_date": "2023-08-31",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 163.3,
+                                        "end": 252.5
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1330.3,
+                                        "end": 1420
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "Ep. 21 - MISSION: Dreamspeaker II",
@@ -176,7 +361,22 @@
                             "url": "https://app.akuma-stream.com/watch/1f90cb92-e017-403d-8789-4453758cdfdc",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2023-09-07"
+                            "release_date": "2023-09-07",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 160.3,
+                                        "end": 249.5
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1330.3,
+                                        "end": 1420
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "Ep. 22 - MISSON: Dreamspeaker III",
@@ -184,7 +384,17 @@
                             "url": "https://app.akuma-stream.com/watch/da9b3cdb-3642-4974-8cef-bc4c78d2a9b3",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2023-09-14"
+                            "release_date": "2023-09-14",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "ed",
+                                        "start": 1330.2,
+                                        "end": 1420
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "Ep. 23 - MISSION: Dreamspeaker IV",
@@ -192,7 +402,11 @@
                             "url": "https://app.akuma-stream.com/watch/a3e406a1-ba5c-4c7a-82df-919a0953c427",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2023-09-21"
+                            "release_date": "2023-09-21",
+                            "skip": {
+                                "source": "audit",
+                                "segments": []
+                            }
                         },
                         {
                             "name": "Ep. 24 - FILE: Flower Garden Lily",
@@ -200,7 +414,11 @@
                             "url": "https://app.akuma-stream.com/watch/5839f165-4cb1-4382-96f5-099e2d8d968b",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2023-09-28"
+                            "release_date": "2023-09-28",
+                            "skip": {
+                                "source": "audit",
+                                "segments": []
+                            }
                         }
                     ],
                     "status": "completed"
