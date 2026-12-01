@@ -150,7 +150,22 @@
                             "url": "https://app.akuma-stream.com/watch/5d547203-27b3-407b-afe3-ad35a2ca455f",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2025-11-15"
+                            "release_date": "2025-11-15",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 95.3,
+                                        "end": 184.5
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1330.2,
+                                        "end": 1419.8
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "ตอน 8 - Hey! 5%?! Seriously?!",
@@ -158,7 +173,22 @@
                             "url": "https://app.akuma-stream.com/watch/1f8ec862-d75b-47a3-94c6-4013cbb04b42",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2025-11-22"
+                            "release_date": "2025-11-22",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 109.3,
+                                        "end": 198.5
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1330.2,
+                                        "end": 1420
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "ตอน 9 - The Masses Have Rioted!",
@@ -166,7 +196,22 @@
                             "url": "https://app.akuma-stream.com/watch/58ab7faf-e85f-4fbe-bc44-3a082757f6b1",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2025-11-29"
+                            "release_date": "2025-11-29",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 108.3,
+                                        "end": 197.5
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1330.2,
+                                        "end": 1420
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "ตอน 10 - Who Are You?",
@@ -174,7 +219,17 @@
                             "url": "https://app.akuma-stream.com/watch/98c6fc8d-8183-45aa-a808-ec2cec53f09a",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2025-12-06"
+                            "release_date": "2025-12-06",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "ed",
+                                        "start": 1330.2,
+                                        "end": 1419.9
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "ตอน 11 - A Wild Lufas Maphaal And a Wild Devil King Have Appeared at the Same Time!!!",
@@ -182,7 +237,22 @@
                             "url": "https://app.akuma-stream.com/watch/899bd798-d3a5-42b1-ae82-13c245edefc6",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2025-12-13"
+                            "release_date": "2025-12-13",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 0.5,
+                                        "end": 89.6
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1330.1,
+                                        "end": 1419.9
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "ตอน 12 - There Was Something Incredible in My Homeland!",
@@ -197,7 +267,17 @@
                             "url": "https://app.akuma-stream.com/watch/825ed49f-e923-4b0c-9d6f-3b660e97c7db",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2026-10-03"
+                            "release_date": "2026-10-03",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "ed",
+                                        "start": 1330.4,
+                                        "end": 1420
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "ตอน 14 - A Rampant Scorpius Appeared!",
@@ -338,7 +418,22 @@
                             "url": "https://app.akuma-stream.com/watch/0654cea6-36b9-4534-ac04-5df4c2900ddf",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2026-11-14"
+                            "release_date": "2026-11-14",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 164.3,
+                                        "end": 253.5
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1330.3,
+                                        "end": 1420
+                                    }
+                                ]
+                            }
                         }
                     ]
                 },
