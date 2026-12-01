@@ -314,119 +314,369 @@
                             "image": "https://image.tmdb.org/t/p/original/t3UzqD6baWwEkcDw7rz8HML4k1W.jpg",
                             "url": "https://sv2.team-indy.net/video/0pn2W0Ri9H/video.mp4",
                             "referer": "https://indy-anime.net/",
-                            "release_date": "2026-07-03"
+                            "release_date": "2026-07-03",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 64.2,
+                                        "end": 153.5
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1298.7,
+                                        "end": 1389.5
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "Ep. 2 - Menacing Foul Eight-Legged Beast",
                             "image": "https://image.tmdb.org/t/p/original/mibYdWH4QAmdGn17hOChtOE7GsI.jpg",
                             "url": "https://sv2.team-indy.net/video/ctPFaF9I5/video.mp4",
                             "referer": "https://indy-anime.net/",
-                            "release_date": "2026-07-10"
+                            "release_date": "2026-07-10",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 180.2,
+                                        "end": 269.5
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1300.2,
+                                        "end": 1389.5
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "Ep. 3 - The Raid Quest",
                             "image": "https://image.tmdb.org/t/p/original/2y0dlWJPTGXWAb3lazoiRqeflku.jpg",
                             "url": "https://sv2.team-indy.net/video/BEYKcixdXm/video.mp4",
                             "referer": "https://indy-anime.net/",
-                            "release_date": "2026-07-17"
+                            "release_date": "2026-07-17",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 165.3,
+                                        "end": 256.2
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1300.2,
+                                        "end": 1389.5
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "Ep. 4 - Existence Evolution",
                             "image": "https://image.tmdb.org/t/p/original/2BupnkZATb4FeEIDpSK5AFWUaMR.jpg",
                             "url": "https://sv2.team-indy.net/video/yRUUkw8H8F/video.mp4",
                             "referer": "https://indy-anime.net/",
-                            "release_date": "2026-07-24"
+                            "release_date": "2026-07-24",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 147.2,
+                                        "end": 236.5
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1300.2,
+                                        "end": 1389.5
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "Ep. 5 - Fang of Smoldering Insanity",
                             "image": "https://image.tmdb.org/t/p/original/zwqiGXuZZEMpEtJNYJKQIyw0tAw.jpg",
                             "url": "https://sv2.team-indy.net/video/xPBSJtrAsQ/video.mp4",
                             "referer": "https://indy-anime.net/",
-                            "release_date": "2026-07-31"
+                            "release_date": "2026-07-31",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 61,
+                                        "end": 150.5
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1300.2,
+                                        "end": 1389.5
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "Ep. 6 - Ruche the Pierrot",
                             "image": "https://image.tmdb.org/t/p/original/95NZXAYb2pDKrZmWMTsyVBeOXXK.jpg",
                             "url": "https://sv2.team-indy.net/video/OzclWUstIq/video.mp4",
                             "referer": "https://indy-anime.net/",
-                            "release_date": "2026-08-07"
+                            "release_date": "2026-08-07",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 126.2,
+                                        "end": 215.5
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1300.2,
+                                        "end": 1389.4
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "Ep. 7 - Golden Raana Farming",
                             "image": "https://image.tmdb.org/t/p/original/9kviyiXte0KkL7WNFaGqRY7GjLX.jpg",
                             "url": "https://sv2.team-indy.net/video/KfyQn9P9Y/video.mp4",
                             "referer": "https://indy-anime.net/",
-                            "release_date": "2026-08-14"
+                            "release_date": "2026-08-14",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 183.2,
+                                        "end": 272.5
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1300.2,
+                                        "end": 1389.5
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "Ep. 8 - Wandering",
                             "image": "https://image.tmdb.org/t/p/original/gKqQE0ww8K1Y9lmSefjKRgCpGDX.jpg",
                             "url": "https://sv2.team-indy.net/video/hQqLhPn1Ts/video.mp4",
                             "referer": "https://indy-anime.net/",
-                            "release_date": "2026-08-21"
+                            "release_date": "2026-08-21",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 110.2,
+                                        "end": 199.5
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1300.2,
+                                        "end": 1389.4
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "Ep. 9 - Dreamlord",
                             "image": "https://image.tmdb.org/t/p/original/qq2cc5cOhWBMGdUcbJgE8D2BX0o.jpg",
                             "url": "https://sv2.team-indy.net/video/SuzsssVA1n/video.mp4",
                             "referer": "https://indy-anime.net/",
-                            "release_date": "2026-08-28"
+                            "release_date": "2026-08-28",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "ed",
+                                        "start": 1300.1,
+                                        "end": 1389.4
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "Ep. 10 - Negotiation",
                             "image": "https://image.tmdb.org/t/p/original/eMDDVMpIb5MhNG2bbfqoxOZkMgG.jpg",
                             "url": "https://sv2.team-indy.net/video/Je6JgJ51QU/video.mp4",
                             "referer": "https://indy-anime.net/",
-                            "release_date": "2026-09-04"
+                            "release_date": "2026-09-04",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 120.2,
+                                        "end": 209.5
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1300.2,
+                                        "end": 1389.4
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "Ep. 11 - Inescapable Past",
                             "image": "https://image.tmdb.org/t/p/original/8SApfPGTBto5Isiaxv2bEbHqLOZ.jpg",
                             "url": "https://sv2.team-indy.net/video/qRtIbersWT/video.mp4",
                             "referer": "https://indy-anime.net/",
-                            "release_date": "2026-09-11"
+                            "release_date": "2026-09-11",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 222.3,
+                                        "end": 311.4
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1300.2,
+                                        "end": 1389.5
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "Ep. 12 - Malice the Master Swordsman",
                             "image": "https://image.tmdb.org/t/p/original/r7wrLFD3GMtc3UYYGbaPyrNGNLG.jpg",
                             "url": "https://sv2.team-indy.net/video/T6Ux9axCPQ/video.mp4",
                             "referer": "https://indy-anime.net/",
-                            "release_date": "2026-09-18"
+                            "release_date": "2026-09-18",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 131.2,
+                                        "end": 222.1
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1300.1,
+                                        "end": 1389.4
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "Ep. 13 - Lacoryna, City of Adventurers",
                             "image": "https://image.tmdb.org/t/p/original/7JMkQTaoAD0Z5vRRxQp6cFvJ0J9.jpg",
                             "url": "https://sv2.team-indy.net/video/A2I8XD9KG3/video.mp4",
                             "referer": "https://indy-anime.net/",
-                            "release_date": "2026-09-25"
+                            "release_date": "2026-09-25",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 72.2,
+                                        "end": 161.5
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1299.5,
+                                        "end": 1389.5
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "Ep. 14 - Mythril Giant",
                             "image": "https://image.tmdb.org/t/p/original/kbFu6Nn7j7e5L3dCRYt0PxQErGv.jpg",
                             "url": "https://sv2.team-indy.net/video/inxpqUyOr4/video.mp4",
                             "referer": "https://indy-anime.net/",
-                            "release_date": "2026-10-02"
+                            "release_date": "2026-10-02",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 139.2,
+                                        "end": 228.5
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1300.2,
+                                        "end": 1389.4
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "Ep. 15 - Dreamlord of the Dreamhole",
                             "image": "https://image.tmdb.org/t/p/original/qUn01Nh4lhi3Ew7dvGXq7B3qwVj.jpg",
                             "url": "https://sv2.team-indy.net/video/oec02ZYWbS/video.mp4",
                             "referer": "https://indy-anime.net/",
-                            "release_date": "2026-10-09"
+                            "release_date": "2026-10-09",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 72.2,
+                                        "end": 161.5
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1300.2,
+                                        "end": 1389.4
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "Ep. 16 - No Defense Spared",
                             "image": "https://image.tmdb.org/t/p/original/lvgZ0gOjXItvE4I0UUIw77PWiBi.jpg",
                             "url": "https://sv2.team-indy.net/video/mBbvDYaUt8/video.mp4",
                             "referer": "https://indy-anime.net/",
-                            "release_date": "2026-10-16"
+                            "release_date": "2026-10-16",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 204.2,
+                                        "end": 293.5
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1300.3,
+                                        "end": 1389.6
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "Ep. 17 - Guildmaster Hailenn",
                             "image": "https://image.tmdb.org/t/p/original/4ZRJ4vzEM84QF4BY6p0tHFeQLmp.jpg",
                             "url": "https://sv2.team-indy.net/video/SuIP7AWPmE/video.mp4",
                             "referer": "https://indy-anime.net/",
-                            "release_date": "2026-10-23"
+                            "release_date": "2026-10-23",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 148.2,
+                                        "end": 237.5
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1300.2,
+                                        "end": 1389.5
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "Ep. 18 - Blacksmith Veruga",
@@ -521,7 +771,22 @@
                             "image": "https://image.tmdb.org/t/p/original/hlCHzQ2HI42tm6wn4hxXS2QEUlw.jpg",
                             "url": "https://sv2.team-indy.net/video/A9Lhl723xH/video.mp4",
                             "referer": "https://indy-anime.net/",
-                            "release_date": "2026-11-27"
+                            "release_date": "2026-11-27",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 204.2,
+                                        "end": 293.5
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1300.3,
+                                        "end": 1389.5
+                                    }
+                                ]
+                            }
                         }
                     ]
                 }
