@@ -134,7 +134,22 @@
                             "url": "https://app.akuma-stream.com/watch/59c3d91c-b0ba-4c12-b220-075942a86d9f",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2026-11-09"
+                            "release_date": "2026-11-09",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 85.3,
+                                        "end": 175.3
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1304.4,
+                                        "end": 1393.5
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "ตอน 7 - So What's Wrong with Making Friends with a Dragon?",
@@ -142,7 +157,17 @@
                             "url": "https://app.akuma-stream.com/watch/8219da2d-3f5d-4d04-8a22-41bd372645ab",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2026-11-16"
+                            "release_date": "2026-11-16",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 154.3,
+                                        "end": 243.9
+                                    }
+                                ]
+                            }
                         }
                     ]
                 },

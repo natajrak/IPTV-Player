@@ -203,7 +203,22 @@
                             "image": "https://image.tmdb.org/t/p/original/xnUq7ZcOEgvAFnUYzGXFHsidSCz.jpg",
                             "url": "https://sv2.team-indy.net/video/AyekF9lAcO/video.mp4",
                             "referer": "https://indy-anime.net/",
-                            "release_date": "2026-12-04"
+                            "release_date": "2026-12-04",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 57.2,
+                                        "end": 146.5
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1330.2,
+                                        "end": 1420.1
+                                    }
+                                ]
+                            }
                         }
                     ]
                 },
@@ -414,7 +429,22 @@
                             "url": "https://app.akuma-stream.com/watch/d699023d-28ec-47e0-9af4-917a5a657a85",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2026-12-04"
+                            "release_date": "2026-12-04",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 57.3,
+                                        "end": 146.6
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1331,
+                                        "end": 1420
+                                    }
+                                ]
+                            }
                         }
                     ]
                 }

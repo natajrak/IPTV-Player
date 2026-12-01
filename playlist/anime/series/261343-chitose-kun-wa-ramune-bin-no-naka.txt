@@ -720,7 +720,22 @@
                             "url": "https://app.akuma-stream.com/watch/e3fcbc0f-6362-40ce-8365-85e0346743c7",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2026-12-01"
+                            "release_date": "2026-12-01",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 0.5,
+                                        "end": 90
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1325.3,
+                                        "end": 1414.6
+                                    }
+                                ]
+                            }
                         }
                     ]
                 }

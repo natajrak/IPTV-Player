@@ -26415,7 +26415,22 @@
                             "url": "https://app.akuma-stream.com/watch/f11bb687-362e-475e-84cb-75291f6f84d2",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2026-10-03"
+                            "release_date": "2026-10-03",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 48.6,
+                                        "end": 133.5
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1345.2,
+                                        "end": 1424.5
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "ตอน 1216 - บทส่งท้ายสีชาด (รอบสุดท้าย)",
@@ -26423,7 +26438,22 @@
                             "url": "https://app.akuma-stream.com/watch/2673e86d-623b-478d-82b7-7109907aa871",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2026-10-10"
+                            "release_date": "2026-10-10",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 60.6,
+                                        "end": 145.5
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1229.2,
+                                        "end": 1308.5
+                                    }
+                                ]
+                            }
                         }
                     ]
                 }

@@ -1252,7 +1252,22 @@
                             "url": "https://app.akuma-stream.com/watch/1fecbcf8-3bec-46a7-a8a9-7ed4d07afe22",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2026-11-20"
+                            "release_date": "2026-11-20",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 0.5,
+                                        "end": 90.5
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1336.3,
+                                        "end": 1425.6
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "ตอน 57 - Problems Accumulate",
@@ -1260,7 +1275,22 @@
                             "url": "https://app.akuma-stream.com/watch/34151b5b-597c-4a90-806d-82a7fc5c4abc",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2026-11-27"
+                            "release_date": "2026-11-27",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 0.5,
+                                        "end": 90.5
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1336.3,
+                                        "end": 1425.6
+                                    }
+                                ]
+                            }
                         }
                     ]
                 },

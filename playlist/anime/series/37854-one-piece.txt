@@ -21217,7 +21217,11 @@
                             "image": "https://image.tmdb.org/t/p/original/jPMj6CbQ4CbMGnkTZw9KvMg8X0b.jpg",
                             "url": "https://sv2.team-indy.net/video/uyFKxISiR/video.mp4",
                             "referer": "https://indy-anime.net/",
-                            "release_date": "2026-05-24"
+                            "release_date": "2026-05-24",
+                            "skip": {
+                                "source": "audit",
+                                "segments": []
+                            }
                         }
                     ]
                 }

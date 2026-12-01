@@ -133,7 +133,17 @@
                             "url": "https://app.akuma-stream.com/watch/e625f7cb-fab3-4892-80b3-f6042ca2dbf6",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2026-11-09"
+                            "release_date": "2026-11-09",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 88.9,
+                                        "end": 179.6
+                                    }
+                                ]
+                            }
                         }
                     ]
                 },
@@ -318,7 +328,22 @@
                             "image": "https://image.tmdb.org/t/p/original/27NOARPS3I0tLO83WBrvux1uPdX.jpg",
                             "url": "https://sv2.team-indy.net/video/GwP4tI6ww/video.mp4",
                             "referer": "https://indy-anime.net/",
-                            "release_date": "2026-11-30"
+                            "release_date": "2026-11-30",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 122.2,
+                                        "end": 211.5
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1330.2,
+                                        "end": 1420
+                                    }
+                                ]
+                            }
                         }
                     ]
                 }
