@@ -87,7 +87,22 @@
                             "url": "https://app.akuma-stream.com/watch/e2382d56-f7fe-4e7b-87a2-a67ee93c67f2",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2026-10-26"
+                            "release_date": "2026-10-26",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 151.7,
+                                        "end": 241.5
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1330.3,
+                                        "end": 1420
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "ตอน 5 - To Be a Witch",
@@ -95,7 +110,22 @@
                             "url": "https://app.akuma-stream.com/watch/6cade424-fdc2-40e2-a6cc-9b0e93477099",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2026-11-02"
+                            "release_date": "2026-11-02",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 101.3,
+                                        "end": 191.5
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1330.2,
+                                        "end": 1420
+                                    }
+                                ]
+                            }
                         }
                     ]
                 },
