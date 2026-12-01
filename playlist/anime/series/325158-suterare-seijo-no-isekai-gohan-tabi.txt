@@ -220,8 +220,73 @@
                                     }
                                 ]
                             }
+                        },
+                        {
+                            "name": "ตอน 10 - Hyahha! It's Tartar Sauce Time! (For the 2nd Time in 5 Episodes)",
+                            "image": "https://image.tmdb.org/t/p/original/raYtePDy7AKYU9BE3XX5j1qSYjn.jpg",
+                            "url": "https://app.akuma-stream.com/watch/2d9155b4-98b7-4be4-9d1d-e09af382fc8f",
+                            "resolver": "anime-hdzero",
+                            "referer": "https://ahdzero.com/",
+                            "release_date": "2026-09-07",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 33.2,
+                                        "end": 122.5
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1325.2,
+                                        "end": 1414.7
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "name": "ตอน 11 - A Midnight Cuban Sandwich Tastes Like Sin!",
+                            "image": "https://image.tmdb.org/t/p/original/6gvSwU379baBjg0hjih8MnK7CxG.jpg",
+                            "url": "https://app.akuma-stream.com/watch/8fe36a06-3a3f-4eb2-a54f-98e28ad8aac4",
+                            "resolver": "anime-hdzero",
+                            "referer": "https://ahdzero.com/",
+                            "release_date": "2026-09-14",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 54.3,
+                                        "end": 143.5
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1325.2,
+                                        "end": 1414.4
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "name": "ตอน 12 - Otsu-curry-sama! But the Adventure Continues, On and On!",
+                            "image": "https://image.tmdb.org/t/p/original/cJxnZxajbxicA98YEJpl26obadw.jpg",
+                            "url": "https://app.akuma-stream.com/watch/387d42a1-852b-486f-8db6-32fe07079913",
+                            "resolver": "anime-hdzero",
+                            "referer": "https://ahdzero.com/",
+                            "release_date": "2026-09-21",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "ed",
+                                        "start": 1356.4,
+                                        "end": 1417.9
+                                    }
+                                ]
+                            }
                         }
-                    ]
+                    ],
+                    "status": "completed"
                 },
                 {
                     "name": "ซับไทย",
@@ -460,8 +525,6 @@
     "updated_at": "2026-09-21T00:00:00.000Z",
     "season_count": 1,
     "completion": {
-        "status": "incomplete",
-        "season": 1,
-        "track": "th"
+        "status": "completed"
     }
 }
