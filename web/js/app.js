@@ -3775,6 +3775,12 @@ playerVideo.addEventListener("leavepictureinpicture", () =>
 
 /* ===== Auto-hide UI ===== */
 let idleTimer = null;
+/**
+ * เวลายกนิ้วล่าสุด — event เมาส์ (mousemove/click) ที่ตามมาภายใน TOUCH_CLICK_MS
+ * คือ event ที่ browser มือถือจำลองจากการแตะจอ ไม่ใช่เมาส์จริง
+ */
+let _lastTouchEndAt = 0;
+const TOUCH_CLICK_MS = 600;
 /** เมาส์ค้างอยู่บนแถบควบคุม/หัว player → ไม่ auto-hide (นับเฉพาะ mouse — touch แตะแล้ว hover ค้าง) */
 let mouseOverPlayerControls = false;
 
@@ -3837,7 +3843,11 @@ function hideSeekOnlyUI({ fade = false } = {}) {
   playerOverlay.classList.remove("seek-only", "seek-only-out");
 }
 
-playerOverlay.addEventListener("mousemove", showPlayerUI);
+/** เมาส์ขยับ → เรียกแถบควบคุม (ข้าม mousemove จำลองหลังแตะจอ — การแตะจัดการเองใน endSwipe / handleSideTap) */
+playerOverlay.addEventListener("mousemove", () => {
+  if (Date.now() - _lastTouchEndAt < TOUCH_CLICK_MS) return;
+  showPlayerUI();
+});
 ["player-bar", "player-header"].forEach((id) => {
   const el = document.getElementById(id);
   el.addEventListener("pointerenter", (e) => {
@@ -3954,9 +3964,6 @@ function endSwipe(e) {
 playerOverlay.addEventListener("touchend", endSwipe, { passive: true });
 playerOverlay.addEventListener("touchcancel", endSwipe, { passive: true });
 
-/** เวลายกนิ้วล่าสุด — click ที่ตามมาหลัง touchend ภายใน TOUCH_CLICK_MS นับเป็นการแตะจอ (ไม่ใช่เมาส์) */
-let _lastTouchEndAt = 0;
-const TOUCH_CLICK_MS = 600;
 /** ช่วงเวลาระหว่างแตะที่นับเป็น double tap (และแตะรัวต่อเพื่อ seek เพิ่ม) */
 const DOUBLE_TAP_MS = 300;
 /**

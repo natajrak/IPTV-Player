@@ -2884,6 +2884,8 @@ btnPip.addEventListener("click", togglePip);
 playerVideo.addEventListener("enterpictureinpicture", () => btnPip.classList.add("active"));
 playerVideo.addEventListener("leavepictureinpicture", () => btnPip.classList.remove("active"));
 let idleTimer = null;
+let _lastTouchEndAt = 0;
+const TOUCH_CLICK_MS = 600;
 let mouseOverPlayerControls = false;
 function showPlayerUI() {
   hideSeekOnlyUI();
@@ -2923,7 +2925,10 @@ function hideSeekOnlyUI({
   }
   playerOverlay.classList.remove("seek-only", "seek-only-out");
 }
-playerOverlay.addEventListener("mousemove", showPlayerUI);
+playerOverlay.addEventListener("mousemove", () => {
+  if (Date.now() - _lastTouchEndAt < TOUCH_CLICK_MS) return;
+  showPlayerUI();
+});
 ["player-bar", "player-header"].forEach(id => {
   const el = document.getElementById(id);
   el.addEventListener("pointerenter", e => {
@@ -3005,8 +3010,6 @@ playerOverlay.addEventListener("touchend", endSwipe, {
 playerOverlay.addEventListener("touchcancel", endSwipe, {
   passive: true
 });
-let _lastTouchEndAt = 0;
-const TOUCH_CLICK_MS = 600;
 const DOUBLE_TAP_MS = 300;
 let _sideTap = null;
 function flushSideTap() {
