@@ -664,7 +664,22 @@
                             "url": "https://app.akuma-stream.com/watch/df572a64-9f50-4292-93ff-6ad3bdf20bee",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2026-10-18"
+                            "release_date": "2026-10-18",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 145.3,
+                                        "end": 234.6
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1315.3,
+                                        "end": 1404.6
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "ตอน 29 - The End of Vasmarque",
@@ -672,7 +687,22 @@
                             "url": "https://app.akuma-stream.com/watch/ebb1c038-e1c8-4c13-95a4-f34183e4ef6d",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2026-10-26"
+                            "release_date": "2026-10-26",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 46.3,
+                                        "end": 135.6
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1315.3,
+                                        "end": 1404.5
+                                    }
+                                ]
+                            }
                         }
                     ]
                 },
