@@ -300,14 +300,44 @@
                             "image": "https://image.tmdb.org/t/p/original/kbFu6Nn7j7e5L3dCRYt0PxQErGv.jpg",
                             "url": "https://moji.abcdxzy.xyz:8443/vod/Ftx6vli0mt/video.mp4/playlist.m3u8",
                             "referer": "https://animeyour.com/",
-                            "release_date": "2026-10-02"
+                            "release_date": "2026-10-02",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 139.3,
+                                        "end": 228.6
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1300.1,
+                                        "end": 1389.5
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "ตอน 15 - Dreamlord of the Dreamhole",
                             "image": "https://image.tmdb.org/t/p/original/qUn01Nh4lhi3Ew7dvGXq7B3qwVj.jpg",
                             "url": "https://moji.abcdxzy.xyz:8443/vod/rDz8Wc1zwg/video.mp4/playlist.m3u8",
                             "referer": "https://animeyour.com/",
-                            "release_date": "2026-10-09"
+                            "release_date": "2026-10-09",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 72.3,
+                                        "end": 161.5
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1300.3,
+                                        "end": 1389.5
+                                    }
+                                ]
+                            }
                         }
                     ]
                 },
@@ -800,7 +830,22 @@
                             "image": "https://image.tmdb.org/t/p/original/c6MOP5gwJRo16CP5EG2QTmNHWYt.jpg",
                             "url": "https://sv2.team-indy.net/video/YdmHMTXwAc/video.mp4",
                             "referer": "https://indy-anime.net/",
-                            "release_date": "2026-12-04"
+                            "release_date": "2026-12-04",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 83.2,
+                                        "end": 172.5
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1300,
+                                        "end": 1389.5
+                                    }
+                                ]
+                            }
                         }
                     ]
                 }
