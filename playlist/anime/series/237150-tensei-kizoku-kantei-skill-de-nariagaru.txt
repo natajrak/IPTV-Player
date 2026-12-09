@@ -703,6 +703,29 @@
                                     }
                                 ]
                             }
+                        },
+                        {
+                            "name": "ตอน 30 - Fujimiya",
+                            "image": "https://image.tmdb.org/t/p/original/5IMi39jvED2p87HVN59meQZaOt0.jpg",
+                            "url": "https://app.akuma-stream.com/watch/230ad2d9-e697-4df0-8163-1824f3ba1ff2",
+                            "resolver": "anime-hdzero",
+                            "referer": "https://ahdzero.com/",
+                            "release_date": "2026-11-01",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 38.3,
+                                        "end": 130
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1315.3,
+                                        "end": 1404.6
+                                    }
+                                ]
+                            }
                         }
                     ]
                 },
@@ -1411,16 +1434,60 @@
                                     }
                                 ]
                             }
+                        },
+                        {
+                            "name": "Ep. 34 - Two Exceptional Talents",
+                            "image": "https://image.tmdb.org/t/p/original/xktglt8Uzi75efkKTadfElpH7bD.jpg",
+                            "url": "https://moji.abcdxzy.xyz:8443/vod/w1X4Z6BB7a/video.mp4/playlist.m3u8",
+                            "referer": "https://animeyour.com/",
+                            "release_date": "2026-11-29",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 56.4,
+                                        "end": 145.6
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1315.3,
+                                        "end": 1404.6
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "name": "Ep. 35 - Assassin",
+                            "image": "https://image.tmdb.org/t/p/original/aDNRloYE8vSfGJhJpYXD8wo7Xy4.jpg",
+                            "url": "https://moji.abcdxzy.xyz:8443/vod/yqECcNNFGv/video.mp4/playlist.m3u8",
+                            "referer": "https://animeyour.com/",
+                            "release_date": "2026-12-06",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 0.5,
+                                        "end": 89.6
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1315.1,
+                                        "end": 1404.5
+                                    }
+                                ]
+                            }
                         }
                     ]
                 }
             ],
             "release_date": "2024-04-07",
-            "updated_at": "2026-11-22T00:00:00.000Z"
+            "updated_at": "2026-12-06T00:00:00.000Z"
         }
     ],
     "release_date": "2024-04-07",
-    "updated_at": "2026-11-22T00:00:00.000Z",
+    "updated_at": "2026-12-06T00:00:00.000Z",
     "season_count": 1,
     "completion": {
         "status": "incomplete",

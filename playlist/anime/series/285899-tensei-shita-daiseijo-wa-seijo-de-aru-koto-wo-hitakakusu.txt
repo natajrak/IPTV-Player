@@ -54,6 +54,23 @@
                                     }
                                 ]
                             }
+                        },
+                        {
+                            "name": "ตอน 3 - The Saint's State of Being",
+                            "image": "https://image.tmdb.org/t/p/original/p1s6PduYdMArPftWlYVkjN2Z6TY.jpg",
+                            "url": "https://sv2.team-indy.net/video/J7kARMJpzD/video.mp4",
+                            "referer": "https://indy-anime.net/",
+                            "release_date": "2026-10-17",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 148.2,
+                                        "end": 237.5
+                                    }
+                                ]
+                            }
                         }
                     ]
                 },
@@ -279,16 +296,38 @@
                                     }
                                 ]
                             }
+                        },
+                        {
+                            "name": "Ep. 11 - Canopus",
+                            "image": "https://image.tmdb.org/t/p/original/cQwtR2MX8YgFB16BZ4ZNWLaoXEn.jpg",
+                            "url": "https://sv2.team-indy.net/video/lQTXJAKksa/video.mp4",
+                            "referer": "https://indy-anime.net/",
+                            "release_date": "2026-12-12",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 134.2,
+                                        "end": 223.5
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1325.2,
+                                        "end": 1415
+                                    }
+                                ]
+                            }
                         }
                     ]
                 }
             ],
             "release_date": "2026-10-03",
-            "updated_at": "2026-12-05T00:00:00.000Z"
+            "updated_at": "2026-12-12T00:00:00.000Z"
         }
     ],
     "release_date": "2026-10-03",
-    "updated_at": "2026-12-05T00:00:00.000Z",
+    "updated_at": "2026-12-12T00:00:00.000Z",
     "season_count": 1,
     "completion": {
         "status": "incomplete",

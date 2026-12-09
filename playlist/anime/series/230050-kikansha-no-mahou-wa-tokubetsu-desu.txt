@@ -449,16 +449,38 @@
                                     }
                                 ]
                             }
+                        },
+                        {
+                            "name": "Ep. 9 - New Hope",
+                            "image": "https://image.tmdb.org/t/p/original/cg9q0FkLcYNn4IaaWI00ayAVWcD.jpg",
+                            "url": "https://sv2.team-indy.net/video/Nk0vNy4M25/video.mp4",
+                            "referer": "https://indy-anime.net/",
+                            "release_date": "2026-12-03",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 80.2,
+                                        "end": 169.5
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1330.2,
+                                        "end": 1421.2
+                                    }
+                                ]
+                            }
                         }
                     ]
                 }
             ],
             "release_date": "2026-10-08",
-            "updated_at": "2026-11-26T00:00:00.000Z"
+            "updated_at": "2026-12-03T00:00:00.000Z"
         }
     ],
     "release_date": "2023-10-08",
-    "updated_at": "2026-11-26T00:00:00.000Z",
+    "updated_at": "2026-12-03T00:00:00.000Z",
     "season_count": 2,
     "completion": {
         "status": "incomplete",
