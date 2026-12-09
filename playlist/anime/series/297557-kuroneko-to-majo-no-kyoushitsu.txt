@@ -507,7 +507,22 @@
                             "url": "https://app.akuma-stream.com/watch/aae402e2-837f-4c76-86f9-64667e328bc0",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2026-09-13"
+                            "release_date": "2026-09-13",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 0.5,
+                                        "end": 90.1
+                                    },
+                                    {
+                                        "type": "mixed-ed",
+                                        "start": 1140.7,
+                                        "end": 1213.1
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "ตอน 24 - The Forbidden Date",
@@ -515,7 +530,22 @@
                             "url": "https://app.akuma-stream.com/watch/b0da31a1-6dbb-475d-87f0-492b7bd6133b",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2026-09-20"
+                            "release_date": "2026-09-20",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 74.3,
+                                        "end": 163
+                                    },
+                                    {
+                                        "type": "mixed-ed",
+                                        "start": 1336,
+                                        "end": 1420
+                                    }
+                                ]
+                            }
                         }
                     ],
                     "status": "completed"

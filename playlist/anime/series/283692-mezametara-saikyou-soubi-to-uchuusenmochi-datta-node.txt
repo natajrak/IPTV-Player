@@ -192,14 +192,44 @@
                             "image": "https://image.tmdb.org/t/p/original/1kKmDwjDUvHJFX47fwu1H0DJ1R8.jpg",
                             "url": "https://sv2.team-indy.net/video/VJcNy5mqF/video.mp4",
                             "referer": "https://indy-anime.net/",
-                            "release_date": "2026-11-29"
+                            "release_date": "2026-11-29",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 84.2,
+                                        "end": 173.5
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1309.3,
+                                        "end": 1398.5
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "Ep. 10 - My Perfect Maidroid",
                             "image": "https://image.tmdb.org/t/p/original/qGgcj7K49PMBPyJPzCsgjYi8iTX.jpg",
                             "url": "https://sv2.team-indy.net/video/eRyzsLuBt9/video.mp4",
                             "referer": "https://indy-anime.net/",
-                            "release_date": "2026-12-06"
+                            "release_date": "2026-12-06",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 141.2,
+                                        "end": 230.5
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1305.3,
+                                        "end": 1394.5
+                                    }
+                                ]
+                            }
                         }
                     ]
                 }

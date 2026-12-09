@@ -714,14 +714,44 @@
                             "image": "https://image.tmdb.org/t/p/original/nYmW7x8MWtPpODO4Utft4WBYdNB.jpg",
                             "url": "https://sv2.team-indy.net/video/3mbQgRw5JI/video.mp4",
                             "referer": "https://indy-anime.net/",
-                            "release_date": "2026-12-02"
+                            "release_date": "2026-12-02",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 89.2,
+                                        "end": 178.5
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1330.2,
+                                        "end": 1420
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "Ep. 10 - Welcome and Rejection",
                             "image": "https://image.tmdb.org/t/p/original/1D9DT2H1SqBdzXgmEzujHhnkAlJ.jpg",
                             "url": "https://sv2.team-indy.net/video/xDJesitcbS/video.mp4",
                             "referer": "https://indy-anime.net/",
-                            "release_date": "2026-12-09"
+                            "release_date": "2026-12-09",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 125.2,
+                                        "end": 214.5
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1330.2,
+                                        "end": 1419.9
+                                    }
+                                ]
+                            }
                         }
                     ]
                 }

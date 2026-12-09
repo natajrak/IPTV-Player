@@ -21228,14 +21228,34 @@
                             "image": "https://image.tmdb.org/t/p/original/lzgNowa3JOgA4TVkrcaH2eVE2Sv.jpg",
                             "url": "https://sv2.team-indy.net/video/eG4Aq887q1/video.mp4",
                             "referer": "https://indy-anime.net/",
-                            "release_date": "2026-05-31"
+                            "release_date": "2026-05-31",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "ed",
+                                        "start": 1189.8,
+                                        "end": 1280.8
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "ตอน 1165 - A Welcome with Friends' Cups and Intruders Seeking Loki",
                             "image": "https://image.tmdb.org/t/p/original/xWaLwC1HBREnGx82q3aqFWCeXlk.jpg",
                             "url": "https://sv2.team-indy.net/video/g7x8tuLd/video.mp4",
                             "referer": "https://indy-anime.net/",
-                            "release_date": "2026-06-07"
+                            "release_date": "2026-06-07",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "ed",
+                                        "start": 1290.8,
+                                        "end": 1381.8
+                                    }
+                                ]
+                            }
                         }
                     ]
                 }

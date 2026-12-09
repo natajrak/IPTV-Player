@@ -167,14 +167,39 @@
                             "image": "https://image.tmdb.org/t/p/original/ofOl8Tihq82vRocr820v9QVB1Ox.jpg",
                             "url": "https://sv2.team-indy.net/video/gZw2Qy0qhG/video.mp4",
                             "referer": "https://indy-anime.net/",
-                            "release_date": "2026-11-30"
+                            "release_date": "2026-11-30",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 91.2,
+                                        "end": 150.4
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1250.1,
+                                        "end": 1291
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "Ep. 10 - Episode 10",
                             "image": "https://image.tmdb.org/t/p/original/a6IFqBYyGIWdixhLqxykpKLfvta.jpg",
                             "url": "https://sv2.team-indy.net/video/303ituTmXj/video.mp4",
                             "referer": "https://indy-anime.net/",
-                            "release_date": "2026-12-07"
+                            "release_date": "2026-12-07",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 102.1,
+                                        "end": 161.3
+                                    }
+                                ]
+                            }
                         }
                     ]
                 }
