@@ -214,7 +214,22 @@
                             "image": "https://image.tmdb.org/t/p/original/iz7JF6xgL4huS8cK3nKbWXeTyef.jpg",
                             "url": "https://sv2.team-indy.net/video/x3YwtIF1C/video.mp4",
                             "referer": "https://indy-anime.net/",
-                            "release_date": "2026-12-06"
+                            "release_date": "2026-12-06",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 221.2,
+                                        "end": 310.5
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1282.7,
+                                        "end": 1371
+                                    }
+                                ]
+                            }
                         }
                     ]
                 }

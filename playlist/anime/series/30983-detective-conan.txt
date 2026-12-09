@@ -26461,7 +26461,22 @@
                             "url": "https://app.akuma-stream.com/watch/b45832f6-12e1-415d-888c-2e6903fbf180",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2026-10-17"
+                            "release_date": "2026-10-17",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 70.7,
+                                        "end": 155.5
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1318,
+                                        "end": 1397.2
+                                    }
+                                ]
+                            }
                         }
                     ]
                 }

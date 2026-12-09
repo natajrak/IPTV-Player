@@ -441,7 +441,22 @@
                             "url": "https://app.akuma-stream.com/watch/754a4628-e7b5-4c61-8081-91ee4532556e",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2026-11-28"
+                            "release_date": "2026-11-28",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 60.3,
+                                        "end": 149.6
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1330.3,
+                                        "end": 1420
+                                    }
+                                ]
+                            }
                         }
                     ]
                 },
@@ -919,7 +934,22 @@
                             "url": "https://app.akuma-stream.com/watch/96ebea35-ba79-4a0c-b928-8155b2dd3f0a",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2026-12-05"
+                            "release_date": "2026-12-05",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 0.5,
+                                        "end": 89.6
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1330.2,
+                                        "end": 1419.9
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "Ep. 23 - Lufas Maphaahl Appeared!",
@@ -927,7 +957,17 @@
                             "url": "https://app.akuma-stream.com/watch/20418897-848c-49d1-8260-7f5e45619add",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2026-12-12"
+                            "release_date": "2026-12-12",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 129.3,
+                                        "end": 218.6
+                                    }
+                                ]
+                            }
                         }
                     ]
                 }
