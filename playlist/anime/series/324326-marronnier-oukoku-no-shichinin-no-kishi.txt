@@ -232,14 +232,54 @@
                             "image": "https://image.tmdb.org/t/p/original/4KZ4qmdoAeyWnoLQhphPf7MKpO8.jpg",
                             "url": "https://sv2.team-indy.net/video/NJLYB3QJit/video.mp4",
                             "referer": "https://indy-anime.net/",
-                            "release_date": "2026-11-28"
+                            "release_date": "2026-11-28",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 66.3,
+                                        "end": 157.7
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1396.2,
+                                        "end": 1485.5
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1501.2,
+                                        "end": 1580.1
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "ตอน 10 - I Have One Thing to Say",
                             "image": "https://image.tmdb.org/t/p/original/hUkCNInofrY7APYAZfDfOqVpeET.jpg",
                             "url": "https://sv2.team-indy.net/video/c4YX384iRW/video.mp4",
                             "referer": "https://indy-anime.net/",
-                            "release_date": "2026-12-05"
+                            "release_date": "2026-12-05",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 54.2,
+                                        "end": 150.1
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1389.2,
+                                        "end": 1478.5
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1494.1,
+                                        "end": 1569.1
+                                    }
+                                ]
+                            }
                         }
                     ]
                 },
@@ -478,7 +518,27 @@
                             "url": "https://app.akuma-stream.com/watch/5f926dac-a5b8-4a3b-bf04-8b19d93c1b05",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2026-11-28"
+                            "release_date": "2026-11-28",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 66.3,
+                                        "end": 157.6
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1396.2,
+                                        "end": 1485.5
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1501.2,
+                                        "end": 1580.1
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "Ep. 10 - I Have One Thing to Say",
@@ -486,7 +546,27 @@
                             "url": "https://app.akuma-stream.com/watch/207c54b0-e796-476c-a007-92982c6f66ea",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2026-12-05"
+                            "release_date": "2026-12-05",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 66.3,
+                                        "end": 157.6
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1396.2,
+                                        "end": 1485.5
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1501.2,
+                                        "end": 1576.1
+                                    }
+                                ]
+                            }
                         }
                     ]
                 }

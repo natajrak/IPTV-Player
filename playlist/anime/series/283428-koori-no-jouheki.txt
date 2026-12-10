@@ -543,14 +543,44 @@
                             "image": "https://image.tmdb.org/t/p/original/deF09VQqtQ8Pq0DaUFhtllLUMcj.jpg",
                             "url": "https://sv2.team-indy.net/video/GGLSw2DueJ/video.mp4",
                             "referer": "https://indy-anime.net/",
-                            "release_date": "2026-11-26"
+                            "release_date": "2026-11-26",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 96.2,
+                                        "end": 186.1
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1334.7,
+                                        "end": 1424.3
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "ตอน 24 - School Trip",
                             "image": "https://image.tmdb.org/t/p/original/2XVl0JdGCFMta5JaligfNIz4jjv.jpg",
                             "url": "https://sv2.team-indy.net/video/l5gAXP9KDq/video.mp4",
                             "referer": "https://indy-anime.net/",
-                            "release_date": "2026-12-03"
+                            "release_date": "2026-12-03",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 165.2,
+                                        "end": 255.1
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1334.5,
+                                        "end": 1543.2
+                                    }
+                                ]
+                            }
                         }
                     ]
                 }
