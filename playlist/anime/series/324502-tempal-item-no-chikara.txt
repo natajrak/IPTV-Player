@@ -247,7 +247,17 @@
                             "image": "https://image.tmdb.org/t/p/original/eRwpiYKpiK9s4L8kWSzrhbFQmht.jpg",
                             "url": "https://sv2.team-indy.net/video/R8UmCfmG3/video.mp4",
                             "referer": "https://indy-anime.net/",
-                            "release_date": "2026-12-18"
+                            "release_date": "2026-12-18",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 48.2,
+                                        "end": 137.5
+                                    }
+                                ]
+                            }
                         }
                     ],
                     "status": "completed"
@@ -505,7 +515,17 @@
                             "url": "https://app.akuma-stream.com/watch/499836d6-bcdd-4062-aec8-c21fd7ff1373",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2026-12-18"
+                            "release_date": "2026-12-18",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 48.3,
+                                        "end": 137.6
+                                    }
+                                ]
+                            }
                         }
                     ],
                     "status": "completed"

@@ -165,7 +165,27 @@
                             "url": "https://app.akuma-stream.com/watch/df01dee2-a109-4b0a-818c-029afac4d2c6",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2026-12-11"
+                            "release_date": "2026-12-11",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 43.3,
+                                        "end": 132.5
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1318.2,
+                                        "end": 1408.1
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1423.2,
+                                        "end": 1489
+                                    }
+                                ]
+                            }
                         }
                     ]
                 },
@@ -348,7 +368,27 @@
                             "url": "https://app.akuma-stream.com/watch/01b41c40-65bb-4a37-b5b1-fcafdaae0f79",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2026-12-11"
+                            "release_date": "2026-12-11",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 43.3,
+                                        "end": 132.5
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1318.2,
+                                        "end": 1408.2
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1423.2,
+                                        "end": 1489
+                                    }
+                                ]
+                            }
                         }
                     ]
                 }
