@@ -743,7 +743,22 @@
                             "url": "https://app.akuma-stream.com/watch/d7f035e4-5fbd-4b3e-b44a-fb4189e06ac9",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2026-12-08"
+                            "release_date": "2026-12-08",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 0.5,
+                                        "end": 90.2
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1325.3,
+                                        "end": 1414.6
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "Ep. 23 - May the Passion Get Through",
@@ -751,7 +766,22 @@
                             "url": "https://app.akuma-stream.com/watch/067d6374-81ec-405f-ae77-0a4b3188fc40",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2026-12-15"
+                            "release_date": "2026-12-15",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 350.2,
+                                        "end": 441.3
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1325.3,
+                                        "end": 1414.6
+                                    }
+                                ]
+                            }
                         }
                     ]
                 }
