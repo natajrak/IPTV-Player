@@ -71,6 +71,28 @@
                                     }
                                 ]
                             }
+                        },
+                        {
+                            "name": "ตอน 4 - The Fourth Monster Tamer Knight Brigade",
+                            "image": "https://image.tmdb.org/t/p/original/tFBbWONPUVLPLCoG4bQ7KcXFpsv.jpg",
+                            "url": "https://sv2.team-indy.net/video/JSXBxZ7jJL/video.mp4",
+                            "referer": "https://indy-anime.net/",
+                            "release_date": "2026-10-24",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 158.2,
+                                        "end": 247.5
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1325.2,
+                                        "end": 1414.5
+                                    }
+                                ]
+                            }
                         }
                     ]
                 },
@@ -318,16 +340,38 @@
                                     }
                                 ]
                             }
+                        },
+                        {
+                            "name": "Ep. 12 - Fia Makes the Remote Islanders Her Subjects",
+                            "image": "https://image.tmdb.org/t/p/original/pGUL9ZRUoV5M2zLba9Me9z6rboa.jpg",
+                            "url": "https://sv2.team-indy.net/video/ZFTe6mPWm/video.mp4",
+                            "referer": "https://indy-anime.net/",
+                            "release_date": "2026-12-19",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 103.2,
+                                        "end": 192.5
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1325.2,
+                                        "end": 1415
+                                    }
+                                ]
+                            }
                         }
                     ]
                 }
             ],
             "release_date": "2026-10-03",
-            "updated_at": "2026-12-12T00:00:00.000Z"
+            "updated_at": "2026-12-19T00:00:00.000Z"
         }
     ],
     "release_date": "2026-10-03",
-    "updated_at": "2026-12-12T00:00:00.000Z",
+    "updated_at": "2026-12-19T00:00:00.000Z",
     "season_count": 1,
     "completion": {
         "status": "incomplete",
