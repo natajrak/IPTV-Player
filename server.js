@@ -52,6 +52,7 @@ const ALLOWED_SCRIPTS = new Set([
   'fetch-037hd4k.js',
   'fetch-9nung.js',
   'fetch-2499hd.js',
+  'fetch-fullhd24.js',
 ]);
 
 const PLAYLIST_DIRS = {

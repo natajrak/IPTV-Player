@@ -36,6 +36,48 @@ const PRE_WARM_SEGMENT_LIMIT = 40; // ภายใต้ subrequest limit ขอ
 // segment ขนาดหลาย MB ที่ส่งผ่าน worker ถูกตัดกลางทางบ่อย (seek แล้วค้าง) → ให้ browser โหลดตรง
 const DIRECT_HOSTS = /(^|\.)(akuma-cdn(-\d+)?\.xyz|fa-new\d+(-[a-z])?\.top|ani\d+\.top)$/i;
 
+// zmdb.net (fullhd-24): gateway g.zmdb.net เสิร์ฟเฉพาะ playlist (master มี token ในพาธ, playlist ย่อยมี sig+exp)
+// ส่วน segment/init (.bin) gateway ตอบ 403 เสมอ — player ของเว็บย้าย host ไป CDN ตาม playback-routing.json
+// (คนละ cluster ต่อ gw_enc: o1 → lb.cdn-osxpsmd000N.space, o4 → lbN.odyssey-cdn.com เป็นต้น)
+// แล้วตัด gw_enc/sig ทิ้ง — CDN ไม่เช็ค sig แต่บล็อกทุก request ที่มี Origin ไม่ใช่ zmdb.net → ยังต้องผ่าน worker
+const ZMDB_GATEWAY_HOST = /^g\.zmdb\.net$/i;
+const ZMDB_ROUTING_URL = "https://g.zmdb.net/hls/playback-routing.json";
+const ZMDB_MEDIA_PATH = /^\/hls\/[a-f0-9]{24}\/.+\.(bin|m4s|mp4|ts|aac|vtt|key)$/i;
+
+/** host CDN ตัวแรกตาม PATHWAY-PRIORITY ของ playback-routing (TTL 300) — null = หาไม่ได้ ปล่อย URL เดิม */
+async function resolveZmdbCdnHost(gwEnc, headers) {
+  try {
+    const u = new URL(ZMDB_ROUTING_URL);
+    if (gwEnc) u.searchParams.set("gw_enc", gwEnc);
+    const res = await fetch(u.toString(), { headers, cf: { cacheTtl: 300, cacheEverything: true } });
+    if (!res.ok) return null;
+    const routing = await res.json();
+    const clones = new Map((routing["PATHWAY-CLONES"] || []).map((c) => [c.ID, c["URI-REPLACEMENT"]?.HOST]));
+    for (const id of routing["PATHWAY-PRIORITY"] || []) {
+      const host = clones.get(id);
+      if (host) return host;
+    }
+    return null;
+  } catch (_) {
+    return null;
+  }
+}
+
+/** URL ของ segment บน gateway zmdb → URL เดียวกันบน CDN (ไม่ใช่ media หรือไม่มี cdnHost คืนค่าเดิม) */
+function remapZmdbMedia(absUrl, cdnHost) {
+  if (!cdnHost) return absUrl;
+  try {
+    const u = new URL(absUrl);
+    if (!ZMDB_GATEWAY_HOST.test(u.hostname) || !ZMDB_MEDIA_PATH.test(u.pathname)) return absUrl;
+    u.hostname = cdnHost;
+    u.searchParams.delete("gw_enc");
+    u.searchParams.delete("sig");
+    return u.toString();
+  } catch (_) {
+    return absUrl;
+  }
+}
+
 /** JSON response helper สำหรับ resolver endpoints */
 function jsonResponse(body, status = 200, cacheSec = 0) {
   return new Response(JSON.stringify(body), {
@@ -341,12 +383,15 @@ export default {
         const targetParsed = new URL(targetUrl);
         const baseOrigin   = targetParsed.origin;
         const baseDir      = targetUrl.substring(0, targetUrl.lastIndexOf("/") + 1);
+        const zmdbCdnHost  = ZMDB_GATEWAY_HOST.test(targetParsed.hostname)
+          ? await resolveZmdbCdnHost(targetParsed.searchParams.get("gw_enc"), upstreamHeaders)
+          : null;
 
         const toAbs = (uri) => {
-          if (/^https?:\/\//.test(uri))  return uri;
-          if (uri.startsWith("//"))      return "https:" + uri;
-          if (uri.startsWith("/"))       return baseOrigin + uri;
-          return baseDir + uri;
+          if (/^https?:\/\//.test(uri))  return remapZmdbMedia(uri, zmdbCdnHost);
+          if (uri.startsWith("//"))      return remapZmdbMedia("https:" + uri, zmdbCdnHost);
+          if (uri.startsWith("/"))       return remapZmdbMedia(baseOrigin + uri, zmdbCdnHost);
+          return remapZmdbMedia(baseDir + uri, zmdbCdnHost);
         };
         const isDirectHost = (abs) => {
           try { return DIRECT_HOSTS.test(new URL(abs).hostname); } catch (_) { return false; }
@@ -361,8 +406,12 @@ export default {
 
         // เก็บ absolute upstream URLs สำหรับ pre-warm (ยกเว้น direct hosts)
         const upstreamUrls = [];
+        // segment ของ zmdb (4K ~6–10MB/ชิ้น) ไม่ pre-warm: 40 ชิ้นพร้อมกันเกิน memory limit 128MB
+        const isZmdbCdn = (abs) => {
+          try { return !!zmdbCdnHost && new URL(abs).hostname === zmdbCdnHost; } catch (_) { return false; }
+        };
         const collectForWarm = (abs) => {
-          if (!isDirectHost(abs)) upstreamUrls.push(abs);
+          if (!isDirectHost(abs) && !isZmdbCdn(abs)) upstreamUrls.push(abs);
         };
 
         body = body.split("\n").map(line => {
@@ -370,6 +419,9 @@ export default {
           if (!t) return line;
           // Comment-tag lines ที่อาจมี URI="..." (EXT-X-MAP/KEY/MEDIA/I-FRAME-STREAM-INF/SESSION-DATA/SESSION-KEY/PART)
           if (t.startsWith("#")) {
+            // Content steering ให้ client สลับ host ของ segment เองตาม JSON (PATHWAY-CLONES / URI-REPLACEMENT)
+            // แต่ URL ในนี้ถูกห่อเป็น worker URL แล้ว การสลับ host จะชี้ผิดที่ — ตัดทิ้งให้เล่นตาม URL ที่ rewrite ไว้
+            if (t.startsWith("#EXT-X-CONTENT-STEERING:")) return null;
             if (/URI="[^"]+"/.test(t)) {
               return line.replace(/URI="([^"]+)"/g, (_, uri) => {
                 collectForWarm(toAbs(uri));
@@ -381,7 +433,7 @@ export default {
           // Plain URI line (segment or sub-playlist)
           collectForWarm(toAbs(t));
           return rewriteUri(t);
-        }).join("\n");
+        }).filter((line) => line !== null).join("\n");
 
         // Pre-warm: fire-and-forget โหลด segments แรกเข้า CF cache
         // ใช้ ctx.waitUntil เพื่อให้ background tasks ทำงานต่อหลัง response ถูกส่งไปแล้ว
