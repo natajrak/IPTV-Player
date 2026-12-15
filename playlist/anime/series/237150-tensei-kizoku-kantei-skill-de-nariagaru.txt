@@ -733,7 +733,22 @@
                             "url": "https://app.akuma-stream.com/watch/140c352f-983a-41e9-ac84-f89668f6544a",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2026-11-08"
+                            "release_date": "2026-11-08",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 40.3,
+                                        "end": 129.5
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1315.3,
+                                        "end": 1404.6
+                                    }
+                                ]
+                            }
                         }
                     ]
                 },
@@ -1439,6 +1454,11 @@
                                         "type": "op",
                                         "start": 85.2,
                                         "end": 174.6
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1315.3,
+                                        "end": 1404.6
                                     }
                                 ]
                             }

@@ -18,6 +18,11 @@
  *   ค่าที่มี notice นับเป็นเติม/แก้เวลาปกติ; ตอนที่ระบบไม่กล้าเติม (verdict review/missing) แสดงเป็นตอนที่ยังว่างในตารางตามเดิม
  * - ตอนใหม่ที่ report ตรวจไม่ได้ในขณะที่ CF worker ตอบ 429 (quota รายวันหมด) → แยกเฉพาะตอนนั้นไปตรวจหลัง quota reset (00:00 UTC)
  *   ไม่ลองซ้ำถี่ๆ เพราะจะกิน quota ที่ player ใช้เล่น (skip-audit ดึงตรงจากเครื่องได้หลาย host จึงดูจากผล report ไม่เดาจาก URL)
+ * - ตอนที่ report ตรวจไม่ได้เพราะหมดเวลา (error มี "timed out" — ffmpeg/เครือข่ายช้าชั่วคราว) → แยกเฉพาะตอนนั้นไปตรวจซ้ำเอง
+ *   หลัง TIMEOUT_RETRY_DELAY_MS ไม่เกิน MAX_TIMEOUT_RETRIES รอบ (นับที่ job.timeoutRetries) ครบแล้วยังไม่ได้ → แสดงเป็นตรวจไม่ได้ตามเดิม
+ *   quota หมดพร้อมกัน → ใช้ทางรอ quota reset (ไม่นับรอบ timeout เพิ่ม)
+ * - งานรอที่แยกออกมา (job.deferred) ตรวจแค่บางตอน → ผลรวมเข้าผลเดิมของ season แม้เป็นงานตรวจใหม่ (ไม่แทนผลของตอนอื่นที่งานแรกบันทึกไว้)
+ *   งานที่รวม/แทนงาน deferred ยังเป็น deferred เว้นแต่มีงานตรวจใหม่ทั้ง season (recheck ที่ไม่ deferred) รวมอยู่ด้วย
  * - คิว + ประวัติเก็บใน tools/.skip-audit-cache/auto/queue.json — restart server แล้วงานไม่หาย
  * - status() เทียบรายการ ตรวจไม่ได้/ไม่พบ กับไฟล์ปัจจุบัน → ติด resolved เมื่อผู้ใช้จัดการแล้ว (กรอกช่วง / ยืนยันว่าไม่มี)
  * - recheck(file, season) = ผู้ใช้สั่งตรวจใหม่ทั้ง season จาก CMS (ไม่ต้อง fetch): ทุกตอนที่มี URL ยกเว้นตอนที่ผู้ใช้ยืนยันว่า
@@ -41,6 +46,10 @@ const { resolvePlaylistFile } = require('./playlist-io');
 const SKIP_TABS = new Set(['anime-series']);
 const MAX_EPISODES_PER_SEASON = 30;
 const MAX_ATTEMPTS = 3;
+const MAX_TIMEOUT_RETRIES = 2;
+const TIMEOUT_RETRY_DELAY_MS = 30 * 60 * 1000;
+/** ข้อความ error ของตอนที่หมดเวลา เช่น subprocess.TimeoutExpired ของ ffmpeg ("timed out after 600 seconds") */
+const TIMEOUT_ERROR_RE = /timed out/i;
 const HISTORY_SIZE = 20;
 const REPORT_TIMEOUT_MS = 30 * 60 * 1000;
 const REPORT_MS_PER_STATION = 4 * 60 * 1000;
@@ -185,7 +194,8 @@ function createSkipAuto({ root, playlistDirOf }) {
 
   /**
    * บันทึกผลตรวจต่อ season — ตรวจใหม่ / งานปกติที่ครบทั้ง season แทนผลเดิม,
-   * งานปกติบางตอนที่ done รวมเข้าผลเดิม (ไม่มีผลเดิม = ตอนเก่ายังไม่ได้ตรวจ ไม่บันทึก)
+   * งานปกติบางตอนที่ done และงานรอที่แยกจากงานอื่น (deferred — ทุกสถานะ เก็บ status/message ล่าสุด) รวมเข้าผลเดิม
+   * (ไม่มีผลเดิม = ตอนเก่ายังไม่ได้ตรวจ ไม่บันทึก)
    */
   function recordSeason(job) {
     if (job.season == null || (job.status === 'skipped' && !job.recheck)) return;
@@ -193,7 +203,7 @@ function createSkipAuto({ root, playlistDirOf }) {
     const items = pendingItems(job);
     const count = (list) => items.filter((it) => it.list === list).length;
     const prev = rechecked[key];
-    if (job.recheck || coversSeason(job)) {
+    if ((job.recheck && !job.deferred) || coversSeason(job)) {
       rechecked[key] = {
         at: job.finishedAt,
         status: job.status,
@@ -204,14 +214,16 @@ function createSkipAuto({ root, playlistDirOf }) {
         message: job.message || '',
         items,
       };
-    } else if (prev && job.status === 'done') {
+    } else if (prev && (job.status === 'done' || job.deferred)) {
       const merged = [...(prev.items || []).filter((it) => !job.tracks.get(it.track)?.has(it.label)), ...items];
       rechecked[key] = {
         ...prev,
         at: job.finishedAt,
         filled: prev.filled + job.filled.length,
+        fixed: (prev.fixed || 0) + job.fixed.length,
         none: prev.none + job.none.length,
         errors: prev.errors + count('errors'),
+        ...(job.deferred ? { status: job.status, message: job.message || '' } : {}),
         items: prev.items ? merged : undefined,
       };
     } else {
@@ -367,7 +379,7 @@ function createSkipAuto({ root, playlistDirOf }) {
     seq = Number(data.seq) || 0;
     for (const job of (data.queue || []).map(fromStored)) {
       if (!fs.existsSync(job.file)) continue;
-      queue.push({ none: [], fixed: [], recheck: false, ...job, season: storedSeason(job), status: job.status === 'waiting' && job.notBefore ? 'waiting' : 'queued', phase: null });
+      queue.push({ none: [], fixed: [], recheck: false, timeoutRetries: 0, ...job, season: storedSeason(job), status: job.status === 'waiting' && job.notBefore ? 'waiting' : 'queued', phase: null });
     }
     history.push(...(data.history || []).slice(0, HISTORY_SIZE).map((j) => ({ none: [], fixed: [], ...fromStored(j) })));
   }
@@ -428,9 +440,11 @@ function createSkipAuto({ root, playlistDirOf }) {
       fresh,
       old,
       recheck: false,
+      deferred: false,
       status: 'queued',
       phase: null,
       attempts: 0,
+      timeoutRetries: 0,
       message: '',
       filled: [],
       fixed: [],
@@ -481,15 +495,15 @@ function createSkipAuto({ root, playlistDirOf }) {
     job.tracks = tracks;
   }
 
-  /** ตอนใหม่ที่ report ตรวจไม่ได้ (episodes[].error) แยกตาม track */
-  function failedEpisodes(job, report) {
+  /** ตอนใหม่ที่ report ตรวจไม่ได้ (episodes[].error) แยกตาม track — isMatch เลือกเฉพาะ error ที่ต้องการ */
+  function failedEpisodes(job, report, isMatch = () => true) {
     const failed = new Map();
     for (const tr of report.tracks || []) {
       const labels = job.tracks.get(tr.track);
       if (!labels) continue;
       for (const row of tr.episodes || []) {
         const label = row.label || `#${row.idx}`;
-        if (!row.error || !labels.has(label)) continue;
+        if (!row.error || !labels.has(label) || !isMatch(row.error)) continue;
         if (!failed.has(tr.track)) failed.set(tr.track, new Set());
         failed.get(tr.track).add(label);
       }
@@ -497,23 +511,54 @@ function createSkipAuto({ root, playlistDirOf }) {
     return failed;
   }
 
-  /** ย้ายตอนที่ตรวจไม่ได้เพราะ worker quota หมด ไปเป็นงานรอ quota reset (รวมกับงานรอของ season เดียวกัน) */
-  function deferEpisodes(job, failed) {
+  /**
+   * ย้ายตอนที่ตรวจไม่ได้ไปเป็นงานรอ (worker quota หมด → รอ quota reset, หมดเวลา → รอตรวจซ้ำ)
+   * รวมกับงานรอของ season เดียวกัน (1 season มีงานรอได้งานเดียว) — เวลาเริ่มใช้ค่าที่ช้ากว่า (ข้อความของงานรอเปลี่ยนเฉพาะเมื่อเวลาเลื่อนออก),
+   * รอบ timeout ใช้ค่าที่มากกว่า
+   * @param {object} opts
+   * @param {number} opts.notBefore       เวลา (ms) ที่เร็วที่สุดที่จะตรวจซ้ำ
+   * @param {string} opts.reason          สาเหตุ (ขึ้นในข้อความของงาน)
+   * @param {number} opts.timeoutRetries  รอบตรวจซ้ำหลัง timeout ที่งานรอนับถึงแล้ว
+   */
+  function deferEpisodes(job, failed, { notBefore, reason, timeoutRetries }) {
     job.tracks = subtractTracks(job.tracks, failed);
     job.fresh = subtractTracks(job.fresh, failed);
     job.old = subtractTracks(job.old, failed);
     const waiting = queue.find((j) => sameScope(j, job.file, job.season) && j.status === 'waiting');
-    const notBefore = waiting?.notBefore || nextWorkerReset();
-    const message = `CF worker quota หมด (429) — เลื่อนไปตรวจ ${toBangkokTime(notBefore)}`;
+    const at = Math.max(waiting?.notBefore || 0, notBefore);
+    const message = `${reason} — เลื่อนไปตรวจ ${toBangkokTime(at)}`;
     if (waiting) {
       mergeTracks(waiting.fresh, failed);
       waiting.recheck = waiting.recheck || job.recheck;
+      if (at > waiting.notBefore) {
+        waiting.notBefore = at;
+        waiting.message = message;
+      }
+      waiting.timeoutRetries = Math.max(waiting.timeoutRetries || 0, timeoutRetries);
       planJob(waiting);
     } else {
-      queue.push(newJob(job.file, job.season, { fresh: failed, name: job.name, recheck: job.recheck, status: 'waiting', notBefore, message }));
+      queue.push(newJob(job.file, job.season, { fresh: failed, name: job.name, recheck: job.recheck, status: 'waiting', deferred: true, notBefore: at, message, timeoutRetries }));
     }
     log(`waiting ${scopeText(job)} — ${countEpisodes(failed)} ตอน — ${message}`);
-    return `เลื่อน ${countEpisodes(failed)} ตอนที่ตรวจไม่ได้ (CF worker quota หมด) ไปตรวจ ${toBangkokTime(notBefore)}`;
+    return `เลื่อน ${countEpisodes(failed)} ตอนที่ตรวจไม่ได้ไปตรวจ ${toBangkokTime(at)} — ${reason}`;
+  }
+
+  /**
+   * แยกตอนที่ report ตรวจไม่ได้ไปเป็นงานรอ — คืนข้อความของงาน หรือ '' ถ้าไม่มีตอนที่ต้องเลื่อน
+   * quota worker หมด → ทุกตอนที่ตรวจไม่ได้รอ quota reset; ไม่งั้นเฉพาะตอนที่หมดเวลา รอตรวจซ้ำจนครบ MAX_TIMEOUT_RETRIES รอบ
+   */
+  function deferFailures(job, report, quotaExceeded) {
+    const retries = job.timeoutRetries || 0;
+    if (quotaExceeded) {
+      return deferEpisodes(job, failedEpisodes(job, report), { notBefore: nextWorkerReset(), reason: 'CF worker quota หมด (429)', timeoutRetries: retries });
+    }
+    const timedOut = failedEpisodes(job, report, (error) => TIMEOUT_ERROR_RE.test(error));
+    if (!timedOut.size || retries >= MAX_TIMEOUT_RETRIES) return '';
+    return deferEpisodes(job, timedOut, {
+      notBefore: Date.now() + TIMEOUT_RETRY_DELAY_MS,
+      reason: `โหลดสตรีมหมดเวลา (ตรวจซ้ำรอบ ${retries + 1}/${MAX_TIMEOUT_RETRIES})`,
+      timeoutRetries: retries + 1,
+    });
   }
 
   const indexCache = new Map();
@@ -669,7 +714,7 @@ function createSkipAuto({ root, playlistDirOf }) {
       const failed = failedEpisodes(job, report);
       const quotaExceeded = failed.size > 0 && (await workerQuotaExceeded());
       if (job.cancelled) return;
-      if (quotaExceeded) job.message = deferEpisodes(job, failed);
+      job.message = deferFailures(job, report, quotaExceeded) || job.message;
 
       job.phase = 'apply';
       for (const [track, labels] of job.tracks) {
@@ -730,20 +775,26 @@ function createSkipAuto({ root, playlistDirOf }) {
     other.old = subtractTracks(other.old, other.fresh);
     other.applied.unshift(...job.applied);
     other.attempts = Math.max(other.attempts, job.attempts);
+    other.timeoutRetries = Math.max(other.timeoutRetries || 0, job.timeoutRetries || 0);
+    other.deferred = mergedDeferred([other, job]);
     other.recheck = other.recheck || job.recheck;
     planJob(other);
     log(`งาน #${job.id} ${scopeText(job)} — ไฟล์เปลี่ยนระหว่างตรวจ รวมเข้างาน #${other.id}`);
   }
 
+  /** งานที่รวมจากหลายงานยังเป็น deferred หรือไม่ — มีงาน deferred อยู่ และไม่มีงานตรวจใหม่ทั้ง season รวมอยู่ด้วย */
+  const mergedDeferred = (jobs) => jobs.some((j) => j.deferred) && !jobs.some((j) => j.recheck && !j.deferred);
+
   let wakeTimer = null;
 
-  /** งานถัดไปที่ถึงเวลาแล้ว — งานที่รอ quota worker (notBefore) ตั้ง timer ปลุกไว้ */
+  /** งานถัดไปที่ถึงเวลาแล้ว — งานรอ (notBefore: quota worker / ตรวจซ้ำหลัง timeout) ตั้ง timer ปลุกตามงานที่ถึงเวลาเร็วที่สุด */
   function nextReady() {
     const now = Date.now();
     const i = queue.findIndex((j) => !j.notBefore || j.notBefore <= now);
     if (i >= 0) return queue.splice(i, 1)[0];
     const wake = Math.min(...queue.map((j) => j.notBefore));
-    if (Number.isFinite(wake) && !wakeTimer) {
+    if (Number.isFinite(wake)) {
+      clearTimeout(wakeTimer);
       wakeTimer = setTimeout(() => { wakeTimer = null; void pump(); }, Math.max(1000, wake - now));
     }
     return null;
@@ -832,7 +883,13 @@ function createSkipAuto({ root, playlistDirOf }) {
       return;
     }
 
-    const job = newJob(file, season, { fresh: jobFresh, old: jobOld, recheck: recheck || jobReplaced.some((j) => j.recheck) });
+    const job = newJob(file, season, {
+      fresh: jobFresh,
+      old: jobOld,
+      recheck: recheck || jobReplaced.some((j) => j.recheck),
+      deferred: !recheck && mergedDeferred(jobReplaced),
+      timeoutRetries: Math.max(0, ...jobReplaced.map((j) => j.timeoutRetries || 0)),
+    });
     let at = jobReplaced.includes(running) ? 0 : queue.length;
     for (const j of jobReplaced) {
       job.name = job.name || j.name;

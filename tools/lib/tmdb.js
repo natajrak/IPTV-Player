@@ -13,9 +13,10 @@ async function searchTmdbTv(title, apiKey) {
   return data.results?.[0] || null;
 }
 
-async function searchTmdbMovie(title, apiKey) {
+async function searchTmdbMovie(title, apiKey, year = null) {
   const query = encodeURIComponent(cleanTitleForSearch(title));
-  const url = `${TMDB_BASE}/search/movie?query=${query}&language=en-US&api_key=${apiKey}`;
+  const yearParam = year ? `&year=${year}` : '';
+  const url = `${TMDB_BASE}/search/movie?query=${query}&language=en-US${yearParam}&api_key=${apiKey}`;
   const res = await fetch(url);
   if (!res.ok) return null;
   const data = await res.json();
