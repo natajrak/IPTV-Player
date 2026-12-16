@@ -560,7 +560,11 @@
                             "image": "https://image.tmdb.org/t/p/original/oBKfTlatVkzkDM1y1QXMhCkSZVh.jpg",
                             "url": "https://hls.animeindy.com:8443/vid/PtM93WMp9/video.mp4/playlist.m3u8",
                             "referer": "https://indy-anime.net/",
-                            "release_date": "2026-04-12"
+                            "release_date": "2026-04-12",
+                            "skip": {
+                                "source": "audit",
+                                "segments": []
+                            }
                         },
                         {
                             "name": "Ep. 2 - Magic of the Zodiac",

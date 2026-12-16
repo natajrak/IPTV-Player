@@ -1278,7 +1278,17 @@
                             "url": "https://app.akuma-stream.com/watch/8ba3761c-4e1a-4703-9f50-84261cd111ab",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2021-11-28"
+                            "release_date": "2021-11-28",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "mixed-op",
+                                        "start": 14.5,
+                                        "end": 58.7
+                                    }
+                                ]
+                            }
                         }
                     ],
                     "status": "completed"

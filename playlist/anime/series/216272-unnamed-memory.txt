@@ -526,7 +526,11 @@
                             "url": "https://app.akuma-stream.com/watch/0db92720-ff13-45a6-8c12-3b2dda7b9c7c",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2025-03-25"
+                            "release_date": "2025-03-25",
+                            "skip": {
+                                "source": "audit",
+                                "segments": []
+                            }
                         }
                     ],
                     "status": "completed"

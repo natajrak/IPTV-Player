@@ -12133,15 +12133,25 @@
                         {
                             "name": "ตอน 611 - มังกรน้อย! โมโมโนะซูเกะ ปรากฏตัว",
                             "image": "https://image.tmdb.org/t/p/original/17aDnXwUSiqnOmpcZnb8vBC4rwZ.jpg",
-                            "url": "https://hls.animeindy.com:8443/vid/p4glM77A/video.mp4/playlist.m3u8",
-                            "referer": "https://indy-anime.net/",
-                            "release_date": "2013-09-08"
+                            "url": "https://moji.abcdxzy.xyz:8443/vod/jrOez5o4/video.mp4/playlist.m3u8",
+                            "referer": "https://animeyour.com/",
+                            "release_date": "2013-09-08",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 0.5,
+                                        "end": 150.3
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "ตอน 612 - เสี่ยงตายกลางพายุหิมะ กลุ่มหมวกฟางปะทะสาวหิมะ",
                             "image": "https://image.tmdb.org/t/p/original/rLxeG9tYPeHwqPUkPTwoDJls2gZ.jpg",
-                            "url": "https://hls.animeindy.com:8443/vid/H4Lfiewi/video.mp4/playlist.m3u8",
-                            "referer": "https://indy-anime.net/",
+                            "url": "https://moji.abcdxzy.xyz:8443/vod/tEtClsOj/video.mp4/playlist.m3u8",
+                            "referer": "https://animeyour.com/",
                             "release_date": "2013-09-15",
                             "skip": {
                                 "source": "audit",
@@ -12150,11 +12160,6 @@
                                         "type": "op",
                                         "start": 0.5,
                                         "end": 150.3
-                                    },
-                                    {
-                                        "type": "mixed-ed",
-                                        "start": 1321.1,
-                                        "end": 1416.1
                                     }
                                 ]
                             }
@@ -13345,7 +13350,11 @@
                             "image": "https://image.tmdb.org/t/p/original/jPwMcjMHF5LCFpGvqcyueoWS2uF.jpg",
                             "url": "https://hls.animeindy.com:8443/vid/k2h0rsiG/video.mp4/playlist.m3u8",
                             "referer": "https://indy-anime.net/",
-                            "release_date": "2015-07-05"
+                            "release_date": "2015-07-05",
+                            "skip": {
+                                "source": "audit",
+                                "segments": []
+                            }
                         },
                         {
                             "name": "ตอน 701 - ความทรงจำที่แสนเศร้า! ลอว์ เด็กชายจากเมืองสีขาว!",

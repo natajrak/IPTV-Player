@@ -17,7 +17,11 @@
                             "url": "https://app.akuma-stream.com/watch/ef4efe6b-5407-42d0-8662-2f72fad0c1c8",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2021-01-04"
+                            "release_date": "2021-01-04",
+                            "skip": {
+                                "source": "audit",
+                                "segments": []
+                            }
                         },
                         {
                             "name": "ตอน 2 - Suppose a majestic lion showed up to the petting section of a zoo and dozed off?",
@@ -283,38 +287,28 @@
                             "release_date": "2021-01-04",
                             "skip": {
                                 "source": "audit",
-                                "segments": [
-                                    {
-                                        "type": "op",
-                                        "start": 0.5,
-                                        "end": 131.6
-                                    },
-                                    {
-                                        "type": "ed",
-                                        "start": 1120.8,
-                                        "end": 1298.1
-                                    }
-                                ]
+                                "segments": []
                             }
                         },
                         {
                             "name": "Ep. 2 - Suppose a majestic lion showed up to the petting section of a zoo and dozed off?",
                             "image": "https://image.tmdb.org/t/p/original/qt31idaW7zKIVhaHOhZZ67vo1gg.jpg",
-                            "url": "https://hls.animeindy.com:8443/vid/LlSbOgPN/video.mp4/playlist.m3u8",
-                            "referer": "https://indy-anime.net/",
+                            "url": "https://anifume.com/40184/HeqGfsDvUAMpweiw_uVYKjBhjA4OjWLios0I6BE2CM0",
+                            "resolver": "anifume",
+                            "referer": "https://anifume.com/",
                             "release_date": "2021-01-11",
                             "skip": {
                                 "source": "audit",
                                 "segments": [
                                     {
                                         "type": "op",
-                                        "start": 0.5,
-                                        "end": 131.5
+                                        "start": 95.2,
+                                        "end": 184.3
                                     },
                                     {
                                         "type": "ed",
-                                        "start": 1120.8,
-                                        "end": 1298.1
+                                        "start": 1325.2,
+                                        "end": 1415.0
                                     }
                                 ]
                             }

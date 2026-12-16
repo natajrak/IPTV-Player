@@ -248,7 +248,17 @@
                             "image": "https://image.tmdb.org/t/p/original/qSBR5oXqjIs9O1b0pQ2p7QpUiEL.jpg",
                             "url": "https://hls.animeindy.com:8443/vid/zDkY01tz/video.mp4/playlist.m3u8",
                             "referer": "https://indy-anime.net/",
-                            "release_date": "2022-06-22"
+                            "release_date": "2022-06-22",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "ed",
+                                        "start": 1362.2,
+                                        "end": 1420.0
+                                    }
+                                ]
+                            }
                         }
                     ],
                     "status": "completed"

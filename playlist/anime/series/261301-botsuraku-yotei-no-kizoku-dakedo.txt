@@ -510,7 +510,17 @@
                             "image": "https://image.tmdb.org/t/p/original/f7FyWAxuaCLRYry72SvmTFHpzhk.jpg",
                             "url": "https://hls.animeindy.com:8443/vid/vQe30cuaYp/video.mp4/playlist.m3u8",
                             "referer": "https://indy-anime.net/",
-                            "release_date": "2025-03-18"
+                            "release_date": "2025-03-18",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "mixed-ed",
+                                        "start": 1365.5,
+                                        "end": 1401.1
+                                    }
+                                ]
+                            }
                         }
                     ],
                     "status": "completed"

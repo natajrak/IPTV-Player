@@ -58,7 +58,22 @@
                             "url": "https://anifume.com/40217/-HuyunP9YZ9cIyuv_hdsJdSrnLq58wvMsdgt2omlSKU",
                             "resolver": "anifume",
                             "referer": "https://anifume.com/",
-                            "release_date": "2020-10-17"
+                            "release_date": "2020-10-17",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 192.1,
+                                        "end": 281.5
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1263.7,
+                                        "end": 1355.3
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "ตอน 4 - ครรภ์คำสาปต้องกำจัด",

@@ -212,9 +212,24 @@
                         {
                             "name": "ตอน 10 - Julius's Wish",
                             "image": "https://image.tmdb.org/t/p/original/eiwV08ct67Cq6gpga9Fem22C8An.jpg",
-                            "url": "https://sv2.team-indy.net/video/ZNvVzrZKB/video.mp4",
-                            "referer": "https://indy-anime.net/",
-                            "release_date": "2026-09-06"
+                            "url": "https://shy-haze-2452.natajrak-p.workers.dev/?url=https%3A%2F%2Fcdn2.maimeorder.com%2Fhls%2FZitmVll2eXVGSXRFM3RJYlhoem1Ydz09xxxxeHlhMFZLdGphaCtEcjdmMkJTZXcrcHltR1RtUTV4ZmRTeUZwcER2MVUveVd4OTZWRUdBdFQwM3hmcllUUUJ6TQ%3D%3D.txt&referer=https%3A%2F%2Fanimemami.xyz%2F",
+                            "referer": "https://animemami.xyz/",
+                            "release_date": "2026-09-06",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 45.3,
+                                        "end": 134.5
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1252.3,
+                                        "end": 1341.5
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "ตอน 11 - Trapped...",

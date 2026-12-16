@@ -795,7 +795,22 @@
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
                             "release_date": "2026-11-22",
-                            "image": "https://image.tmdb.org/t/p/original/kEiQaaPASMeyfYQJFZ9mgV1bVih.jpg"
+                            "image": "https://image.tmdb.org/t/p/original/kEiQaaPASMeyfYQJFZ9mgV1bVih.jpg",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 318.4,
+                                        "end": 409.1
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1265.2,
+                                        "end": 1354.6
+                                    }
+                                ]
+                            }
                         }
                     ]
                 }

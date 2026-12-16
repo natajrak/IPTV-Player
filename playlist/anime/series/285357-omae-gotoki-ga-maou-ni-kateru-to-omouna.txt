@@ -258,7 +258,17 @@
                             "image": "https://image.tmdb.org/t/p/original/t2HeyeIjoQdP7f6vFHFQT3e7voh.jpg",
                             "url": "https://hls.animeindy.com:8443/vid/gRYn02LMiV/video.mp4/playlist.m3u8",
                             "referer": "https://indy-anime.net/",
-                            "release_date": "2026-03-27"
+                            "release_date": "2026-03-27",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "mixed-op",
+                                        "start": 0.5,
+                                        "end": 47.1
+                                    }
+                                ]
+                            }
                         }
                     ],
                     "status": "completed"
