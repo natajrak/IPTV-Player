@@ -172,9 +172,45 @@ async function resolveAkumaStream(playerUrl, { workerOrigin }) {
   return { stream: wrapped };
 }
 
+/**
+ * zmdb.net (fullhd-24): master URL มี token ในพาธที่หมดอายุภายในวัน (เก็บถาวรไม่ได้)
+ * playlist เก็บ https://zmdb.net/embed?id=N&type=movie + resolver:"zmdb" แล้วขอ master สดตอนเล่น:
+ *   bootstrap → linkToken → links (เลือก พากย์ไทย) → /api/video/{24hex} → hlsUrl → ห่อ worker
+ */
+const ZMDB_API_HEADERS = {
+  "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+  "Accept": "application/json, */*",
+  "Referer": "https://zmdb.net/",
+};
+async function resolveZmdb(embedUrl, { workerOrigin }) {
+  const embed = new URL(embedUrl);
+  if (!/(^|\.)zmdb\.net$/i.test(embed.hostname)) throw new Error("ไม่ใช่ URL ของ zmdb.net");
+  const id = embed.searchParams.get("id");
+  if (!id) throw new Error("embed URL ไม่มี id");
+  const q = new URLSearchParams({ id, type: embed.searchParams.get("type") || "movie" }).toString();
+  const api = `${embed.origin}/api`;
+
+  const boot = await (await fetchWithRetry(`${api}/embed/bootstrap?${q}`, { headers: ZMDB_API_HEADERS }, "zmdb bootstrap")).json();
+  if (!boot?.success || !boot.linkToken) throw new Error(boot?.error || "bootstrap ไม่มี linkToken");
+
+  const links = await (await fetchWithRetry(`${api}/embed/links?${q}`, {
+    headers: { ...ZMDB_API_HEADERS, Authorization: `Bearer ${boot.linkToken}` },
+  }, "zmdb links")).json();
+  const link = (links?.playerEmbedLinks || []).find((l) => l.language === "พากย์ไทย" && l.embedUrl);
+  if (!link) throw new Error(links?.error || "ไม่มีลิงก์ พากย์ไทย");
+  const playId = (link.embedUrl.match(/\/play\/([a-f0-9]{24})(?:[/?]|$)/i) || [])[1];
+  if (!playId) throw new Error(`รูปแบบ embedUrl ไม่รู้จัก: ${link.embedUrl}`);
+
+  const video = await (await fetchWithRetry(`${api}/video/${playId}`, { headers: ZMDB_API_HEADERS }, "zmdb video")).json();
+  const master = video?.data?.hlsUrl;
+  if (!video?.success || !master) throw new Error(video?.error || "video ไม่มี hlsUrl");
+  return { stream: `${workerOrigin}/?url=${encodeURIComponent(master)}&referer=${encodeURIComponent(embed.origin + "/")}` };
+}
+
 const RESOLVERS = {
   kurokamii: resolveAkumaStream,
   "anime-hdzero": resolveAkumaStream,
+  zmdb: resolveZmdb,
   // anifume sits behind Cloudflare and rejects "naked" Worker requests with 403 unless we
   // send a full browser-shaped header set (Sec-Fetch-*, sec-ch-ua-*, Accept-Language, etc.).
   async anifume(epUrl) {

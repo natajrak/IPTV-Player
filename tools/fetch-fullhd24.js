@@ -15,7 +15,10 @@
  *   - hlsUrl = https://g.zmdb.net/hls/{24hex}/t.{token}/_master?gw_enc=o1
  *       master เดียวมี video ทุก quality + audio ไทย (DEFAULT) / อังกฤษ + subtitle ไทย/อังกฤษ (.vtt)
  *       playlist ย่อยมี sig+exp อายุ 5 นาที (worker rewrite ตอนเล่น), segment ต้องสลับไป CDN — worker จัดการให้
- *       CORS เปิดเฉพาะ origin zmdb.net → เก็บเป็น URL ผ่าน worker
+ *       CORS เปิดเฉพาะ origin zmdb.net → ต้องผ่าน worker
+ *   - token ในพาธ master หมดอายุภายในวัน (เจอจริง 8–18 ชม.) → playlist ไม่เก็บ master
+ *       เก็บ embed URL ของ zmdb + `resolver: "zmdb"` แล้ว player ขอ master สดจาก worker ตอนเล่น
+ *       script นี้ยังวิ่ง chain จนถึง master ตอน fetch เพื่อยืนยันว่าเรื่องนั้นมี พากย์ไทย และเล่นได้
  *   - ซับไทย ของเว็บนี้ = เสียงอังกฤษ + ไฟล์ซับ .vtt แยก ซึ่ง player ยังไม่ render subtitle
  *     → script นี้รองรับเฉพาะ พากย์ไทย (--track=subth จะ error)
  *
@@ -56,17 +59,12 @@ if (!pageUrl && !updateMeta) {
 const SITE_ORIGIN = 'https://fullhd-24.com';
 const ZMDB_ORIGIN = 'https://zmdb.net';
 const ZMDB_REFERER = `${ZMDB_ORIGIN}/`;
-const CF_PROXY = 'https://shy-haze-2452.natajrak-p.workers.dev/';
 const TRACK_NAME = 'พากย์ไทย';
 const PLAY_ID_RE = /\/play\/([a-f0-9]{24})(?:[/?]|$)/i;
 const BASE_HEADERS = {
   'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
   'Accept-Language': 'th-TH,th;q=0.9,en;q=0.8',
 };
-
-function proxyUrl(streamUrl, referer) {
-  return `${CF_PROXY}?url=${encodeURIComponent(streamUrl)}&referer=${encodeURIComponent(referer)}`;
-}
 
 async function fetchJson(url, headers = {}) {
   const res = await fetch(url, { headers: { ...BASE_HEADERS, Referer: ZMDB_REFERER, ...headers }, signal: AbortSignal.timeout(15000) });
@@ -84,6 +82,7 @@ async function parsePage(url) {
   if (!m) throw new Error('ไม่พบ MAIN_VIDEO_URL ในหน้า — ไม่ใช่หน้าหนังของ fullhd-24.com');
   const embed = new URL(m[1]);
   const embedId = embed.searchParams.get('id');
+  const embedUrl = `${embed.origin}/embed?id=${encodeURIComponent(embedId || '')}&type=movie`;
   const embedType = embed.searchParams.get('type') || 'movie';
   if (!/(^|\.)zmdb\.net$/i.test(embed.hostname) || !embedId) throw new Error(`รูปแบบ player ไม่รู้จัก: ${m[1]}`);
   if (embedType !== 'movie') throw new Error(`หน้านี้เป็น ${embedType} — script นี้รองรับเฉพาะ movie`);
@@ -94,11 +93,11 @@ async function parsePage(url) {
   );
   const rawPoster = ($('meta[property="og:image"]').attr('content') || '').trim();
   console.log(`✅ พบ: "${fullTitle}"${year ? ` (ปี ${year})` : ''} — zmdb id ${embedId}`);
-  return { embedId, rawTitle, year, rawPoster };
+  return { embedId, embedUrl, rawTitle, year, rawPoster };
 }
 
-/** zmdb: bootstrap → links → เลือกลิงก์ พากย์ไทย → /api/video → master (ผ่าน worker) */
-async function resolveStream(embedId) {
+/** zmdb: bootstrap → links → เลือกลิงก์ พากย์ไทย → /api/video → ยืนยัน master เปิดได้ (ตัว URL ไม่ถูกเก็บ) */
+async function verifyStream(embedId) {
   const q = `id=${encodeURIComponent(embedId)}&type=movie`;
   const boot = await fetchJson(`${ZMDB_ORIGIN}/api/embed/bootstrap?${q}`);
   if (!boot?.success || !boot.linkToken) throw new Error(`bootstrap ไม่สำเร็จ: ${boot?.error || 'ไม่มี linkToken'}`);
@@ -125,7 +124,6 @@ async function resolveStream(embedId) {
   console.log(`   ลิงก์: ${have}`);
   console.log(`   master: ${master}`);
   console.log(`   quality: ${(video.data.availableQualities || []).join(', ') || '?'} (สูงสุด ${Math.max(0, ...heights)}p)`);
-  return { streamUrl: proxyUrl(master, ZMDB_REFERER) };
 }
 
 async function main() {
@@ -148,13 +146,14 @@ async function main() {
     tmdb, utils, tmdbKey, forceTmdbId, rawTitle: page.rawTitle, rawPoster: page.rawPoster, year: page.year,
   });
 
-  console.log(`\n🔗 กำลัง fetch stream (${TRACK_NAME})...`);
-  const { streamUrl } = await resolveStream(page.embedId);
+  console.log(`\n🔗 กำลังตรวจ stream (${TRACK_NAME})...`);
+  await verifyStream(page.embedId);
+  console.log(`   เก็บ: ${page.embedUrl} (resolver: zmdb)`);
 
   const { slugFile, outputFile } = movieFileNames({ utils, seriesTitle, customOutput, idPrefixArg, tmdbShow });
   writeMovie({
     paths, outputFile, slugFile, mainSlugArg, season: seasonNum || 1, seriesTitle, posterUrl, tmdbShow,
-    tracks: [{ trackName: TRACK_NAME, streamUrl, referer: pageUrl }],
+    tracks: [{ trackName: TRACK_NAME, streamUrl: page.embedUrl, referer: pageUrl, resolver: 'zmdb' }],
   });
 
   console.log('\n🎉 เสร็จสิ้น!');

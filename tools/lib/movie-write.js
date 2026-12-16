@@ -11,7 +11,7 @@ const io = require('./playlist-io');
  * @param {object} p
  * @param {string} p.outputFile  ชื่อ part file เช่น 299534-avengers-endgame.txt
  * @param {string} p.slugFile    ชื่อ main file เมื่อไม่ระบุ --main-slug
- * @param {Array<{trackName:string, streamUrl:string, referer?:string}>} p.tracks
+ * @param {Array<{trackName:string, streamUrl:string, referer?:string, resolver?:string}>} p.tracks
  */
 function writeMovie({ paths, outputFile, slugFile, mainSlugArg, season, seriesTitle, posterUrl, tmdbShow, tracks }) {
   const { playlistDir, indexPath, githubRawBase } = paths;
@@ -21,6 +21,7 @@ function writeMovie({ paths, outputFile, slugFile, mainSlugArg, season, seriesTi
   for (const t of tracks) {
     partPlaylist = io.buildPartFile({
       outputPath, season, posterUrl, trackName: t.trackName, streamUrl: t.streamUrl, sourceUrl: t.referer || null,
+      resolver: t.resolver || null,
     });
     const st = partPlaylist.stations.find((s) => s.name === t.trackName);
     if (st) st.release_date = tmdbShow?.release_date || '';

@@ -97,7 +97,8 @@ let hlsRuntimeMissing = false;
 const STREAM_RESOLVERS = {
   anifume: "https://shy-haze-2452.natajrak-p.workers.dev/resolve/anifume",
   kurokamii: "https://shy-haze-2452.natajrak-p.workers.dev/resolve/kurokamii",
-  "anime-hdzero": "https://shy-haze-2452.natajrak-p.workers.dev/resolve/anime-hdzero"
+  "anime-hdzero": "https://shy-haze-2452.natajrak-p.workers.dev/resolve/anime-hdzero",
+  zmdb: "https://shy-haze-2452.natajrak-p.workers.dev/resolve/zmdb"
 };
 function resolveStreamUrl(_x) {
   return _resolveStreamUrl.apply(this, arguments);

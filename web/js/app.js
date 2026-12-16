@@ -136,6 +136,7 @@ const STREAM_RESOLVERS = {
   kurokamii: "https://shy-haze-2452.natajrak-p.workers.dev/resolve/kurokamii",
   "anime-hdzero":
     "https://shy-haze-2452.natajrak-p.workers.dev/resolve/anime-hdzero",
+  zmdb: "https://shy-haze-2452.natajrak-p.workers.dev/resolve/zmdb",
 };
 
 /** Resolve station ที่มี `resolver` flag → fresh stream URL */
