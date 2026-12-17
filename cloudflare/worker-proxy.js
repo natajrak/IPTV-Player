@@ -179,7 +179,8 @@ async function resolveAkumaStream(playerUrl, { workerOrigin }) {
 /**
  * zmdb.net (fullhd-24): master URL มี token ในพาธที่หมดอายุภายในวัน (เก็บถาวรไม่ได้)
  * playlist เก็บ https://zmdb.net/embed?id=N&type=movie + resolver:"zmdb" แล้วขอ master สดตอนเล่น:
- *   bootstrap → linkToken → links (เลือก พากย์ไทย) → /api/video/{24hex} → hlsUrl → ห่อ worker
+ *   bootstrap → linkToken → links (เลือก พากย์ไทย หรือ ซับไทย ถ้า embed URL มี lang=sub) → /api/video/{24hex} → hlsUrl → ห่อ worker
+ *   ซับไทย ใช้ได้เฉพาะ asset ที่ audio ฝังใน video (ซับฝังในภาพ) — fetch-fullhd24.js ตรวจตอน fetch แล้ว
  */
 const ZMDB_API_HEADERS = {
   "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
@@ -200,8 +201,9 @@ async function resolveZmdb(embedUrl, { workerOrigin }) {
   const links = await (await fetchWithRetry(`${api}/embed/links?${q}`, {
     headers: { ...ZMDB_API_HEADERS, Authorization: `Bearer ${boot.linkToken}` },
   }, "zmdb links")).json();
-  const link = (links?.playerEmbedLinks || []).find((l) => l.language === "พากย์ไทย" && l.embedUrl);
-  if (!link) throw new Error(links?.error || "ไม่มีลิงก์ พากย์ไทย");
+  const language = embed.searchParams.get("lang") === "sub" ? "ซับไทย" : "พากย์ไทย";
+  const link = (links?.playerEmbedLinks || []).find((l) => l.language === language && l.embedUrl);
+  if (!link) throw new Error(links?.error || `ไม่มีลิงก์ ${language}`);
   const playId = (link.embedUrl.match(/\/play\/([a-f0-9]{24})(?:[/?]|$)/i) || [])[1];
   if (!playId) throw new Error(`รูปแบบ embedUrl ไม่รู้จัก: ${link.embedUrl}`);
 

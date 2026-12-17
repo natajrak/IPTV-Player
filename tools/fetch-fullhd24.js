@@ -13,17 +13,21 @@
  *             embedUrl = https://stream037.com/play/{24hex}?audio=tha|eng&subtitle=...
  *       GET /api/video/{24hex}                          → { data: { hlsUrl, availableQualities } }
  *   - hlsUrl = https://g.zmdb.net/hls/{24hex}/t.{token}/_master?gw_enc=o1
- *       master เดียวมี video ทุก quality + audio ไทย (DEFAULT) / อังกฤษ + subtitle ไทย/อังกฤษ (.vtt)
+ *       master มี 2 แบบ ตาม asset:
+ *         - audio แยก track: video ทุก quality + audio ไทย (DEFAULT) / อังกฤษ + subtitle ไทย/อังกฤษ (.vtt)
+ *           ลิงก์ ซับไทย ของแบบนี้ = เสียงอังกฤษ + .vtt ซึ่ง player ยังไม่ render → รับเฉพาะ พากย์ไทย
+ *         - audio ฝังใน video (ไม่มี #EXT-X-MEDIA:TYPE=AUDIO): พากย์ไทย กับ ซับไทย เป็นคนละไฟล์
+ *           ซับไทย = เสียงต้นฉบับ + ซับไทยฝังในภาพ → รับได้ทั้ง 2 track
  *       playlist ย่อยมี sig+exp อายุ 5 นาที (worker rewrite ตอนเล่น), segment ต้องสลับไป CDN — worker จัดการให้
  *       CORS เปิดเฉพาะ origin zmdb.net → ต้องผ่าน worker
  *   - token ในพาธ master หมดอายุภายในวัน (เจอจริง 8–18 ชม.) → playlist ไม่เก็บ master
  *       เก็บ embed URL ของ zmdb + `resolver: "zmdb"` แล้ว player ขอ master สดจาก worker ตอนเล่น
  *       script นี้ยังวิ่ง chain จนถึง master ตอน fetch เพื่อยืนยันว่าเรื่องนั้นมี พากย์ไทย และเล่นได้
- *   - ซับไทย ของเว็บนี้ = เสียงอังกฤษ + ไฟล์ซับ .vtt แยก ซึ่ง player ยังไม่ render subtitle
- *     → script นี้รองรับเฉพาะ พากย์ไทย (--track=subth จะ error)
+ *   - track ซับไทย เก็บ embed URL ต่อท้าย `&lang=sub` → resolver ใน worker เลือกลิงก์ ซับไทย
  *
  * ─── Flags ───────────────────────────────────────────────────────────────
  *   <url>              URL หน้าหนัง fullhd-24.com/...
+ *   --track=th|subth   th = พากย์ไทย (default), subth = ซับไทย (เฉพาะ asset ที่ audio ฝังใน video)
  *   --season=N         เลขภาคใน playlist (ภาค N, default: 1)
  *   --output=FILE      ชื่อ part file ใน playlist/movies/ (ไม่ต้องใส่ path)
  *   --main-slug=NAME   ชื่อ main file (default: slug ของชื่อเรื่อง)
@@ -59,7 +63,8 @@ if (!pageUrl && !updateMeta) {
 const SITE_ORIGIN = 'https://fullhd-24.com';
 const ZMDB_ORIGIN = 'https://zmdb.net';
 const ZMDB_REFERER = `${ZMDB_ORIGIN}/`;
-const TRACK_NAME = 'พากย์ไทย';
+const TRACK_NAME = trackArg ? cli.trackName : 'พากย์ไทย';
+const IS_SUB = TRACK_NAME === 'ซับไทย';
 const PLAY_ID_RE = /\/play\/([a-f0-9]{24})(?:[/?]|$)/i;
 const BASE_HEADERS = {
   'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
@@ -96,7 +101,7 @@ async function parsePage(url) {
   return { embedId, embedUrl, rawTitle, year, rawPoster };
 }
 
-/** zmdb: bootstrap → links → เลือกลิงก์ พากย์ไทย → /api/video → ยืนยัน master เปิดได้ (ตัว URL ไม่ถูกเก็บ) */
+/** zmdb: bootstrap → links → เลือกลิงก์ตาม track → /api/video → ยืนยัน master เปิดได้และเสียงตรง track (ตัว URL ไม่ถูกเก็บ) */
 async function verifyStream(embedId) {
   const q = `id=${encodeURIComponent(embedId)}&type=movie`;
   const boot = await fetchJson(`${ZMDB_ORIGIN}/api/embed/bootstrap?${q}`);
@@ -118,8 +123,14 @@ async function verifyStream(embedId) {
   const text = check.ok ? await check.text() : '';
   if (!text.startsWith('#EXTM3U')) throw new Error(`master เปิดไม่ได้ (HTTP ${check.status}) ${master}`);
   const heights = [...text.matchAll(/RESOLUTION=\d+x(\d+)/g)].map((h) => Number(h[1]));
-  const thaiAudio = /#EXT-X-MEDIA:TYPE=AUDIO[^\n]*LANGUAGE="th"[^\n]*DEFAULT=YES/.test(text);
-  if (!thaiAudio) throw new Error('master ไม่มี audio ไทยเป็น DEFAULT — ตรวจสอบ track ก่อนใช้');
+  const audioGroups = /#EXT-X-MEDIA:TYPE=AUDIO/.test(text);
+  if (audioGroups) {
+    if (IS_SUB) throw new Error('ซับไทย ของเรื่องนี้เป็นเสียงอังกฤษ + ไฟล์ซับแยก (.vtt) ซึ่ง player ยังไม่รองรับ');
+    const thaiAudio = /#EXT-X-MEDIA:TYPE=AUDIO[^\n]*LANGUAGE="th"[^\n]*DEFAULT=YES/.test(text);
+    if (!thaiAudio) throw new Error('master ไม่มี audio ไทยเป็น DEFAULT — ตรวจสอบ track ก่อนใช้');
+  } else if (!/#EXT-X-STREAM-INF:[^\n]*CODECS="[^"]*mp4a/.test(text)) {
+    throw new Error('master ไม่มี audio ทั้งแบบแยก track และแบบฝังใน video');
+  }
 
   console.log(`   ลิงก์: ${have}`);
   console.log(`   master: ${master}`);
@@ -137,8 +148,8 @@ async function main() {
     return;
   }
   if (!paths.isMovie) throw new Error('fetch-fullhd24.js รองรับเฉพาะ movie (--type=movie|anime-movie)');
-  if (trackArg && cli.trackName !== TRACK_NAME) {
-    throw new Error(`fetch-fullhd24.js รองรับเฉพาะ ${TRACK_NAME} — ซับไทย ของเว็บนี้เป็นเสียงอังกฤษ + ไฟล์ซับแยก ซึ่ง player ยังไม่รองรับ`);
+  if (trackArg && !['พากย์ไทย', 'ซับไทย'].includes(TRACK_NAME)) {
+    throw new Error(`fetch-fullhd24.js ไม่รู้จัก --track=${trackArg} (ใช้ th หรือ subth)`);
   }
 
   const page = await parsePage(pageUrl);
@@ -148,12 +159,13 @@ async function main() {
 
   console.log(`\n🔗 กำลังตรวจ stream (${TRACK_NAME})...`);
   await verifyStream(page.embedId);
-  console.log(`   เก็บ: ${page.embedUrl} (resolver: zmdb)`);
+  const streamUrl = IS_SUB ? `${page.embedUrl}&lang=sub` : page.embedUrl;
+  console.log(`   เก็บ: ${streamUrl} (resolver: zmdb)`);
 
   const { slugFile, outputFile } = movieFileNames({ utils, seriesTitle, customOutput, idPrefixArg, tmdbShow });
   writeMovie({
     paths, outputFile, slugFile, mainSlugArg, season: seasonNum || 1, seriesTitle, posterUrl, tmdbShow,
-    tracks: [{ trackName: TRACK_NAME, streamUrl: page.embedUrl, referer: pageUrl, resolver: 'zmdb' }],
+    tracks: [{ trackName: TRACK_NAME, streamUrl, referer: pageUrl, resolver: 'zmdb' }],
   });
 
   console.log('\n🎉 เสร็จสิ้น!');
