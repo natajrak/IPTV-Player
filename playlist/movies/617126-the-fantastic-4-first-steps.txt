@@ -1,12 +1,22 @@
 {
     "name": "ภาค 1",
-    "image": "https://image.tmdb.org/t/p/original/7AxJYvPWLlNiGH52A9eenDxQzu8.jpg",
+    "image": "https://image.tmdb.org/t/p/original/nf5qaSEvyYSNeFH0YhSs5EsBLX9.jpg",
     "stations": [
         {
             "name": "พากย์ไทย",
             "image": "https://image.tmdb.org/t/p/original/s94NjfKkcSczZ1FembwmQZwsuwY.jpg",
-            "url": "https://shy-haze-2452.natajrak-p.workers.dev/?url=https%3A%2F%2Fmain.24playerhd.com%2Fnewplaylist%2F8008ecfb98fd455f98c38131%2F8008ecfb98fd455f98c38131.m3u8&referer=https%3A%2F%2Fmain.24playerhd.com%2F",
-            "referer": "https://www.123-hds.com/the-fantastic-four-first-step"
+            "url": "https://zmdb.net/embed?id=617126&type=movie",
+            "resolver": "zmdb",
+            "referer": "https://fullhd-24.com/the-fantastic-4-first-steps-4-2025/",
+            "release_date": "2025-07-23"
+        },
+        {
+            "name": "ซับไทย",
+            "image": "https://image.tmdb.org/t/p/original/s94NjfKkcSczZ1FembwmQZwsuwY.jpg",
+            "url": "https://zmdb.net/embed?id=617126&type=movie&lang=sub",
+            "resolver": "zmdb",
+            "referer": "https://fullhd-24.com/the-fantastic-4-first-steps-4-2025/",
+            "release_date": "2025-07-23"
         }
     ],
     "release_date": "2025-07-23",
