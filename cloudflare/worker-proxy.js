@@ -25,6 +25,9 @@
 //     (สำหรับเว็บที่ stream URL หมดอายุเร็ว เช่น anifume — เก็บ ep URL ใน playlist แทน stream URL,
 //      client เรียก resolver ก่อน play เพื่อได้ signature ใหม่ ต่อรอบ)
 
+// UA เดียวกันทุก upstream request ของ proxy — บางแหล่ง (GetPlayer/torbo007) ผูก token กับ UA + IP ของผู้ขอ
+const PROXY_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120 Safari/537.36";
+
 const PRE_WARM_SEGMENT_LIMIT = 40; // ภายใต้ subrequest limit ของ CF Workers Free tier (50/invocation)
 
 // CDN hosts ที่เปิด CORS (ACAO: *) อยู่แล้ว และเสิร์ฟวิดีโอเป็นไฟล์เดียวทั้งเรื่องระดับ GB
@@ -34,7 +37,8 @@ const PRE_WARM_SEGMENT_LIMIT = 40; // ภายใต้ subrequest limit ขอ
 // ให้ browser ยิง Range ตรงไป CDN เอง (CORS ผ่านอยู่แล้ว) — key/manifest ยังผ่าน worker ตามเดิม
 // CDN segment ของ fairyanime (fa-newNN[-x].top, aniNN.top) เปิด CORS และไม่เช็ค referer เช่นกัน
 // segment ขนาดหลาย MB ที่ส่งผ่าน worker ถูกตัดกลางทางบ่อย (seek แล้วค้าง) → ให้ browser โหลดตรง
-const DIRECT_HOSTS = /(^|\.)(akuma-cdn(-\d+)?\.xyz|fa-new\d+(-[a-z])?\.top|ani\d+\.top)$/i;
+// tiktokcdn.com = segment ของ player torbo007.com (GetPlayer รุ่น token) ปลอมเป็นรูป .image ~1.6MB เปิด CORS ไม่เช็ค referer
+const DIRECT_HOSTS = /(^|\.)(akuma-cdn(-\d+)?\.xyz|fa-new\d+(-[a-z])?\.top|ani\d+\.top|tiktokcdn\.com)$/i;
 
 // segment host ที่ต้องผ่าน worker (ไม่มี CORS) แต่ชิ้นใหญ่ ~10MB — ไม่ pre-warm ด้วยเหตุผลเดียวกับ zmdb
 // r2.torbo007.com = segment ของ player dohd007.com (goseries4k)
@@ -163,7 +167,7 @@ async function resolveAkumaStream(playerUrl, { workerOrigin }) {
   // ถ้า referer เป็นของ host อื่น → หา manifest ไม่เจอ → resolver คืน 502
   const origin = new URL(playerUrl).origin;
   const headers = {
-    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120 Safari/537.36",
+    "User-Agent": PROXY_UA,
     "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
     "Referer": origin + "/",
   };
@@ -178,9 +182,11 @@ async function resolveAkumaStream(playerUrl, { workerOrigin }) {
 
 /**
  * zmdb.net (fullhd-24): master URL มี token ในพาธที่หมดอายุภายในวัน (เก็บถาวรไม่ได้)
- * playlist เก็บ https://zmdb.net/embed?id=N&type=movie + resolver:"zmdb" แล้วขอ master สดตอนเล่น:
+ * playlist เก็บ https://zmdb.net/embed?id=N&type=movie (series: &type=tv&season=S&episode=E) + resolver:"zmdb"
+ * แล้วขอ master สดตอนเล่น:
  *   bootstrap → linkToken → links (เลือก พากย์ไทย หรือ ซับไทย ถ้า embed URL มี lang=sub) → /api/video/{24hex} → hlsUrl → ห่อ worker
- *   ซับไทย ใช้ได้เฉพาะ asset ที่ audio ฝังใน video (ซับฝังในภาพ) — fetch-fullhd24.js ตรวจตอน fetch แล้ว
+ *   type=tv ต้องส่ง season+episode ไปกับ links ด้วย (ไม่ส่ง API ตอบ "season and episode required")
+ *   ซับไทย: asset ที่ audio แยก track ให้ player เลือกเสียงต้นฉบับ + subtitle ไทย เอง — fetch script ตรวจตอน fetch แล้ว
  */
 const ZMDB_API_HEADERS = {
   "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
@@ -192,7 +198,12 @@ async function resolveZmdb(embedUrl, { workerOrigin }) {
   if (!/(^|\.)zmdb\.net$/i.test(embed.hostname)) throw new Error("ไม่ใช่ URL ของ zmdb.net");
   const id = embed.searchParams.get("id");
   if (!id) throw new Error("embed URL ไม่มี id");
-  const q = new URLSearchParams({ id, type: embed.searchParams.get("type") || "movie" }).toString();
+  const params = { id, type: embed.searchParams.get("type") || "movie" };
+  for (const key of ["season", "episode"]) {
+    const v = embed.searchParams.get(key);
+    if (v) params[key] = v;
+  }
+  const q = new URLSearchParams(params).toString();
   const api = `${embed.origin}/api`;
 
   const boot = await (await fetchWithRetry(`${api}/embed/bootstrap?${q}`, { headers: ZMDB_API_HEADERS }, "zmdb bootstrap")).json();
@@ -213,10 +224,57 @@ async function resolveZmdb(embedUrl, { workerOrigin }) {
   return { stream: `${workerOrigin}/?url=${encodeURIComponent(master)}&referer=${encodeURIComponent(embed.origin + "/")}` };
 }
 
+/**
+ * GetPlayer (dohd007.com / torbo007.com — player ของ goseries4k): playlist เก็บ
+ *   https://{host}/embed/{md5}?parent={โดเมนเว็บแม่} + resolver:"getplayer"
+ * รุ่น token (torbo007): POST /api/tokenplay {md5,parent} → stream_id+token+expires+session_id (อายุ ~120 นาที)
+ *   → /api/stream/{stream_id}/index.m3u8?token=&expires=&parent=&sid=
+ *   token ผูกกับ UA ("Invalid Client Fingerprint") และ IP ("Invalid signature") ของผู้ขอ
+ *   → resolver คืนค่าเป็น proxy URL ของ embed เอง แล้วให้ proxy ขอ token + โหลด m3u8 ใน invocation เดียวกัน (UA/IP เดียวกัน)
+ * รุ่นเก่า (dohd007): tokenplay ตอบ 404 → GET /api/v2/stream/{md5}?parent= → stream_id คงที่ ไม่มี token
+ * m3u8/key ของทั้งคู่รับเฉพาะ Referer ของ player host เอง และห้ามมี Origin
+ */
+const GETPLAYER_EMBED = /^https:\/\/(?:[a-z0-9-]+\.)?(?:dohd007|torbo007)\.com\/embed\/[a-f0-9]{32}(?:[?#]|$)/i;
+
+/** @returns {Promise<{ master: string, referer: string }>} m3u8 URL สด + Referer ที่ต้องใช้โหลดมัน */
+async function getPlayerMaster(embedUrl) {
+  const embed = new URL(embedUrl);
+  if (!GETPLAYER_EMBED.test(embedUrl)) throw new Error("ไม่ใช่ embed URL ของ GetPlayer (dohd007/torbo007)");
+  const md5 = embed.pathname.slice("/embed/".length).toLowerCase();
+  const parent = embed.searchParams.get("parent") || "goseries4k.com";
+  const referer = `${embed.origin}/embed/${md5}`;
+  const headers = { "User-Agent": PROXY_UA, "Accept": "application/json, */*", "Referer": referer };
+
+  const tok = await fetch(`${embed.origin}/api/tokenplay`, {
+    method: "POST",
+    headers: { ...headers, "Content-Type": "application/json", "X-Requested-With": "XMLHttpRequest" },
+    body: JSON.stringify({ md5, parent }),
+  });
+  if (tok.ok) {
+    const t = await tok.json();
+    if (!t?.stream_id || !t.token) throw new Error(t?.error || "tokenplay ไม่มี stream_id/token");
+    const q = new URLSearchParams({ token: t.token, expires: String(t.expires ?? ""), parent, sid: t.session_id || "" });
+    return { master: `${embed.origin}/api/stream/${t.stream_id}/index.m3u8?${q}`, referer };
+  }
+  if (tok.status !== 404) throw new Error(`getplayer tokenplay HTTP ${tok.status}`);
+  const cfgUrl = `${embed.origin}/api/v2/stream/${md5}?parent=${encodeURIComponent(parent)}&_=${Date.now()}`;
+  const cfg = await (await fetchWithRetry(cfgUrl, { headers }, "getplayer config")).json();
+  if (!/^[a-f0-9]{64}$/i.test(cfg?.stream_id || "")) throw new Error(cfg?.message || "config ไม่มี stream_id");
+  return { master: `${embed.origin}/api/stream/${cfg.stream_id}/index.m3u8`, referer };
+}
+
+async function resolveGetPlayer(embedUrl, { workerOrigin }) {
+  if (!GETPLAYER_EMBED.test(embedUrl)) throw new Error("ไม่ใช่ embed URL ของ GetPlayer (dohd007/torbo007)");
+  const embed = new URL(embedUrl);
+  const referer = `${embed.origin}${embed.pathname}`;
+  return { stream: `${workerOrigin}/?url=${encodeURIComponent(embedUrl)}&referer=${encodeURIComponent(referer)}` };
+}
+
 const RESOLVERS = {
   kurokamii: resolveAkumaStream,
   "anime-hdzero": resolveAkumaStream,
   zmdb: resolveZmdb,
+  getplayer: resolveGetPlayer,
   // anifume sits behind Cloudflare and rejects "naked" Worker requests with 403 unless we
   // send a full browser-shaped header set (Sec-Fetch-*, sec-ch-ua-*, Accept-Language, etc.).
   async anifume(epUrl) {
@@ -307,15 +365,24 @@ export default {
       }
     }
 
-    const targetUrl = searchParams.get("url");
-    const referer   = searchParams.get("referer") || "";
+    let targetUrl = searchParams.get("url");
+    let referer   = searchParams.get("referer") || "";
 
     if (!targetUrl) {
       return new Response("Missing ?url=", { status: 400 });
     }
 
+    // GetPlayer embed URL → ขอ token แล้วโหลด m3u8 ใน invocation เดียวกัน (token ผูกกับ UA+IP ผู้ขอ)
+    if (GETPLAYER_EMBED.test(targetUrl)) {
+      try {
+        ({ master: targetUrl, referer } = await getPlayerMaster(targetUrl));
+      } catch (e) {
+        return new Response(`getplayer: ${e.message || e}`, { status: 502, headers: { "Access-Control-Allow-Origin": "*" } });
+      }
+    }
+
     const upstreamHeaders = {
-      "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120 Safari/537.36",
+      "User-Agent": PROXY_UA,
       "Referer": referer,
       "Accept": "*/*",
     };
@@ -370,6 +437,21 @@ export default {
 
     const requestRange = request.headers.get("Range");
     const isHead       = request.method === "HEAD";
+
+    // upstream ตอบ error ที่ไม่ใช่ HLS (เช่น GetPlayer 404 "กำลังประมวลผล") → ส่ง status เดิมกลับ ห้าม cache
+    // ไม่งั้น path ด้านล่างจะตอบ 200 + max-age=86400 แล้ว browser จำ body error ไว้ทั้งวันบน URL ที่คงที่
+    if (!resp.ok && !isHls && !isJsonWrappedHls) {
+      const errBody = isHead ? null : await readBodyOrEmpty(reader, null, firstChunk, firstDone);
+      return new Response(errBody, {
+        status: resp.status,
+        headers: {
+          "Content-Type": contentType || "text/plain; charset=utf-8",
+          "Access-Control-Allow-Origin": "*",
+          "Cache-Control": "no-store",
+        },
+      });
+    }
+
     // ต้องอ่านทั้งหมดถ้า: เป็น m3u8 (ต้อง rewrite), JSON wrapped (ต้อง decode), Range, หรือ HEAD
     const needFullBuffer = isHls || isJsonWrappedHls || requestRange != null || isHead;
 

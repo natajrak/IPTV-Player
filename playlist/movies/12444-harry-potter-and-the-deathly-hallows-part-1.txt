@@ -1,18 +1,22 @@
 {
     "name": "ภาค 7",
-    "image": "https://image.tmdb.org/t/p/original/66n5bB6iYTWsWMz0mh3Qv7qmzIJ.jpg",
+    "image": "https://image.tmdb.org/t/p/original/iGoXIpQb7Pot00EEdwpwPajheZ5.jpg",
     "stations": [
         {
             "name": "พากย์ไทย",
-            "image": "https://image.tmdb.org/t/p/original/66n5bB6iYTWsWMz0mh3Qv7qmzIJ.jpg",
-            "url": "https://play.mv18k.com/hls/BKUD7AglrmBPWKMx.m3u8",
-            "referer": "https://www.nungfreethai.com/harry-potter-and-the-deathly-hallows-part-1/"
+            "image": "https://image.tmdb.org/t/p/original/iGoXIpQb7Pot00EEdwpwPajheZ5.jpg",
+            "url": "https://zmdb.net/embed?id=12444&type=movie",
+            "resolver": "zmdb",
+            "referer": "https://fullhd-24.com/harry-potter-and-the-deathly-hallows-part-1-2010/",
+            "release_date": "2010-11-17"
         },
         {
             "name": "ซับไทย",
-            "image": "https://image.tmdb.org/t/p/original/66n5bB6iYTWsWMz0mh3Qv7qmzIJ.jpg",
-            "url": "https://play.mv18k.com/hls/zIRSME8r463xf7P0.m3u8",
-            "referer": "https://www.nungfreethai.com/harry-potter-and-the-deathly-hallows-part-1/"
+            "image": "https://image.tmdb.org/t/p/original/iGoXIpQb7Pot00EEdwpwPajheZ5.jpg",
+            "url": "https://zmdb.net/embed?id=12444&type=movie&lang=sub",
+            "resolver": "zmdb",
+            "referer": "https://fullhd-24.com/harry-potter-and-the-deathly-hallows-part-1-2010/",
+            "release_date": "2010-11-17"
         }
     ],
     "release_date": "2010-11-17",

@@ -1,18 +1,22 @@
 {
     "name": "ภาค 3",
-    "image": "https://image.tmdb.org/t/p/original/456FlpiU1iOBnaOxSd783QhZKWw.jpg",
+    "image": "https://image.tmdb.org/t/p/original/aWxwnYoe8p2d2fcxOqtvAtJ72Rw.jpg",
     "stations": [
         {
             "name": "พากย์ไทย",
-            "image": "https://image.tmdb.org/t/p/original/456FlpiU1iOBnaOxSd783QhZKWw.jpg",
-            "url": "https://play.mv18k.com/hls/Xpe-6DIrCdYKxFC7.m3u8",
-            "referer": "https://www.nungfreethai.com/harry-potter-and-the-prisoner-of-azkaban/"
+            "image": "https://image.tmdb.org/t/p/original/aWxwnYoe8p2d2fcxOqtvAtJ72Rw.jpg",
+            "url": "https://zmdb.net/embed?id=673&type=movie",
+            "resolver": "zmdb",
+            "referer": "https://fullhd-24.com/harry-potter-and-the-prisoner-of-azkaban-2004/",
+            "release_date": "2004-05-31"
         },
         {
             "name": "ซับไทย",
-            "image": "https://image.tmdb.org/t/p/original/456FlpiU1iOBnaOxSd783QhZKWw.jpg",
-            "url": "https://play.mv18k.com/hls/_JzBALeulJguT8DQ.m3u8",
-            "referer": "https://www.nungfreethai.com/harry-potter-and-the-prisoner-of-azkaban/"
+            "image": "https://image.tmdb.org/t/p/original/aWxwnYoe8p2d2fcxOqtvAtJ72Rw.jpg",
+            "url": "https://zmdb.net/embed?id=673&type=movie&lang=sub",
+            "resolver": "zmdb",
+            "referer": "https://fullhd-24.com/harry-potter-and-the-prisoner-of-azkaban-2004/",
+            "release_date": "2004-05-31"
         }
     ],
     "release_date": "2004-05-31",

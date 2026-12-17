@@ -2505,6 +2505,7 @@ const LIVE_SOURCES = [
   { id: '9nung',    label: '9nung',    file: 'fetch-9nung.js',    url: 'https://9.9nung.com/', movieOnly: true },
   { id: '2499hd',   label: '2499hd',   file: 'fetch-2499hd.js',   url: 'https://2499hdonline.com/', movieOnly: true },
   { id: 'fullhd24', label: 'fullhd-24', file: 'fetch-fullhd24.js', url: 'https://fullhd-24.com/', movieOnly: true },
+  { id: 'fullhd24-series', label: 'fullhd-24', file: 'fetch-fullhd24-series.js', url: 'https://fullhd-24.com/', seriesOnly: true },
   { id: 'goseries4k', label: 'goseries4k', file: 'fetch-goseries4k.js', url: 'https://goseries4k.com/', seriesOnly: true },
 ];
 const ADD_SCRIPTS = {
@@ -3369,7 +3370,7 @@ function createUrlList(listId, addBtnId, onChange, picker = null) {
     const sel = row.querySelector('select.url-script');
     if (!sel || sel.dataset.manual === '1') return;
     const url = row.querySelector('input').value.trim();
-    const detected = scriptFromReferer(url);
+    const detected = scriptFromReferer(url, [...sel.options].some(o => o.value === 'fetch-fullhd24-series.js'));
     sel.value = detected && [...sel.options].some(o => o.value === detected) ? detected : '';
   }
   // กัน TDZ: ตอน construct ห้ามยิง onChange (callback อ้าง instance/global ที่ยังประกาศไม่เสร็จ)
@@ -3890,10 +3891,12 @@ const ONLY_NEW_NOOP = {
   'fetch-allinhd.js': 'allinhd ต้อง resolve ทุกตอนก่อนจึงรู้ลำดับตอน',
 };
 
-function scriptFromReferer(url) {
+/** isSeries: เว็บที่มีทั้งหนังและซีรีส์แต่แยก script (fullhd-24) ใช้เลือกฝั่งให้ตรง tab */
+function scriptFromReferer(url, isSeries = false) {
   if (!url) return null;
   try {
     const host = new URL(url).hostname.replace(/^www\./, '');
+    if (host.includes('fullhd-24') || host.includes('zmdb.net')) return isSeries ? 'fetch-fullhd24-series.js' : 'fetch-fullhd24.js';
     if (host.includes('kurokamii') || host.includes('akuma-player')) return 'fetch-kurokamii.js';
     if (host.includes('fairyanime'))                        return 'fetch-fairyanime.js';
     if (host.includes('animeruka') || host.includes('animemami')) return 'fetch-animeruka.js';
@@ -3928,7 +3931,7 @@ function openRefetchModal(referer, filename, season, track, tabId, mainSlug = ''
   const tmdbId = m ? m[1] : '';
   const slug   = m ? m[2] : filename;
   rfCtx = { tabId, tmdbId, mainSlug, epOffset: splitSeason.epOffset || '', tmdbSeason: splitSeason.tmdbSeason || '', absEpisodes: !!splitSeason.absEpisodes };
-  const detected  = scriptFromReferer(referer);
+  const detected  = scriptFromReferer(referer, isSeries);
   const scripts   = ADD_SCRIPTS[tabId] || [];
 
   const sel = document.getElementById('rf-script');

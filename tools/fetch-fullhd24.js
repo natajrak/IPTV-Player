@@ -15,7 +15,8 @@
  *   - hlsUrl = https://g.zmdb.net/hls/{24hex}/t.{token}/_master?gw_enc=o1
  *       master มี 2 แบบ ตาม asset:
  *         - audio แยก track: video ทุก quality + audio ไทย (DEFAULT) / อังกฤษ + subtitle ไทย/อังกฤษ (.vtt)
- *           ลิงก์ ซับไทย ของแบบนี้ = เสียงอังกฤษ + .vtt ซึ่ง player ยังไม่ render → รับเฉพาะ พากย์ไทย
+ *           ลิงก์ ซับไทย ของแบบนี้ = asset เดียวกับ พากย์ไทย → player เลือกเสียงต้นฉบับ + subtitle ไทย เอง
+ *           (รับเมื่อ master มี TYPE=SUBTITLES ภาษาไทย และมี audio ที่ไม่ใช่ไทย)
  *         - audio ฝังใน video (ไม่มี #EXT-X-MEDIA:TYPE=AUDIO): พากย์ไทย กับ ซับไทย เป็นคนละไฟล์
  *           ซับไทย = เสียงต้นฉบับ + ซับไทยฝังในภาพ → รับได้ทั้ง 2 track
  *       playlist ย่อยมี sig+exp อายุ 5 นาที (worker rewrite ตอนเล่น), segment ต้องสลับไป CDN — worker จัดการให้
@@ -125,9 +126,15 @@ async function verifyStream(embedId) {
   const heights = [...text.matchAll(/RESOLUTION=\d+x(\d+)/g)].map((h) => Number(h[1]));
   const audioGroups = /#EXT-X-MEDIA:TYPE=AUDIO/.test(text);
   if (audioGroups) {
-    if (IS_SUB) throw new Error('ซับไทย ของเรื่องนี้เป็นเสียงอังกฤษ + ไฟล์ซับแยก (.vtt) ซึ่ง player ยังไม่รองรับ');
-    const thaiAudio = /#EXT-X-MEDIA:TYPE=AUDIO[^\n]*LANGUAGE="th"[^\n]*DEFAULT=YES/.test(text);
-    if (!thaiAudio) throw new Error('master ไม่มี audio ไทยเป็น DEFAULT — ตรวจสอบ track ก่อนใช้');
+    if (IS_SUB) {
+      const thaiSubs = /#EXT-X-MEDIA:TYPE=SUBTITLES[^\n]*LANGUAGE="th"/.test(text);
+      const originalAudio = /#EXT-X-MEDIA:TYPE=AUDIO(?![^\n]*LANGUAGE="th")/.test(text);
+      if (!thaiSubs) throw new Error('master ไม่มี subtitle track ภาษาไทย');
+      if (!originalAudio) throw new Error('master ไม่มีเสียงต้นฉบับ (มีแต่เสียงไทย)');
+    } else {
+      const thaiAudio = /#EXT-X-MEDIA:TYPE=AUDIO[^\n]*LANGUAGE="th"[^\n]*DEFAULT=YES/.test(text);
+      if (!thaiAudio) throw new Error('master ไม่มี audio ไทยเป็น DEFAULT — ตรวจสอบ track ก่อนใช้');
+    }
   } else if (!/#EXT-X-STREAM-INF:[^\n]*CODECS="[^"]*mp4a/.test(text)) {
     throw new Error('master ไม่มี audio ทั้งแบบแยก track และแบบฝังใน video');
   }

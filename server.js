@@ -53,6 +53,7 @@ const ALLOWED_SCRIPTS = new Set([
   'fetch-9nung.js',
   'fetch-2499hd.js',
   'fetch-fullhd24.js',
+  'fetch-fullhd24-series.js',
   'fetch-goseries4k.js',
 ]);
 

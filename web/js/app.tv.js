@@ -82,6 +82,9 @@ function eventKey(ev) {
 }
 let navHistory = [];
 let currentStations = [];
+let activeTrackMode = null;
+let currentMediaKey = "";
+let playingStationList = null;
 let currentIndex = 0;
 let hls = null;
 let upnextCountdown = null;
@@ -98,7 +101,8 @@ const STREAM_RESOLVERS = {
   anifume: "https://shy-haze-2452.natajrak-p.workers.dev/resolve/anifume",
   kurokamii: "https://shy-haze-2452.natajrak-p.workers.dev/resolve/kurokamii",
   "anime-hdzero": "https://shy-haze-2452.natajrak-p.workers.dev/resolve/anime-hdzero",
-  zmdb: "https://shy-haze-2452.natajrak-p.workers.dev/resolve/zmdb"
+  zmdb: "https://shy-haze-2452.natajrak-p.workers.dev/resolve/zmdb",
+  getplayer: "https://shy-haze-2452.natajrak-p.workers.dev/resolve/getplayer"
 };
 function resolveStreamUrl(_x) {
   return _resolveStreamUrl.apply(this, arguments);
@@ -255,6 +259,11 @@ const btnFullscreen = document.getElementById("btn-fullscreen");
 const btnEpisodes = document.getElementById("btn-episodes");
 const btnShuffle = document.getElementById("btn-shuffle");
 const btnAutoSkip = document.getElementById("btn-auto-skip");
+const qualityWrap = document.querySelector(".quality-wrap");
+const btnQuality = document.getElementById("btn-quality");
+const qualityLabel = document.getElementById("quality-label");
+const qualityMenu = document.getElementById("quality-menu");
+const qualityMenuList = document.getElementById("quality-menu-list");
 const btnPrevCheckpoint = document.getElementById("btn-prev-checkpoint");
 const btnNextCheckpoint = document.getElementById("btn-next-checkpoint");
 const skipSegmentBtn = document.getElementById("skip-segment-btn");
@@ -785,6 +794,13 @@ function isTVBackKey(e) {
 }
 function handleTVBack() {
   if (!playerOverlay.classList.contains("hidden")) {
+    if (!qualityMenu.classList.contains("hidden")) {
+      closeQualityMenu({
+        restoreFocus: true
+      });
+      showPlayerUI();
+      return true;
+    }
     if (!epPanel.classList.contains("hidden")) {
       epPanel.classList.add("hidden");
       btnEpisodes.focus({
@@ -844,15 +860,16 @@ function focusTVElement(el) {
   }
 }
 function getFocusZone(el) {
-  var _el$classList2, _el$closest3, _el$closest4, _el$closest5, _el$closest6, _el$closest7, _el$closest8;
+  var _el$classList2, _el$closest3, _el$closest4, _el$closest5, _el$closest6, _el$closest7, _el$closest8, _el$closest9;
   if (!el) return "other";
   if ((_el$classList2 = el.classList) !== null && _el$classList2 !== void 0 && _el$classList2.contains("card")) return "card";
   if ((_el$closest3 = el.closest) !== null && _el$closest3 !== void 0 && _el$closest3.call(el, "#ep-panel")) return "eppanel";
-  if ((_el$closest4 = el.closest) !== null && _el$closest4 !== void 0 && _el$closest4.call(el, "#search-results")) return "search";
-  if ((_el$closest5 = el.closest) !== null && _el$closest5 !== void 0 && _el$closest5.call(el, ".section-header")) return "section";
-  if ((_el$closest6 = el.closest) !== null && _el$closest6 !== void 0 && _el$closest6.call(el, ".range-bar")) return "range";
-  if ((_el$closest7 = el.closest) !== null && _el$closest7 !== void 0 && _el$closest7.call(el, ".pagination")) return "pagination";
-  if ((_el$closest8 = el.closest) !== null && _el$closest8 !== void 0 && _el$closest8.call(el, "#app-header")) return "header";
+  if ((_el$closest4 = el.closest) !== null && _el$closest4 !== void 0 && _el$closest4.call(el, "#quality-menu")) return "qualitymenu";
+  if ((_el$closest5 = el.closest) !== null && _el$closest5 !== void 0 && _el$closest5.call(el, "#search-results")) return "search";
+  if ((_el$closest6 = el.closest) !== null && _el$closest6 !== void 0 && _el$closest6.call(el, ".section-header")) return "section";
+  if ((_el$closest7 = el.closest) !== null && _el$closest7 !== void 0 && _el$closest7.call(el, ".range-bar")) return "range";
+  if ((_el$closest8 = el.closest) !== null && _el$closest8 !== void 0 && _el$closest8.call(el, ".pagination")) return "pagination";
+  if ((_el$closest9 = el.closest) !== null && _el$closest9 !== void 0 && _el$closest9.call(el, "#app-header")) return "header";
   return "other";
 }
 function hasDirectionalCandidate(current, candidates, directionKey) {
@@ -882,19 +899,22 @@ function getDirectionalCandidates(current, directionKey, elements) {
   if (zone === "search") {
     return elements.filter(el => getFocusZone(el) === "search");
   }
+  if (zone === "qualitymenu") {
+    return elements.filter(el => getFocusZone(el) === "qualitymenu");
+  }
   if (zone === "eppanel") {
     var _current$closest;
     const epElems = elements.filter(el => getFocusZone(el) === "eppanel");
     const onCard = (_current$closest = current.closest) === null || _current$closest === void 0 ? void 0 : _current$closest.call(current, "#ep-panel-grid");
     if (onCard && (directionKey === "ArrowUp" || directionKey === "ArrowDown")) {
       const epCards = epElems.filter(el => {
-        var _el$closest9;
-        return (_el$closest9 = el.closest) === null || _el$closest9 === void 0 ? void 0 : _el$closest9.call(el, "#ep-panel-grid");
+        var _el$closest0;
+        return (_el$closest0 = el.closest) === null || _el$closest0 === void 0 ? void 0 : _el$closest0.call(el, "#ep-panel-grid");
       });
       if (directionKey === "ArrowUp" && !hasDirectionalCandidate(current, epCards, "ArrowUp")) {
         return epElems.filter(el => {
-          var _el$closest0;
-          return !((_el$closest0 = el.closest) !== null && _el$closest0 !== void 0 && _el$closest0.call(el, "#ep-panel-grid"));
+          var _el$closest1;
+          return !((_el$closest1 = el.closest) !== null && _el$closest1 !== void 0 && _el$closest1.call(el, "#ep-panel-grid"));
         });
       }
       return epCards;
@@ -962,9 +982,9 @@ function moveTVFocus(directionKey) {
   let bestScore = Number.POSITIVE_INFINITY;
   const horizontal = directionKey === "ArrowLeft" || directionKey === "ArrowRight";
   scanElements.forEach(el => {
-    var _el$closest1;
+    var _el$closest10;
     if (el === current) return;
-    if (horizontal && (el.id === "player-seek" || (_el$closest1 = el.closest) !== null && _el$closest1 !== void 0 && _el$closest1.call(el, "#player-header"))) return;
+    if (horizontal && (el.id === "player-seek" || (_el$closest10 = el.closest) !== null && _el$closest10 !== void 0 && _el$closest10.call(el, "#player-header"))) return;
     const rect = el.getBoundingClientRect();
     const center = {
       x: rect.left + rect.width / 2,
@@ -1019,7 +1039,7 @@ function queueFocusRefresh() {
         return;
       }
     }
-    const preferred = !playerOverlay.classList.contains("hidden") ? !epPanel.classList.contains("hidden") ? epPanelGrid.querySelector(".ep-card.active") || epPanelGrid.querySelector(".ep-card") : btnPlayPause : gridView.classList.contains("hidden") ? logo : document.querySelector(".card") || document.querySelector(".section-back-btn") || logo;
+    const preferred = !playerOverlay.classList.contains("hidden") ? !qualityMenu.classList.contains("hidden") ? qualityMenuList.querySelector(".quality-item.active") || qualityMenuList.querySelector(".quality-item") : !epPanel.classList.contains("hidden") ? epPanelGrid.querySelector(".ep-card.active") || epPanelGrid.querySelector(".ep-card") : btnPlayPause : gridView.classList.contains("hidden") ? logo : document.querySelector(".card") || document.querySelector(".section-back-btn") || logo;
     focusTVElement(isTVFocusable(preferred) ? preferred : elements[0]);
   }, 0);
 }
@@ -2023,13 +2043,20 @@ function hidePlayerNotice() {
   clearTimeout(playerNoticeTimer);
   playerNotice.classList.add("hidden");
 }
-function playEpisode(index, inheritedReferer) {
+function playEpisode(index, inheritedReferer, {
+  keepPosition = false
+} = {}) {
   var _ref5, _station$referer2, _station$meta;
   const station = currentStations[index];
   if (!station) {
     closePlayer();
     return;
   }
+  const prevStation = playingStationList === currentStations ? currentStations[currentIndex] : null;
+  const isTrackSwitch = keepPosition && !playerVideo.ended && !!prevStation && prevStation !== station && TRACK_LABEL_RE.test(String(prevStation.name || "").trim()) && TRACK_LABEL_RE.test(String(station.name || "").trim());
+  const resumeAt = isTrackSwitch ? Number(playerVideo.currentTime) || 0 : 0;
+  const resumePlaying = !isTrackSwitch || !playerVideo.paused;
+  playingStationList = currentStations;
   currentIndex = index;
   recordShufflePlay(station);
   const referer = (_ref5 = (_station$referer2 = station.referer) !== null && _station$referer2 !== void 0 ? _station$referer2 : inheritedReferer) !== null && _ref5 !== void 0 ? _ref5 : null;
@@ -2065,19 +2092,32 @@ function playEpisode(index, inheritedReferer) {
   btnEpisodes.innerHTML = `${EPISODES_ICON}<span>${index + 1}/${currentStations.length}</span>`;
   if (!epPanel.classList.contains("hidden")) renderEpPanel();
   cancelUpnext();
-  resetProgress();
+  if (!isTrackSwitch) {
+    resetProgress();
+    showPlayerLoading(true);
+  }
   hidePlayerNotice();
-  showPlayerLoading(true);
   loadSeekPreview();
   const epochAtPlay = ++playEpisodeEpoch;
   startSkipSegments(station);
   const playerOpts = {
-    forceNative: isCurrentlyCasting()
+    forceNative: isCurrentlyCasting(),
+    trackMode: getStationTrackMode(station)
+  };
+  const startStream = streamUrl => {
+    if (isTrackSwitch) {
+      if (mediaKeyOf(streamUrl) === currentMediaKey && switchTracksInPlace(playerOpts.trackMode)) return;
+      resetProgress();
+      showPlayerLoading(true);
+      playerOpts.startTime = resumeAt;
+      playerOpts.autoplay = resumePlaying;
+    }
+    setupVideoSource(streamUrl, referer, playerOpts);
   };
   if (station.resolver) {
     resolveStreamUrl(station).then(resolvedUrl => {
       if (epochAtPlay !== playEpisodeEpoch) return;
-      setupVideoSource(resolvedUrl, referer, playerOpts);
+      startStream(resolvedUrl);
     }).catch(err => {
       if (epochAtPlay !== playEpisodeEpoch) return;
       console.error("[player] resolver error:", err);
@@ -2085,7 +2125,7 @@ function playEpisode(index, inheritedReferer) {
       showPlayerNotice(`โหลดสตรีมไม่สำเร็จ: ${err.message || err}`);
     });
   } else {
-    setupVideoSource(url, referer, playerOpts);
+    startStream(url);
   }
   playerVideo.onended = () => scheduleNext();
 }
@@ -2105,8 +2145,11 @@ function isProxiedHlsStream(url) {
 function setupVideoSource(url, referer, {
   forceNative = false,
   startTime = 0,
-  autoplay = true
+  autoplay = true,
+  trackMode = null
 } = {}) {
+  activeTrackMode = trackMode;
+  currentMediaKey = mediaKeyOf(url);
   url = toLocalHlsProxy(url);
   const isHlsUrl = /\.m3u8($|\?)/i.test(String(url || ""));
   const isDirectMediaUrl = /\.(mp4|webm|ogg|mov|m4v|avi|mp3|aac|wav)($|\?)/i.test(String(url || ""));
@@ -2149,12 +2192,19 @@ function setupVideoSource(url, referer, {
       mediaRetries = 0;
       failedUntil = -1;
     });
+    hls.on(Hls.Events.LEVEL_SWITCHED, updateQualityLabel);
+    hls.on(Hls.Events.AUDIO_TRACKS_UPDATED, () => applyHlsAudioPref(activeTrackMode));
+    hls.on(Hls.Events.SUBTITLE_TRACKS_UPDATED, () => applyHlsSubtitlePref(activeTrackMode));
+    hls.on(Hls.Events.SUBTITLE_TRACK_SWITCH, () => applyHlsSubtitlePref(activeTrackMode));
     hls.on(Hls.Events.MANIFEST_PARSED, () => {
       var _hls;
       if (((_hls = hls) === null || _hls === void 0 || (_hls = _hls.levels) === null || _hls === void 0 ? void 0 : _hls.length) > 0) {
         hls.startLevel = hls.levels.length - 1;
         hls.currentLevel = -1;
       }
+      applyHlsAudioPref(activeTrackMode);
+      applyHlsSubtitlePref(activeTrackMode);
+      setupQualityUI();
       if (startTime > 0) {
         try {
           playerVideo.currentTime = startTime;
@@ -2196,6 +2246,7 @@ function setupVideoSource(url, referer, {
           console.warn("[HLS fallback] HLS.js network error → trying native HLS");
           destroyHls();
           playerVideo.src = url;
+          bindNativeTrackPref(activeTrackMode);
           playerVideo.load();
           if (startTime > 0) {
             playerVideo.addEventListener("loadedmetadata", () => {
@@ -2242,6 +2293,7 @@ function setupVideoSource(url, referer, {
     }
     playerVideo.src = url;
     destroyHls();
+    bindNativeTrackPref(activeTrackMode);
     const onReady = () => {
       if (startTime > 0) {
         try {
@@ -2551,6 +2603,113 @@ btnEpisodes.addEventListener("click", e => {
   showPlayerUI();
   queueFocusRefresh();
 });
+function getQualityOptions() {
+  var _hls2;
+  if (!((_hls2 = hls) !== null && _hls2 !== void 0 && (_hls2 = _hls2.levels) !== null && _hls2 !== void 0 && _hls2.length)) return [];
+  const byHeight = new Map();
+  hls.levels.forEach((lv, idx) => {
+    const height = Number(lv === null || lv === void 0 ? void 0 : lv.height) || 0;
+    if (!height) return;
+    const prev = byHeight.get(height);
+    if (!prev || (lv.bitrate || 0) > prev.bitrate) byHeight.set(height, {
+      idx,
+      height,
+      bitrate: lv.bitrate || 0
+    });
+  });
+  return [...byHeight.values()].sort((a, b) => b.height - a.height);
+}
+function qualityTierName(height) {
+  if (height >= 2160) return "4K";
+  if (height >= 1440) return "2K";
+  if (height >= 1080) return "Full HD";
+  if (height >= 720) return "HD";
+  return "SD";
+}
+function setupQualityUI() {
+  const show = getQualityOptions().length >= 2;
+  qualityWrap.hidden = !show;
+  if (show) updateQualityLabel();else closeQualityMenu();
+}
+function resetQualityUI() {
+  closeQualityMenu();
+  qualityWrap.hidden = true;
+}
+function updateQualityLabel() {
+  var _hls3, _hls$levels$hls$manua;
+  if (!((_hls3 = hls) !== null && _hls3 !== void 0 && (_hls3 = _hls3.levels) !== null && _hls3 !== void 0 && _hls3.length) || qualityWrap.hidden) return;
+  if (hls.manualLevel >= 0 && (_hls$levels$hls$manua = hls.levels[hls.manualLevel]) !== null && _hls$levels$hls$manua !== void 0 && _hls$levels$hls$manua.height) {
+    qualityLabel.textContent = hls.levels[hls.manualLevel].height + "p";
+    return;
+  }
+  const playing = hls.levels[hls.currentLevel] || hls.levels[hls.loadLevel];
+  qualityLabel.textContent = playing !== null && playing !== void 0 && playing.height ? "Auto · " + playing.height + "p" : "Auto";
+}
+function buildQualityMenu() {
+  const manual = hls.manualLevel >= 0 ? hls.manualLevel : -1;
+  const items = [{
+    idx: -1,
+    label: "อัตโนมัติ",
+    sub: "ปรับตามความเร็วเน็ต"
+  }, ...getQualityOptions().map(o => ({
+    idx: o.idx,
+    label: o.height + "p",
+    sub: qualityTierName(o.height) + (o.bitrate ? " · " + (o.bitrate / 1e6).toFixed(1) + " Mbps" : "")
+  }))];
+  qualityMenuList.innerHTML = "";
+  items.forEach(it => {
+    const active = it.idx === manual;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "quality-item" + (active ? " active" : "");
+    btn.setAttribute("role", "menuitemradio");
+    btn.setAttribute("aria-checked", active ? "true" : "false");
+    btn.innerHTML = '<i class="fi fi-rr-check quality-check" aria-hidden="true"></i>' + '<span class="quality-item-text"><span>' + esc(it.label) + '</span><span class="quality-item-sub">' + esc(it.sub) + "</span></span>";
+    btn.addEventListener("click", e => {
+      e.stopPropagation();
+      applyQualityLevel(it.idx);
+    });
+    qualityMenuList.appendChild(btn);
+  });
+}
+function applyQualityLevel(idx) {
+  if (!hls) return;
+  hls.currentLevel = idx;
+  closeQualityMenu({
+    restoreFocus: true
+  });
+  updateQualityLabel();
+  showPlayerUI();
+}
+function openQualityMenu() {
+  if (!hls || qualityWrap.hidden) return;
+  epPanel.classList.add("hidden");
+  buildQualityMenu();
+  qualityMenu.style.right = "";
+  qualityMenu.classList.remove("hidden");
+  btnQuality.setAttribute("aria-expanded", "true");
+  const overflowLeft = qualityMenu.getBoundingClientRect().left - 8;
+  if (overflowLeft < 0) qualityMenu.style.right = overflowLeft + "px";
+  showPlayerUI();
+  focusTVElement(qualityMenuList.querySelector(".quality-item.active") || qualityMenuList.querySelector(".quality-item"));
+}
+function closeQualityMenu({
+  restoreFocus = false
+} = {}) {
+  if (qualityMenu.classList.contains("hidden")) return;
+  qualityMenu.classList.add("hidden");
+  btnQuality.setAttribute("aria-expanded", "false");
+  if (restoreFocus) btnQuality.focus({
+    preventScroll: true
+  });
+}
+btnQuality.addEventListener("click", e => {
+  e.stopPropagation();
+  if (qualityMenu.classList.contains("hidden")) openQualityMenu();else closeQualityMenu({
+    restoreFocus: true
+  });
+});
+qualityMenu.addEventListener("click", e => e.stopPropagation());
 epPanelClose.addEventListener("click", () => {
   epPanel.classList.add("hidden");
   btnEpisodes.focus({
@@ -2631,7 +2790,9 @@ function renderEpPanel() {
         const tName = ((_panelStations$i = panelStations[i]) === null || _panelStations$i === void 0 ? void 0 : _panelStations$i.name) || "";
         if (normalizeKey(tName) !== normalizeKey(moviePartQueueTrack)) rebuildMoviePartQueue(tName);
       }
-      playEpisode(i, panelReferer);
+      playEpisode(i, panelReferer, {
+        keepPosition: true
+      });
       renderEpPanel();
     });
     card.addEventListener("keydown", e => {
@@ -2650,6 +2811,9 @@ function renderEpPanel() {
   }, 50);
 }
 playerOverlay.addEventListener("click", e => {
+  if (!qualityMenu.classList.contains("hidden") && !qualityWrap.contains(e.target)) {
+    closeQualityMenu();
+  }
   if (!epPanel.contains(e.target) && e.target !== btnEpisodes) {
     if (!epPanel.classList.contains("hidden")) {
       epPanel.classList.add("hidden");
@@ -2691,7 +2855,8 @@ function updateVolumeUI() {
     setupVideoSource(station.url, inheritedRefererCache, {
       forceNative: true,
       startTime: savedTime,
-      autoplay: wasPlaying
+      autoplay: wasPlaying,
+      trackMode: getStationTrackMode(station)
     });
     return true;
   }
@@ -2704,7 +2869,8 @@ function updateVolumeUI() {
     setupVideoSource(station.url, inheritedRefererCache, {
       forceNative: false,
       startTime: savedTime,
-      autoplay: wasPlaying
+      autoplay: wasPlaying,
+      trackMode: getStationTrackMode(station)
     });
   }
   if (typeof playerVideo.webkitShowPlaybackTargetPicker === "function") {
@@ -2892,10 +3058,11 @@ function showPlayerUI() {
   hideSeekOnlyUI();
   playerOverlay.classList.add("show-ui");
   clearTimeout(idleTimer);
-  if (!playerVideo.paused && epPanel.classList.contains("hidden") && !mouseOverPlayerControls) {
+  if (!playerVideo.paused && epPanel.classList.contains("hidden") && qualityMenu.classList.contains("hidden") && !mouseOverPlayerControls) {
     idleTimer = setTimeout(() => {
       playerOverlay.classList.remove("show-ui");
       epPanel.classList.add("hidden");
+      closeQualityMenu();
     }, 3000);
   }
 }
@@ -2906,6 +3073,7 @@ function showSeekOnlyUI({
 } = {}) {
   playerOverlay.classList.remove("show-ui");
   epPanel.classList.add("hidden");
+  closeQualityMenu();
   clearTimeout(idleTimer);
   clearTimeout(seekOnlyTimer);
   playerOverlay.classList.remove("seek-only-out");
@@ -3539,6 +3707,8 @@ function closePlayer() {
     } catch (e) {}
   }
   destroyHls();
+  currentMediaKey = "";
+  playingStationList = null;
   hidePlayerNotice();
   hidePlayerLoading();
   playerVideo.pause();
@@ -3579,6 +3749,106 @@ function destroyHls() {
     hls.destroy();
     hls = null;
   }
+  clearNativeTrackPref();
+  resetQualityUI();
+}
+function getStationTrackMode(station) {
+  const name = String((station === null || station === void 0 ? void 0 : station.name) || "").trim();
+  const label = TRACK_LABEL_RE.test(name) ? name : String(playerSectionTitle || "").trim();
+  if (/^ซับ/.test(label)) return "sub";
+  if (/^พากย์/.test(label)) return "dub";
+  return null;
+}
+function isThaiMediaTrack(lang, name) {
+  return /^(th|tha)(-|_|$)/i.test(String(lang || "")) || /ไทย|thai/i.test(String(name || ""));
+}
+function pickAudioTrackIndex(tracks, mode) {
+  const thai = tracks.map(t => isThaiMediaTrack(t.lang, t.name));
+  if (mode === "dub") return thai.indexOf(true);
+  const english = tracks.findIndex((t, i) => !thai[i] && /^en/i.test(String(t.lang || "")));
+  return english >= 0 ? english : thai.indexOf(false);
+}
+function applyHlsAudioPref(mode) {
+  var _hls4;
+  const tracks = ((_hls4 = hls) === null || _hls4 === void 0 ? void 0 : _hls4.audioTracks) || [];
+  if (!mode || tracks.length < 2) return;
+  const idx = pickAudioTrackIndex(tracks, mode);
+  if (idx >= 0 && hls.audioTrack !== idx) hls.audioTrack = idx;
+}
+function applyHlsSubtitlePref(mode) {
+  var _hls5;
+  const tracks = ((_hls5 = hls) === null || _hls5 === void 0 ? void 0 : _hls5.subtitleTracks) || [];
+  if (!mode || !tracks.length) return;
+  const idx = mode === "sub" ? tracks.findIndex(t => isThaiMediaTrack(t.lang, t.name)) : -1;
+  hls.subtitleDisplay = idx >= 0;
+  if (hls.subtitleTrack !== idx) hls.subtitleTrack = idx;
+}
+let nativeTrackPrefCleanup = null;
+function mediaKeyOf(url) {
+  let raw = String(url || "");
+  try {
+    const inner = new URL(raw).searchParams.get("url");
+    if (inner) raw = inner;
+  } catch (_) {}
+  const zmdb = /zmdb\.net\/hls\/([a-f0-9]{24})\//i.exec(raw);
+  return zmdb ? `zmdb:${zmdb[1]}` : raw;
+}
+function switchTracksInPlace(mode) {
+  if (hls) {
+    const hasTracks = (hls.audioTracks || []).length > 1 || (hls.subtitleTracks || []).length > 0;
+    if (!hasTracks) return false;
+    activeTrackMode = mode;
+    applyHlsAudioPref(mode);
+    applyHlsSubtitlePref(mode);
+    return true;
+  }
+  if (!playerVideo.currentSrc || playerVideo.error) return false;
+  const audio = playerVideo.audioTracks;
+  const text = playerVideo.textTracks;
+  if (!(audio && audio.length > 1 || text && text.length > 0)) return false;
+  activeTrackMode = mode;
+  bindNativeTrackPref(mode);
+  return true;
+}
+function clearNativeTrackPref() {
+  if (nativeTrackPrefCleanup) nativeTrackPrefCleanup();
+  nativeTrackPrefCleanup = null;
+}
+function bindNativeTrackPref(mode) {
+  clearNativeTrackPref();
+  if (!mode) return;
+  const apply = () => {
+    const audio = playerVideo.audioTracks;
+    if (audio && audio.length > 1) {
+      const list = Array.from(audio, a => ({
+        lang: a.language,
+        name: a.label
+      }));
+      const idx = pickAudioTrackIndex(list, mode);
+      if (idx >= 0 && !audio[idx].enabled) {
+        for (let i = 0; i < audio.length; i++) audio[i].enabled = i === idx;
+      }
+    }
+    const text = playerVideo.textTracks;
+    if (!text) return;
+    let shown = false;
+    for (let i = 0; i < text.length; i++) {
+      const t = text[i];
+      if (t.kind !== "subtitles" && t.kind !== "captions") continue;
+      const want = mode === "sub" && !shown && isThaiMediaTrack(t.language, t.label);
+      if (want) shown = true;
+      const nextMode = want ? "showing" : "disabled";
+      if (t.mode !== nextMode) t.mode = nextMode;
+    }
+  };
+  const lists = [playerVideo.audioTracks, playerVideo.textTracks].filter(l => l && typeof l.addEventListener === "function");
+  lists.forEach(l => l.addEventListener("addtrack", apply));
+  playerVideo.addEventListener("loadedmetadata", apply);
+  nativeTrackPrefCleanup = () => {
+    lists.forEach(l => l.removeEventListener("addtrack", apply));
+    playerVideo.removeEventListener("loadedmetadata", apply);
+  };
+  apply();
 }
 playerBack.addEventListener("click", closePlayer);
 let playerHasFrame = false;

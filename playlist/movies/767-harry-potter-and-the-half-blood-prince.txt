@@ -1,12 +1,22 @@
 {
     "name": "ภาค 6",
-    "image": "https://image.tmdb.org/t/p/original/gdQUaVqlDd1CeyDNkSzbcr3xmqa.jpg",
+    "image": "https://image.tmdb.org/t/p/original/z7uo9zmQdQwU5ZJHFpv2Upl30i1.jpg",
     "stations": [
         {
+            "name": "พากย์ไทย",
+            "image": "https://image.tmdb.org/t/p/original/z7uo9zmQdQwU5ZJHFpv2Upl30i1.jpg",
+            "url": "https://zmdb.net/embed?id=767&type=movie",
+            "resolver": "zmdb",
+            "referer": "https://fullhd-24.com/harry-potter-and-the-half-blood-prince-2009/",
+            "release_date": "2009-07-15"
+        },
+        {
             "name": "ซับไทย",
-            "image": "https://image.tmdb.org/t/p/original/gdQUaVqlDd1CeyDNkSzbcr3xmqa.jpg",
-            "url": "https://play.mv18k.com/hls/J_K0kov76CXyofcw.m3u8",
-            "referer": "https://www.nungfreethai.com/harry-potter-and-the-half-blood-prince/"
+            "image": "https://image.tmdb.org/t/p/original/z7uo9zmQdQwU5ZJHFpv2Upl30i1.jpg",
+            "url": "https://zmdb.net/embed?id=767&type=movie&lang=sub",
+            "resolver": "zmdb",
+            "referer": "https://fullhd-24.com/harry-potter-and-the-half-blood-prince-2009/",
+            "release_date": "2009-07-15"
         }
     ],
     "release_date": "2009-07-15",

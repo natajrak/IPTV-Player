@@ -2,24 +2,27 @@
 /**
  * fetch-goseries4k.js
  * สร้าง / อัปเดต playlist JSON (series) จาก goseries4k.com พร้อม metadata จาก TMDB
- * Stream ผ่าน player dohd007.com (HLS AES-128) → ต้องผ่าน Cloudflare Worker proxy
+ * Stream ผ่าน player ตระกูล GetPlayer (dohd007.com / torbo007.com) → resolver "getplayer" บน Cloudflare Worker
  *
  * ─── โครงสร้างเว็บ ───────────────────────────────────────────────────────
  *   - goseries4k.com อยู่หลัง Cloudflare: UA แบบ browser ผ่านได้ (curl โดน challenge)
  *     ถ้าวันไหนโดน challenge ให้ตั้ง GOSERIES_COOKIES (cf_clearance) ใน .env — script จะแนบให้
  *   - หน้าซีรีส์หน้าเดียวมีครบทุกตอน:
  *       ปุ่ม <button class="mp-ep-btn" data-id="{postId}">EP N</button>
- *       window.miru_ep_cache = { "{postId}": "<div ...><iframe src=\"about:blank\" data-src=\"https://dohd007.com/embed/{md5}\">" }
- *   - dohd007.com (GetPlayer):
- *       GET /api/v2/stream/{md5}?parent=goseries4k.com   (Referer dohd007) → { stream_id, has_subtitle }
- *       GET /api/stream/{stream_id}/index.m3u8           media playlist (single bitrate, AES-128)
- *       GET /api/stream/{stream_id}/enc.key
- *       segment: https://r2.torbo007.com/stream/{md5}/NNNNg.webp (ไฟล์ .ts เข้ารหัส ตั้งชื่อปลอม)
- *     m3u8 + key รับเฉพาะ Referer dohd007.com และห้ามมี header Origin, segment ไม่มี CORS
- *     → ทุกชั้นต้องผ่าน worker ด้วย referer=https://dohd007.com/embed/{md5}
- *   - stream_id ไม่มี token หมดอายุ (derive จาก md5 + key คงที่) → เก็บ URL worker ตรงๆ ได้
- *   - ตอนที่เว็บยัง encode ไม่เสร็จ m3u8 ตอบ 404 "กำลังประมวลผล" → script เก็บ URL ไว้ก่อน
- *     (URL เดิมจะใช้ได้เมื่อเสร็จ) และแจ้ง ⚠️ รายตอน
+ *       window.miru_ep_cache = { "{postId}": "<div ...><iframe src=\"about:blank\" data-src=\"https://{player}/embed/{md5}\">" }
+ *     player ปนกันได้ในเรื่องเดียว (Reacher S4: torbo007 7 ตอน + dohd007 1 ตอน)
+ *   - GetPlayer รุ่น token (torbo007.com):
+ *       POST /api/tokenplay {md5, parent}  (Referer embed) → { stream_id, token, expires, session_id }  อายุ ~120 นาที
+ *       GET /api/stream/{stream_id}/index.m3u8?token=&expires=&parent=&sid=   media playlist ไม่เข้ารหัส
+ *       segment: https://p1N-ad-site-sign-sg.tiktokcdn.com/...image (~1.6MB เปิด CORS → browser โหลดตรง, DIRECT_HOSTS ใน worker)
+ *   - GetPlayer รุ่นเก่า (dohd007.com): tokenplay ตอบ 404
+ *       GET /api/v2/stream/{md5}?parent=   → { stream_id } คงที่ ไม่มี token
+ *       GET /api/stream/{stream_id}/index.m3u8 + enc.key (AES-128), segment r2.torbo007.com ~10MB ไม่มี CORS → ผ่าน worker
+ *     m3u8/key ของทั้งคู่รับเฉพาะ Referer ของ player host เอง และห้ามมี header Origin
+ *   - เพราะรุ่น token หมดอายุเร็ว playlist จึงเก็บ embed URL + parent และ `resolver: "getplayer"`
+ *     ให้ player ขอ m3u8 สดจาก worker ตอนเล่น (ทั้งสอง host ใช้ resolver เดียวกัน — worker เลือกทางให้เอง)
+ *   - script ยังวิ่ง chain เดียวกันตอน fetch เพื่อรายงานว่าตอนไหนเล่นได้ / เว็บยัง encode ไม่เสร็จ
+ *     (m3u8 ตอบ 404 "กำลังประมวลผล") — เก็บทุกตอนไว้ก่อน เพราะ URL ที่เก็บไม่ขึ้นกับสถานะนี้
  *
  * ─── Setup (เฉพาะเมื่อโดน challenge) ─────────────────────────────────────
  *   GOSERIES_COOKIES ใน tools/.env — DevTools → Network → request หน้า goseries4k → Copy as cURL
@@ -32,7 +35,7 @@
  *   --output=FILE      ชื่อไฟล์ผลลัพธ์ใน playlist/series/
  *   --tmdb-id=N        ระบุ TMDB TV ID ตรงๆ
  *   --update-meta[=poster|cover|title]
- *   --only-new         ใช้ stream URL เดิมของตอนที่มีในไฟล์อยู่แล้ว ดึงใหม่เฉพาะตอนใหม่
+ *   --only-new         ข้ามการตรวจ stream ของตอนที่มีในไฟล์อยู่แล้ว ตรวจเฉพาะตอนใหม่ (URL ที่เก็บเหมือนเดิม)
  *   --type=KIND        default: series
  */
 
@@ -66,9 +69,8 @@ if (!seriesUrl && !updateMeta) {
 }
 
 const SITE_ORIGIN = 'https://goseries4k.com';
-const PLAYER_ORIGIN = 'https://dohd007.com';
-const EMBED_HOST = /(^|\.)dohd007\.com$/i;
-const CF_PROXY = 'https://shy-haze-2452.natajrak-p.workers.dev/';
+const PLAYER_HOSTS = /(^|\.)(dohd007|torbo007)\.com$/i;
+const RESOLVER_NAME = 'getplayer';
 /** TMDB ชื่อตอนภาษาไทยบางเรื่องมี Unicode bidi isolate (U+2066–2069) ติดมา — ตัดออกไม่ให้เพี้ยนเวลาแสดง */
 const BIDI_CONTROL_CHARS = /[\u2066-\u2069\u200E\u200F]/g;
 
@@ -78,12 +80,14 @@ const BASE_HEADERS = {
   'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
 };
 
-function embedReferer(embedId) {
-  return `${PLAYER_ORIGIN}/embed/${embedId}`;
+/** Referer ที่ player host ต้องการ = หน้า embed ของตัวเอง */
+function embedReferer(ep) {
+  return `${ep.playerOrigin}/embed/${ep.embedId}`;
 }
 
-function proxyUrl(streamUrl, referer) {
-  return `${CF_PROXY}?url=${encodeURIComponent(streamUrl)}&referer=${encodeURIComponent(referer)}`;
+/** URL ที่เก็บใน playlist ให้ resolver ใช้: embed + parent (โดเมนเว็บแม่ที่ player ตรวจ) */
+function resolverUrl(ep, parentDomain) {
+  return `${embedReferer(ep)}?parent=${encodeURIComponent(parentDomain)}`;
 }
 
 async function fetchPage(url) {
@@ -120,12 +124,13 @@ function extractEpCache(html) {
   return map;
 }
 
-function parseEmbedId(embedUrl) {
+/** @returns {{ playerOrigin: string, embedId: string } | null} */
+function parseEmbed(embedUrl) {
   let parsed;
   try { parsed = new URL(embedUrl, SITE_ORIGIN); } catch { return null; }
-  if (!EMBED_HOST.test(parsed.hostname)) return null;
+  if (!PLAYER_HOSTS.test(parsed.hostname)) return null;
   const m = parsed.pathname.match(/\/embed\/([a-f0-9]{32})$/i);
-  return m ? m[1].toLowerCase() : null;
+  return m ? { playerOrigin: parsed.origin, embedId: m[1].toLowerCase() } : null;
 }
 
 function parseTitle($) {
@@ -159,13 +164,13 @@ async function parsePage(url) {
       console.warn(`⚠️  ${label}: ไม่พบ player ใน miru_ep_cache (data-id=${postId}) — ข้าม`);
       return;
     }
-    const embedId = parseEmbedId(embedUrl);
-    if (!embedId) {
-      console.warn(`⚠️  ${label}: player ไม่ใช่ dohd007 (${embedUrl}) — ข้าม`);
+    const embed = parseEmbed(embedUrl);
+    if (!embed) {
+      console.warn(`⚠️  ${label}: player ไม่ใช่ตระกูล GetPlayer (${embedUrl}) — ข้าม`);
       return;
     }
     seenIds.add(postId);
-    episodes.push({ epNum: parseInt(m[1], 10), postId, embedUrl, embedId });
+    episodes.push({ epNum: parseInt(m[1], 10), postId, embedUrl, ...embed });
   });
   episodes.sort((a, b) => a.epNum - b.epNum);
 
@@ -178,42 +183,57 @@ async function parsePage(url) {
   return { rawTitle, episodes };
 }
 
-// ───── dohd007 stream chain ─────
+// ───── GetPlayer stream chain (ตรวจตอน fetch — logic เดียวกับ resolver "getplayer" ใน worker) ─────
 
 function parentDomainOf(url) {
   try { return new URL(url).hostname.replace(/^www\./, ''); } catch { return 'goseries4k.com'; }
 }
 
-async function getStreamConfig(embedId, parentDomain) {
-  const apiUrl = `${PLAYER_ORIGIN}/api/v2/stream/${embedId}?parent=${encodeURIComponent(parentDomain)}&_=${Date.now()}`;
-  const res = await fetch(apiUrl, {
-    headers: { 'User-Agent': BASE_HEADERS['User-Agent'], Accept: 'application/json, */*', Referer: embedReferer(embedId) },
-  });
-  if (!res.ok) throw new Error(`dohd007 config HTTP ${res.status}`);
-  const cfg = await res.json();
-  if (!cfg || typeof cfg.stream_id !== 'string' || !/^[a-f0-9]{64}$/i.test(cfg.stream_id)) {
-    throw new Error(`dohd007 config ไม่มี stream_id (status=${cfg?.status ?? '?'} ${cfg?.message || ''})`.trim());
-  }
-  return cfg;
+function playerHeaders(ep) {
+  return { 'User-Agent': BASE_HEADERS['User-Agent'], Accept: 'application/json, */*', Referer: embedReferer(ep) };
 }
 
-/** @returns {'ok'|'processing'} */
-async function probeMaster(masterUrl, embedId) {
-  const res = await fetch(masterUrl, {
-    method: 'HEAD',
-    headers: { 'User-Agent': BASE_HEADERS['User-Agent'], Referer: embedReferer(embedId) },
+/** รุ่น token: POST /api/tokenplay → m3u8 URL พร้อม token; รุ่นเก่า (404) → คืน null */
+async function getTokenMaster(ep, parentDomain) {
+  const res = await fetch(`${ep.playerOrigin}/api/tokenplay`, {
+    method: 'POST',
+    headers: { ...playerHeaders(ep), 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
+    body: JSON.stringify({ md5: ep.embedId, parent: parentDomain }),
   });
+  if (res.status === 404) return null;
+  if (!res.ok) throw new Error(`tokenplay HTTP ${res.status}`);
+  const t = await res.json();
+  if (!t?.stream_id || !t.token) throw new Error(t?.error || 'tokenplay ไม่มี stream_id/token');
+  const q = new URLSearchParams({ token: t.token, expires: String(t.expires ?? ''), parent: parentDomain, sid: t.session_id || '' });
+  return `${ep.playerOrigin}/api/stream/${t.stream_id}/index.m3u8?${q}`;
+}
+
+/** รุ่นเก่า: GET /api/v2/stream → stream_id คงที่ */
+async function getLegacyMaster(ep, parentDomain) {
+  const apiUrl = `${ep.playerOrigin}/api/v2/stream/${ep.embedId}?parent=${encodeURIComponent(parentDomain)}&_=${Date.now()}`;
+  const res = await fetch(apiUrl, { headers: playerHeaders(ep) });
+  if (!res.ok) throw new Error(`config HTTP ${res.status}`);
+  const cfg = await res.json();
+  if (!cfg || typeof cfg.stream_id !== 'string' || !/^[a-f0-9]{64}$/i.test(cfg.stream_id)) {
+    throw new Error(`config ไม่มี stream_id (status=${cfg?.status ?? '?'} ${cfg?.message || ''})`.trim());
+  }
+  return `${ep.playerOrigin}/api/stream/${cfg.stream_id}/index.m3u8`;
+}
+
+/** @returns {Promise<'ok'|'processing'>} */
+async function probeMaster(masterUrl, ep) {
+  const res = await fetch(masterUrl, { method: 'HEAD', headers: { 'User-Agent': BASE_HEADERS['User-Agent'], Referer: embedReferer(ep) } });
   if (res.ok) return 'ok';
   if (res.status === 404 || res.status === 502) return 'processing';
   throw new Error(`m3u8 HTTP ${res.status}`);
 }
 
-/** @returns {{ streamUrl: string, status: 'ok'|'processing' }} */
-async function resolveEpisodeStream(ep, parentDomain) {
-  const cfg = await getStreamConfig(ep.embedId, parentDomain);
-  const masterUrl = `${PLAYER_ORIGIN}/api/stream/${cfg.stream_id}/index.m3u8`;
-  const status = await probeMaster(masterUrl, ep.embedId);
-  return { streamUrl: proxyUrl(masterUrl, embedReferer(ep.embedId)), status };
+/** @returns {Promise<{ mode: 'token'|'legacy', status: 'ok'|'processing' }>} */
+async function verifyEpisodeStream(ep, parentDomain) {
+  const tokenMaster = await getTokenMaster(ep, parentDomain);
+  const masterUrl = tokenMaster || await getLegacyMaster(ep, parentDomain);
+  const status = await probeMaster(masterUrl, ep);
+  return { mode: tokenMaster ? 'token' : 'legacy', status };
 }
 
 // ───── Main ─────
@@ -286,26 +306,27 @@ async function main() {
 
   const stations = [];
   const processing = [];
+  const failed = [];
   for (let i = 0; i < episodes.length; i++) {
     const ep = episodes[i];
-    process.stdout.write(`  ตอน ${ep.epNum}/${episodes.length}...`);
+    const host = new URL(ep.playerOrigin).hostname;
+    process.stdout.write(`  ตอน ${ep.epNum}/${episodes.length} [${host}]...`);
 
-    const old = reuse.find(ep.epNum, { notUrls: [ep.embedUrl] });
-    let streamUrl = old?.url || null;
+    const old = reuse.find(ep.epNum);
     if (old) {
-      process.stdout.write(' ♻️  ใช้ลิงก์เดิม ✅\n');
+      process.stdout.write(' ♻️  มีในไฟล์แล้ว ข้ามการตรวจ ✅\n');
     } else {
       try {
-        const result = await resolveEpisodeStream(ep, parentDomain);
-        streamUrl = result.streamUrl;
+        const result = await verifyEpisodeStream(ep, parentDomain);
         if (result.status === 'processing') {
           processing.push(ep.epNum);
-          process.stdout.write(` ${ep.embedId.substring(0, 8)}… ⚠️  เว็บยังประมวลผลวิดีโอ (เก็บ URL ไว้ก่อน)\n`);
+          process.stdout.write(` ${ep.embedId.substring(0, 8)}… ⚠️  เว็บยังประมวลผลวิดีโอ (เก็บไว้ก่อน)\n`);
         } else {
-          process.stdout.write(` ${ep.embedId.substring(0, 8)}… ✅\n`);
+          process.stdout.write(` ${ep.embedId.substring(0, 8)}… ✅ (${result.mode})\n`);
         }
       } catch (err) {
-        process.stdout.write(` ⚠️  ${err.message}\n`);
+        failed.push(ep.epNum);
+        process.stdout.write(` ⚠️  ${err.message} (เก็บไว้ก่อน ให้ resolver ลองตอนเล่น)\n`);
       }
     }
 
@@ -315,8 +336,9 @@ async function main() {
     stations.push({
       name: utils.buildStationName(ep.epNum, epTitle, isDubbedTrack),
       ...(epThumb && { image: epThumb }),
-      url: streamUrl || ep.embedUrl,
-      referer: embedReferer(ep.embedId),
+      url: resolverUrl(ep, parentDomain),
+      resolver: RESOLVER_NAME,
+      referer: embedReferer(ep),
       release_date: tmdbEp?.air_date || '',
     });
 
@@ -353,7 +375,10 @@ async function main() {
   console.log(`   ไฟล์: ${outputFile}`);
   if (processing.length) {
     console.log(`\n⚠️  ตอนที่เว็บยังประมวลผลวิดีโอไม่เสร็จ (เล่นยังไม่ได้ตอนนี้): ${processing.join(', ')}`);
-    console.log('   URL ที่เก็บไว้จะใช้ได้เองเมื่อเว็บแปลงเสร็จ — ตรวจซ้ำภายหลังโดยรัน script นี้ใหม่');
+    console.log('   playlist เก็บ embed + resolver ไว้แล้ว จะเล่นได้เองเมื่อเว็บแปลงเสร็จ — ตรวจซ้ำโดยรัน script นี้ใหม่ (ไม่ใส่ --only-new)');
+  }
+  if (failed.length) {
+    console.log(`\n⚠️  ตอนที่ตรวจ stream ไม่ผ่าน (ดู error ด้านบน): ${failed.join(', ')}`);
   }
 }
 

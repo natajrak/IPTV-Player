@@ -111,6 +111,12 @@ function eventKey(ev) {
 /* ===== State ===== */
 let navHistory = [];
 let currentStations = [];
+/** trackMode ของสื่อที่กำลังเล่น — event ของ hls อ่านค่านี้ จึงสลับ track ได้โดยไม่สร้าง hls ใหม่ */
+let activeTrackMode = null;
+/** ตัวระบุไฟล์ที่กำลังเล่น (ดู mediaKeyOf) — "" = ไม่มี */
+let currentMediaKey = "";
+/** stations ที่ station ปัจจุบันเล่นอยู่ — ใช้ตัดสินว่าเป็นการสลับ track ในภาคเดียวกันหรือไม่ */
+let playingStationList = null;
 let currentIndex = 0;
 let hls = null;
 let upnextCountdown = null;
@@ -137,6 +143,7 @@ const STREAM_RESOLVERS = {
   "anime-hdzero":
     "https://shy-haze-2452.natajrak-p.workers.dev/resolve/anime-hdzero",
   zmdb: "https://shy-haze-2452.natajrak-p.workers.dev/resolve/zmdb",
+  getplayer: "https://shy-haze-2452.natajrak-p.workers.dev/resolve/getplayer",
 };
 
 /** Resolve station ที่มี `resolver` flag → fresh stream URL */
@@ -342,6 +349,11 @@ const btnFullscreen = document.getElementById("btn-fullscreen");
 const btnEpisodes = document.getElementById("btn-episodes");
 const btnShuffle = document.getElementById("btn-shuffle");
 const btnAutoSkip = document.getElementById("btn-auto-skip");
+const qualityWrap = document.querySelector(".quality-wrap");
+const btnQuality = document.getElementById("btn-quality");
+const qualityLabel = document.getElementById("quality-label");
+const qualityMenu = document.getElementById("quality-menu");
+const qualityMenuList = document.getElementById("quality-menu-list");
 const btnPrevCheckpoint = document.getElementById("btn-prev-checkpoint");
 const btnNextCheckpoint = document.getElementById("btn-next-checkpoint");
 const skipSegmentBtn = document.getElementById("skip-segment-btn");
@@ -987,6 +999,11 @@ function isTVBackKey(e) {
 
 function handleTVBack() {
   if (!playerOverlay.classList.contains("hidden")) {
+    if (!qualityMenu.classList.contains("hidden")) {
+      closeQualityMenu({ restoreFocus: true });
+      showPlayerUI();
+      return true;
+    }
     if (!epPanel.classList.contains("hidden")) {
       epPanel.classList.add("hidden");
       btnEpisodes.focus({ preventScroll: true });
@@ -1069,6 +1086,7 @@ function getFocusZone(el) {
   if (el.classList?.contains("card")) return "card";
   // แผงเลือกตอน (เปิดทับ player) — จัดเป็น zone เดียว จะได้ล็อกการเลื่อนไว้ในแผง
   if (el.closest?.("#ep-panel")) return "eppanel";
+  if (el.closest?.("#quality-menu")) return "qualitymenu";
   if (el.closest?.("#search-results")) return "search";
   // section-header ต้องมาก่อน #pagination: ในแอป pagination ย้ายเข้าไปอยู่ใน section-header
   // → ปุ่มหน้าเลยเป็น zone "section" เดียวกับ back/sort เลื่อนซ้าย/ขวาข้ามกันได้ในแถวเดียว
@@ -1110,6 +1128,10 @@ function getDirectionalCandidates(current, directionKey, elements) {
   // ไม่งั้นกดลงจะไปโดนการ์ดที่อยู่หลัง dropdown แทนผลลัพธ์ถัดไป
   if (zone === "search") {
     return elements.filter((el) => getFocusZone(el) === "search");
+  }
+
+  if (zone === "qualitymenu") {
+    return elements.filter((el) => getFocusZone(el) === "qualitymenu");
   }
 
   // อยู่ในแผงเลือกตอน: ล็อกการเลื่อนไว้ในแผง ไม่งั้นกดลง/ขึ้นถึงขอบจะหลุดไปโดน seekbar/ปุ่ม player ข้างหลัง
@@ -1311,7 +1333,10 @@ function queueFocusRefresh() {
     }
 
     const preferred = !playerOverlay.classList.contains("hidden")
-      ? !epPanel.classList.contains("hidden")
+      ? !qualityMenu.classList.contains("hidden")
+        ? qualityMenuList.querySelector(".quality-item.active") ||
+          qualityMenuList.querySelector(".quality-item")
+        : !epPanel.classList.contains("hidden")
         ? epPanelGrid.querySelector(".ep-card.active") ||
           epPanelGrid.querySelector(".ep-card")
         : btnPlayPause
@@ -2551,13 +2576,29 @@ function hidePlayerNotice() {
   playerNotice.classList.add("hidden");
 }
 
-function playEpisode(index, inheritedReferer) {
+/**
+ * @param {{ keepPosition?: boolean }} [options] keepPosition = ผู้ใช้เลือก track เสียงอื่นของภาคเดียวกัน
+ *   (จาก episode panel) → เล่นต่อจากเวลาเดิม: ไฟล์เดียวกันสลับ track ทันที, คนละไฟล์โหลดใหม่ที่เวลาเดิม
+ */
+function playEpisode(index, inheritedReferer, { keepPosition = false } = {}) {
   const station = currentStations[index];
   if (!station) {
     closePlayer();
     return;
   }
 
+  const prevStation =
+    playingStationList === currentStations ? currentStations[currentIndex] : null;
+  const isTrackSwitch =
+    keepPosition &&
+    !playerVideo.ended &&
+    !!prevStation &&
+    prevStation !== station &&
+    TRACK_LABEL_RE.test(String(prevStation.name || "").trim()) &&
+    TRACK_LABEL_RE.test(String(station.name || "").trim());
+  const resumeAt = isTrackSwitch ? Number(playerVideo.currentTime) || 0 : 0;
+  const resumePlaying = !isTrackSwitch || !playerVideo.paused;
+  playingStationList = currentStations;
   currentIndex = index;
   recordShufflePlay(station);
   const referer = station.referer ?? inheritedReferer ?? null;
@@ -2613,9 +2654,11 @@ function playEpisode(index, inheritedReferer) {
   if (!epPanel.classList.contains("hidden")) renderEpPanel();
 
   cancelUpnext();
-  resetProgress();
+  if (!isTrackSwitch) {
+    resetProgress();
+    showPlayerLoading(true);
+  }
   hidePlayerNotice();
-  showPlayerLoading(true);
   loadSeekPreview();
 
   // ถ้ากำลัง AirPlay/Cast อยู่ ต้องข้าม HLS.js → ใช้ native source ต่อเนื่อง
@@ -2625,12 +2668,29 @@ function playEpisode(index, inheritedReferer) {
   //     (สำหรับเว็บที่ stream URL มี HMAC signature หมดอายุเร็ว เช่น anifume)
   const epochAtPlay = ++playEpisodeEpoch;
   startSkipSegments(station);
-  const playerOpts = { forceNative: isCurrentlyCasting() };
+  const playerOpts = {
+    forceNative: isCurrentlyCasting(),
+    trackMode: getStationTrackMode(station),
+  };
+  const startStream = (streamUrl) => {
+    if (isTrackSwitch) {
+      if (
+        mediaKeyOf(streamUrl) === currentMediaKey &&
+        switchTracksInPlace(playerOpts.trackMode)
+      )
+        return;
+      resetProgress();
+      showPlayerLoading(true);
+      playerOpts.startTime = resumeAt;
+      playerOpts.autoplay = resumePlaying;
+    }
+    setupVideoSource(streamUrl, referer, playerOpts);
+  };
   if (station.resolver) {
     resolveStreamUrl(station)
       .then((resolvedUrl) => {
         if (epochAtPlay !== playEpisodeEpoch) return; // user changed ep — abort
-        setupVideoSource(resolvedUrl, referer, playerOpts);
+        startStream(resolvedUrl);
       })
       .catch((err) => {
         if (epochAtPlay !== playEpisodeEpoch) return;
@@ -2639,7 +2699,7 @@ function playEpisode(index, inheritedReferer) {
         showPlayerNotice(`โหลดสตรีมไม่สำเร็จ: ${err.message || err}`);
       });
   } else {
-    setupVideoSource(url, referer, playerOpts);
+    startStream(url);
   }
 
   playerVideo.onended = () => scheduleNext();
@@ -2682,8 +2742,15 @@ function isProxiedHlsStream(url) {
 function setupVideoSource(
   url,
   referer,
-  { forceNative = false, startTime = 0, autoplay = true } = {},
+  {
+    forceNative = false,
+    startTime = 0,
+    autoplay = true,
+    trackMode = null,
+  } = {},
 ) {
+  activeTrackMode = trackMode;
+  currentMediaKey = mediaKeyOf(url);
   url = toLocalHlsProxy(url);
   const isHlsUrl = /\.m3u8($|\?)/i.test(String(url || ""));
   const isDirectMediaUrl =
@@ -2757,11 +2824,24 @@ function setupVideoSource(
       mediaRetries = 0;
       failedUntil = -1;
     });
+    hls.on(Hls.Events.LEVEL_SWITCHED, updateQualityLabel);
+    hls.on(Hls.Events.AUDIO_TRACKS_UPDATED, () =>
+      applyHlsAudioPref(activeTrackMode),
+    );
+    hls.on(Hls.Events.SUBTITLE_TRACKS_UPDATED, () =>
+      applyHlsSubtitlePref(activeTrackMode),
+    );
+    hls.on(Hls.Events.SUBTITLE_TRACK_SWITCH, () =>
+      applyHlsSubtitlePref(activeTrackMode),
+    );
     hls.on(Hls.Events.MANIFEST_PARSED, () => {
       if (hls?.levels?.length > 0) {
         hls.startLevel = hls.levels.length - 1;
         hls.currentLevel = -1;
       }
+      applyHlsAudioPref(activeTrackMode);
+      applyHlsSubtitlePref(activeTrackMode);
+      setupQualityUI();
       if (startTime > 0) {
         try {
           playerVideo.currentTime = startTime;
@@ -2823,6 +2903,7 @@ function setupVideoSource(
           );
           destroyHls();
           playerVideo.src = url;
+          bindNativeTrackPref(activeTrackMode);
           playerVideo.load();
           if (startTime > 0) {
             playerVideo.addEventListener(
@@ -2890,6 +2971,7 @@ function setupVideoSource(
     // src เพราะเช็คว่า media.src !== internal mediaSrc แล้ว จึงข้ามไป)
     playerVideo.src = url;
     destroyHls();
+    bindNativeTrackPref(activeTrackMode);
     const onReady = () => {
       if (startTime > 0) {
         try {
@@ -3286,6 +3368,135 @@ btnEpisodes.addEventListener("click", (e) => {
   queueFocusRefresh();
 });
 
+/* ===== Quality selector (HLS levels) ===== */
+
+/**
+ * ตัวเลือกความละเอียดจาก hls.levels — รวม level ที่สูงเท่ากันเหลือตัว bitrate สูงสุด
+ * เรียงสูง → ต่ำ, level ที่ไม่มี height (เช่น audio-only) ไม่นับ
+ * @returns {{idx:number, height:number, bitrate:number}[]}
+ */
+function getQualityOptions() {
+  if (!hls?.levels?.length) return [];
+  const byHeight = new Map();
+  hls.levels.forEach((lv, idx) => {
+    const height = Number(lv?.height) || 0;
+    if (!height) return;
+    const prev = byHeight.get(height);
+    if (!prev || (lv.bitrate || 0) > prev.bitrate)
+      byHeight.set(height, { idx, height, bitrate: lv.bitrate || 0 });
+  });
+  return [...byHeight.values()].sort((a, b) => b.height - a.height);
+}
+
+/** ชื่อเรียกตามความสูง (ใช้เป็นบรรทัดรองในเมนู) */
+function qualityTierName(height) {
+  if (height >= 2160) return "4K";
+  if (height >= 1440) return "2K";
+  if (height >= 1080) return "Full HD";
+  if (height >= 720) return "HD";
+  return "SD";
+}
+
+/** โชว์ปุ่มเฉพาะสตรีมที่มีความละเอียดให้เลือกจริง (≥ 2 ระดับ) */
+function setupQualityUI() {
+  const show = getQualityOptions().length >= 2;
+  qualityWrap.hidden = !show;
+  if (show) updateQualityLabel();
+  else closeQualityMenu();
+}
+
+/** ซ่อนปุ่ม/เมนู — ตอนเปลี่ยน source หรือปิด player */
+function resetQualityUI() {
+  closeQualityMenu();
+  qualityWrap.hidden = true;
+}
+
+/** label บนปุ่ม: ล็อกไว้ = "1080p", อัตโนมัติ = "Auto" + ระดับที่กำลังโหลด */
+function updateQualityLabel() {
+  if (!hls?.levels?.length || qualityWrap.hidden) return;
+  if (hls.manualLevel >= 0 && hls.levels[hls.manualLevel]?.height) {
+    qualityLabel.textContent = hls.levels[hls.manualLevel].height + "p";
+    return;
+  }
+  const playing = hls.levels[hls.currentLevel] || hls.levels[hls.loadLevel];
+  qualityLabel.textContent = playing?.height ? "Auto · " + playing.height + "p" : "Auto";
+}
+
+function buildQualityMenu() {
+  const manual = hls.manualLevel >= 0 ? hls.manualLevel : -1;
+  const items = [
+    { idx: -1, label: "อัตโนมัติ", sub: "ปรับตามความเร็วเน็ต" },
+    ...getQualityOptions().map((o) => ({
+      idx: o.idx,
+      label: o.height + "p",
+      sub:
+        qualityTierName(o.height) +
+        (o.bitrate ? " · " + (o.bitrate / 1e6).toFixed(1) + " Mbps" : ""),
+    })),
+  ];
+  qualityMenuList.innerHTML = "";
+  items.forEach((it) => {
+    const active = it.idx === manual;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "quality-item" + (active ? " active" : "");
+    btn.setAttribute("role", "menuitemradio");
+    btn.setAttribute("aria-checked", active ? "true" : "false");
+    btn.innerHTML =
+      '<i class="fi fi-rr-check quality-check" aria-hidden="true"></i>' +
+      '<span class="quality-item-text"><span>' +
+      esc(it.label) +
+      '</span><span class="quality-item-sub">' +
+      esc(it.sub) +
+      "</span></span>";
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      applyQualityLevel(it.idx);
+    });
+    qualityMenuList.appendChild(btn);
+  });
+}
+
+/** idx = index ใน hls.levels, -1 = อัตโนมัติ (ABR) */
+function applyQualityLevel(idx) {
+  if (!hls) return;
+  hls.currentLevel = idx;
+  closeQualityMenu({ restoreFocus: true });
+  updateQualityLabel();
+  showPlayerUI();
+}
+
+function openQualityMenu() {
+  if (!hls || qualityWrap.hidden) return;
+  epPanel.classList.add("hidden");
+  buildQualityMenu();
+  qualityMenu.style.right = "";
+  qualityMenu.classList.remove("hidden");
+  btnQuality.setAttribute("aria-expanded", "true");
+  const overflowLeft = qualityMenu.getBoundingClientRect().left - 8;
+  if (overflowLeft < 0) qualityMenu.style.right = overflowLeft + "px";
+  showPlayerUI();
+  focusTVElement(
+    qualityMenuList.querySelector(".quality-item.active") ||
+      qualityMenuList.querySelector(".quality-item"),
+  );
+}
+
+/** @param {{restoreFocus?: boolean}} [opts] restoreFocus = คืนโฟกัสให้ปุ่ม (รีโมท/คีย์บอร์ด) */
+function closeQualityMenu({ restoreFocus = false } = {}) {
+  if (qualityMenu.classList.contains("hidden")) return;
+  qualityMenu.classList.add("hidden");
+  btnQuality.setAttribute("aria-expanded", "false");
+  if (restoreFocus) btnQuality.focus({ preventScroll: true });
+}
+
+btnQuality.addEventListener("click", (e) => {
+  e.stopPropagation();
+  if (qualityMenu.classList.contains("hidden")) openQualityMenu();
+  else closeQualityMenu({ restoreFocus: true });
+});
+qualityMenu.addEventListener("click", (e) => e.stopPropagation());
+
 epPanelClose.addEventListener("click", () => {
   epPanel.classList.add("hidden");
   btnEpisodes.focus({ preventScroll: true });
@@ -3391,7 +3602,7 @@ function renderEpPanel() {
         if (normalizeKey(tName) !== normalizeKey(moviePartQueueTrack))
           rebuildMoviePartQueue(tName);
       }
-      playEpisode(i, panelReferer);
+      playEpisode(i, panelReferer, { keepPosition: true });
       renderEpPanel(); // refresh active state
     });
     card.addEventListener("keydown", (e) => {
@@ -3414,6 +3625,9 @@ function renderEpPanel() {
 
 // Close panel when clicking outside
 playerOverlay.addEventListener("click", (e) => {
+  if (!qualityMenu.classList.contains("hidden") && !qualityWrap.contains(e.target)) {
+    closeQualityMenu();
+  }
   if (!epPanel.contains(e.target) && e.target !== btnEpisodes) {
     if (!epPanel.classList.contains("hidden")) {
       epPanel.classList.add("hidden");
@@ -3486,6 +3700,7 @@ function updateVolumeUI() {
       forceNative: true,
       startTime: savedTime,
       autoplay: wasPlaying,
+      trackMode: getStationTrackMode(station),
     });
     return true;
   }
@@ -3503,6 +3718,7 @@ function updateVolumeUI() {
       forceNative: false,
       startTime: savedTime,
       autoplay: wasPlaying,
+      trackMode: getStationTrackMode(station),
     });
   }
 
@@ -3793,11 +4009,13 @@ function showPlayerUI() {
   if (
     !playerVideo.paused &&
     epPanel.classList.contains("hidden") &&
+    qualityMenu.classList.contains("hidden") &&
     !mouseOverPlayerControls
   ) {
     idleTimer = setTimeout(() => {
       playerOverlay.classList.remove("show-ui");
       epPanel.classList.add("hidden");
+      closeQualityMenu();
     }, 3000);
   }
 }
@@ -3815,6 +4033,7 @@ let seekOnlyTimer = null;
 function showSeekOnlyUI({ hold = false } = {}) {
   playerOverlay.classList.remove("show-ui");
   epPanel.classList.add("hidden");
+  closeQualityMenu();
   clearTimeout(idleTimer);
   clearTimeout(seekOnlyTimer);
   playerOverlay.classList.remove("seek-only-out");
@@ -4634,6 +4853,8 @@ function closePlayer() {
     } catch (e) {}
   }
   destroyHls();
+  currentMediaKey = "";
+  playingStationList = null;
   hidePlayerNotice();
   hidePlayerLoading();
   playerVideo.pause();
@@ -4673,6 +4894,142 @@ function destroyHls() {
     hls.destroy();
     hls = null;
   }
+  clearNativeTrackPref();
+  resetQualityUI();
+}
+
+/**
+ * ชนิด track ของ station ที่กำลังเล่น — ใช้เลือก audio/subtitle ใน stream ที่มีหลาย track
+ * (เช่น zmdb: asset เดียวมีเสียงไทย + อังกฤษ + subtitle หลายภาษา)
+ * movie: station.name คือชื่อ track | series: ชื่อ track คือ playerSectionTitle
+ * @returns {"sub"|"dub"|null} sub = เสียงต้นฉบับ + ซับไทย, dub = เสียงไทย ปิดซับ, null = ไม่แตะ
+ */
+function getStationTrackMode(station) {
+  const name = String(station?.name || "").trim();
+  const label = TRACK_LABEL_RE.test(name)
+    ? name
+    : String(playerSectionTitle || "").trim();
+  if (/^ซับ/.test(label)) return "sub";
+  if (/^พากย์/.test(label)) return "dub";
+  return null;
+}
+
+function isThaiMediaTrack(lang, name) {
+  return (
+    /^(th|tha)(-|_|$)/i.test(String(lang || "")) ||
+    /ไทย|thai/i.test(String(name || ""))
+  );
+}
+
+/** index ของ audio ที่ควรเล่น ({lang,name}[]) — -1 = ไม่เปลี่ยน */
+function pickAudioTrackIndex(tracks, mode) {
+  const thai = tracks.map((t) => isThaiMediaTrack(t.lang, t.name));
+  if (mode === "dub") return thai.indexOf(true);
+  const english = tracks.findIndex(
+    (t, i) => !thai[i] && /^en/i.test(String(t.lang || "")),
+  );
+  return english >= 0 ? english : thai.indexOf(false);
+}
+
+function applyHlsAudioPref(mode) {
+  const tracks = hls?.audioTracks || [];
+  if (!mode || tracks.length < 2) return;
+  const idx = pickAudioTrackIndex(tracks, mode);
+  if (idx >= 0 && hls.audioTrack !== idx) hls.audioTrack = idx;
+}
+
+function applyHlsSubtitlePref(mode) {
+  const tracks = hls?.subtitleTracks || [];
+  if (!mode || !tracks.length) return;
+  const idx =
+    mode === "sub"
+      ? tracks.findIndex((t) => isThaiMediaTrack(t.lang, t.name))
+      : -1;
+  hls.subtitleDisplay = idx >= 0;
+  if (hls.subtitleTrack !== idx) hls.subtitleTrack = idx;
+}
+
+let nativeTrackPrefCleanup = null;
+
+/**
+ * ตัวระบุไฟล์ของ stream URL (แกะ url= ของ worker proxy ออกก่อน)
+ * zmdb: token ใน URL เปลี่ยนได้ทุกครั้งที่ resolve → ใช้ asset id แทน
+ */
+function mediaKeyOf(url) {
+  let raw = String(url || "");
+  try {
+    const inner = new URL(raw).searchParams.get("url");
+    if (inner) raw = inner;
+  } catch (_) {}
+  const zmdb = /zmdb\.net\/hls\/([a-f0-9]{24})\//i.exec(raw);
+  return zmdb ? `zmdb:${zmdb[1]}` : raw;
+}
+
+/** สลับ audio/subtitle ของไฟล์ที่เล่นอยู่ โดยไม่โหลดใหม่ — false = ไฟล์นี้ไม่มี track ให้สลับ */
+function switchTracksInPlace(mode) {
+  if (hls) {
+    const hasTracks =
+      (hls.audioTracks || []).length > 1 ||
+      (hls.subtitleTracks || []).length > 0;
+    if (!hasTracks) return false;
+    activeTrackMode = mode;
+    applyHlsAudioPref(mode);
+    applyHlsSubtitlePref(mode);
+    return true;
+  }
+  if (!playerVideo.currentSrc || playerVideo.error) return false;
+  const audio = playerVideo.audioTracks;
+  const text = playerVideo.textTracks;
+  if (!((audio && audio.length > 1) || (text && text.length > 0))) return false;
+  activeTrackMode = mode;
+  bindNativeTrackPref(mode);
+  return true;
+}
+
+function clearNativeTrackPref() {
+  if (nativeTrackPrefCleanup) nativeTrackPrefCleanup();
+  nativeTrackPrefCleanup = null;
+}
+
+/** native HLS (Safari): เลือก audio/subtitle ตาม mode ทุกครั้งที่ track โผล่ระหว่างโหลด */
+function bindNativeTrackPref(mode) {
+  clearNativeTrackPref();
+  if (!mode) return;
+  const apply = () => {
+    const audio = playerVideo.audioTracks;
+    if (audio && audio.length > 1) {
+      const list = Array.from(audio, (a) => ({
+        lang: a.language,
+        name: a.label,
+      }));
+      const idx = pickAudioTrackIndex(list, mode);
+      if (idx >= 0 && !audio[idx].enabled) {
+        for (let i = 0; i < audio.length; i++) audio[i].enabled = i === idx;
+      }
+    }
+    const text = playerVideo.textTracks;
+    if (!text) return;
+    let shown = false;
+    for (let i = 0; i < text.length; i++) {
+      const t = text[i];
+      if (t.kind !== "subtitles" && t.kind !== "captions") continue;
+      const want =
+        mode === "sub" && !shown && isThaiMediaTrack(t.language, t.label);
+      if (want) shown = true;
+      const nextMode = want ? "showing" : "disabled";
+      if (t.mode !== nextMode) t.mode = nextMode;
+    }
+  };
+  const lists = [playerVideo.audioTracks, playerVideo.textTracks].filter(
+    (l) => l && typeof l.addEventListener === "function",
+  );
+  lists.forEach((l) => l.addEventListener("addtrack", apply));
+  playerVideo.addEventListener("loadedmetadata", apply);
+  nativeTrackPrefCleanup = () => {
+    lists.forEach((l) => l.removeEventListener("addtrack", apply));
+    playerVideo.removeEventListener("loadedmetadata", apply);
+  };
+  apply();
 }
 
 playerBack.addEventListener("click", closePlayer);

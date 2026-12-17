@@ -1,18 +1,22 @@
 {
     "name": "ภาค 5",
-    "image": "https://image.tmdb.org/t/p/original/dWIAOC9EKFehGs3CYvDQih3hxaG.jpg",
+    "image": "https://image.tmdb.org/t/p/original/5aOyriWkPec0zUDxmHFP9qMmBaj.jpg",
     "stations": [
         {
             "name": "พากย์ไทย",
-            "image": "https://image.tmdb.org/t/p/original/dWIAOC9EKFehGs3CYvDQih3hxaG.jpg",
-            "url": "https://shy-haze-2452.natajrak-p.workers.dev/?url=https%3A%2F%2Fplay.mv18k.com%2Fhls%2F49UV9QduP8pbbsQt.m3u8&referer=https%3A%2F%2Fplay.mv18k.com%2F",
-            "referer": "https://www.nungfreethai.com/harry-potter-and-the-order-of-the-phoenix/"
+            "image": "https://image.tmdb.org/t/p/original/5aOyriWkPec0zUDxmHFP9qMmBaj.jpg",
+            "url": "https://zmdb.net/embed?id=675&type=movie",
+            "resolver": "zmdb",
+            "referer": "https://fullhd-24.com/harry-potter-and-the-order-of-the-phoenix-2007/",
+            "release_date": "2007-07-08"
         },
         {
             "name": "ซับไทย",
-            "image": "https://image.tmdb.org/t/p/original/dWIAOC9EKFehGs3CYvDQih3hxaG.jpg",
-            "url": "https://play.mv18k.com/hls/GbP45NQves-qib5k.m3u8",
-            "referer": "https://www.nungfreethai.com/harry-potter-and-the-order-of-the-phoenix/"
+            "image": "https://image.tmdb.org/t/p/original/5aOyriWkPec0zUDxmHFP9qMmBaj.jpg",
+            "url": "https://zmdb.net/embed?id=675&type=movie&lang=sub",
+            "resolver": "zmdb",
+            "referer": "https://fullhd-24.com/harry-potter-and-the-order-of-the-phoenix-2007/",
+            "release_date": "2007-07-08"
         }
     ],
     "release_date": "2007-07-08",

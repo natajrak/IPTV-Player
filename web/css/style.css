@@ -1175,6 +1175,21 @@ body.ptr-settling #ptr {
   touch-action: manipulation;
 }
 
+/* ซับ (subtitle track ของ HLS) ยกขึ้นพ้นแถบ control ตอน control แสดง */
+#player-video::-webkit-media-text-track-container {
+  transition: transform 0.2s ease;
+}
+
+#player-overlay.show-ui #player-video::-webkit-media-text-track-container {
+  transform: translateY(-76px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #player-video::-webkit-media-text-track-container {
+    transition: none;
+  }
+}
+
 /* Player loading spinner */
 .player-loading {
   position: absolute;
@@ -1551,6 +1566,112 @@ body.ptr-settling #ptr {
   font-size: 14px;
   line-height: 1;
   display: block;
+}
+
+/* ===== Quality selector (โชว์เฉพาะสตรีมที่มีความละเอียดให้เลือก ≥ 2 ระดับ) ===== */
+.quality-wrap {
+  position: relative;
+  display: inline-flex;
+}
+.quality-wrap[hidden] {
+  display: none;
+}
+#btn-quality {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+#btn-quality i {
+  font-size: 14px;
+  line-height: 1;
+  display: block;
+}
+#btn-quality[aria-expanded="true"] {
+  background: rgba(255, 255, 255, .15);
+}
+#quality-menu {
+  position: absolute;
+  bottom: calc(100% + 12px);
+  right: 0;
+  min-width: 212px;
+  padding: 6px;
+  background: rgba(15, 15, 15, .96);
+  border: 1px solid rgba(255, 255, 255, .12);
+  border-radius: 12px;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, .8);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  z-index: 13;
+  transform-origin: bottom right;
+  animation: quality-menu-in .18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+#quality-menu.hidden {
+  display: none;
+}
+@keyframes quality-menu-in {
+  from { opacity: 0; transform: translateY(6px) scale(.98); }
+  to { opacity: 1; transform: none; }
+}
+#quality-menu-title {
+  margin: 0;
+  padding: 8px 12px 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, .62);
+}
+#quality-menu-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+#player-btn-row .quality-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+.quality-item-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 1;
+  min-width: 0;
+}
+.quality-item-sub {
+  font-size: 0.72rem;
+  font-weight: 400;
+  color: rgba(255, 255, 255, .62);
+}
+#player-btn-row .quality-item .quality-check {
+  width: 14px;
+  flex-shrink: 0;
+  font-size: 13px;
+  color: var(--accent);
+  visibility: hidden;
+}
+#player-btn-row .quality-item.active .quality-check {
+  visibility: visible;
+}
+@media (max-width: 600px) {
+  #quality-menu {
+    min-width: 196px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #quality-menu {
+    animation: none;
+  }
 }
 
 /* ===== Auto skip toggle ===== */
@@ -2222,6 +2343,10 @@ body.ptr-settling #ptr {
 .no-flex-gap #player-header > * + * { margin-left: 12px; }
 .no-flex-gap .bar-group > * + * { margin-left: 4px; }
 .no-flex-gap #btn-episodes > * + * { margin-left: 4px; }
+.no-flex-gap #btn-quality > * + * { margin-left: 5px; }
+.no-flex-gap #quality-menu-list > * + * { margin-top: 2px; }
+.no-flex-gap .quality-item > * + * { margin-left: 10px; }
+.no-flex-gap .quality-item-text > * + * { margin-top: 3px; }
 .no-flex-gap #ep-panel-tabs > * + * { margin-left: 8px; }
 .no-flex-gap #ep-panel-grid > * + * { margin-top: 10px; }
 .no-flex-gap .ep-card-label > * + * { margin-top: 3px; }
