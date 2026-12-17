@@ -91,9 +91,15 @@ async function getTmdbEpisodes(tvId, apiKey, season = 1, language = 'en-US') {
   return (await getTmdbSeason(tvId, apiKey, season, language)).episodes;
 }
 
+/** URL รูป backdrop (แนวนอน) ของผลลัพธ์ TMDB (movie/tv) — null ถ้าไม่มี */
+function tmdbBackdropUrl(item) {
+  return item?.backdrop_path ? `${TMDB_IMG}${item.backdrop_path}` : null;
+}
+
 module.exports = {
   TMDB_BASE,
   TMDB_IMG,
+  tmdbBackdropUrl,
   searchTmdbTv,
   searchTmdbMovie,
   getTmdbShow,

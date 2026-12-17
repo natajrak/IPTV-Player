@@ -295,7 +295,7 @@ async function main() {
     console.log(` ✅ ${streamUrl}`);
 
     const partSeason = seasonNum || 1;
-    const partPlaylist = io.buildPartFile({ outputPath, season: partSeason, posterUrl, trackName, streamUrl, sourceUrl: pageUrl });
+    const partPlaylist = io.buildPartFile({ stationImage: tmdb.tmdbBackdropUrl(tmdbShow), outputPath, season: partSeason, posterUrl, trackName, streamUrl, sourceUrl: pageUrl });
     const newStation = partPlaylist.stations.find((st) => st.name === trackName);
     if (newStation) newStation.release_date = tmdbShow?.release_date || '';
     io.stampPlaylist(partPlaylist, tmdbShow, true);

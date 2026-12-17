@@ -291,6 +291,7 @@ async function main() {
 
       const partSeason = seasonNum || 1;
       const partPlaylist = io.buildPartFile({
+        stationImage: tmdb.tmdbBackdropUrl(tmdbShow),
         outputPath, season: partSeason, posterUrl, trackName,
         streamUrl, sourceUrl: urls[0],
       });

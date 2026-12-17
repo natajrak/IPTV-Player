@@ -6,6 +6,7 @@
 const fs = require('fs');
 const path = require('path');
 const io = require('./playlist-io');
+const tmdb = require('./tmdb');
 
 /**
  * @param {object} p
@@ -20,7 +21,7 @@ function writeMovie({ paths, outputFile, slugFile, mainSlugArg, season, seriesTi
   let partPlaylist = null;
   for (const t of tracks) {
     partPlaylist = io.buildPartFile({
-      outputPath, season, posterUrl, trackName: t.trackName, streamUrl: t.streamUrl, sourceUrl: t.referer || null,
+      outputPath, season, posterUrl, stationImage: tmdb.tmdbBackdropUrl(tmdbShow), trackName: t.trackName, streamUrl: t.streamUrl, sourceUrl: t.referer || null,
       resolver: t.resolver || null,
     });
     const st = partPlaylist.stations.find((s) => s.name === t.trackName);

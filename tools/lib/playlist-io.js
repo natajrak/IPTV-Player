@@ -247,12 +247,16 @@ function buildOrMergePlaylist({
   };
 }
 
-// Build/update movie part file ({tmdbId}-{slug}.txt)
-function buildPartFile({ outputPath, season, posterUrl, trackName, streamUrl, sourceUrl = null, resolver = null }) {
+/**
+ * Build/update movie part file ({tmdbId}-{slug}.txt)
+ * stationImage = รูปการ์ด track (backdrop แนวนอน) — ไม่มีใช้ posterUrl; ใช้กับทุก track ในภาคนี้
+ */
+function buildPartFile({ outputPath, season, posterUrl, stationImage = null, trackName, streamUrl, sourceUrl = null, resolver = null }) {
   const partName = `ภาค ${season}`;
+  const trackImage = stationImage || posterUrl;
   const newStation = {
     name: trackName,
-    image: posterUrl,
+    image: trackImage,
     url: streamUrl,
     // เว็บที่ stream URL หมดอายุ (signed) เก็บ player page URL + resolver flag
     // ให้ Player ไป resolve เอาสตรีมสดตอนกดเล่น เหมือนฝั่ง series
@@ -273,6 +277,7 @@ function buildPartFile({ outputPath, season, posterUrl, trackName, streamUrl, so
   playlist.name = partName;
   playlist.image = posterUrl;
   playlist.stations = (playlist.stations || []).filter((s) => s.name !== trackName);
+  if (stationImage) playlist.stations.forEach((s) => { s.image = stationImage; });
   playlist.stations.push(newStation);
   playlist.stations.sort((a, b) => {
     if (a.name === 'พากย์ไทย') return -1;

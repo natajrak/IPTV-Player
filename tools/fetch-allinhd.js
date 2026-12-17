@@ -240,6 +240,7 @@ async function main() {
 
       // Use track derived from page (may differ from default --track convention)
       const partPlaylist = io.buildPartFile({
+        stationImage: tmdb.tmdbBackdropUrl(tmdbShow),
         outputPath: partPath, season: partSeason, posterUrl,
         trackName: track, streamUrl, sourceUrl: pageUrl,
       });

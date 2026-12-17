@@ -369,6 +369,7 @@ async function main() {
       const s = stations[0];
       if (!s) { console.error('❌ ไม่พบ stream URL'); process.exit(1); }
       const partPlaylist = io.buildPartFile({
+        stationImage: tmdb.tmdbBackdropUrl(tmdbShow),
         outputPath, season: playlistSeasonNum, posterUrl, trackName,
         streamUrl: s.url, sourceUrl: s.referer,
       });

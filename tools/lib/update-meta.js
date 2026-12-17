@@ -90,6 +90,7 @@ async function runUpdateMeta(ctx) {
       if (!tmdbResult) { console.error('❌ ไม่พบใน TMDB'); process.exit(1); }
     }
     const tmdbPoster = `${TMDB_IMG}${tmdbResult.poster_path}`;
+    const trackImage = tmdb.tmdbBackdropUrl(tmdbResult) || tmdbPoster;
     const tmdbEnName = tmdbResult.title || rawTitle;
     const tmdbThName = await tmdb.getTmdbMovieNameTh(tmdbResult.id, tmdbKey);
     const tmdbName = formatSeriesTitle(tmdbEnName, tmdbThName);
@@ -134,7 +135,7 @@ async function runUpdateMeta(ctx) {
     } else if (isLegacyMovie) {
       if (doPoster) {
         playlist.image = tmdbPoster;
-        (playlist.stations || []).forEach((s) => { s.image = tmdbPoster; });
+        (playlist.stations || []).forEach((s) => { s.image = trackImage; });
       }
     } else {
       // Modern part file: groups[0].stations
@@ -142,7 +143,7 @@ async function runUpdateMeta(ctx) {
         playlist.image = tmdbPoster;
         (playlist.groups || []).forEach((g) => {
           if (g.image !== undefined) g.image = tmdbPoster;
-          if (Array.isArray(g.stations)) g.stations.forEach((s) => { s.image = tmdbPoster; });
+          if (Array.isArray(g.stations)) g.stations.forEach((s) => { s.image = trackImage; });
         });
       }
     }

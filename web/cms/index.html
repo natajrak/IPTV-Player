@@ -2490,6 +2490,8 @@ const ANIME_SOURCES = [
   { id: 'anime-hit',     label: 'anime-hit',     file: 'fetch-anime-hit.js',     url: 'https://anime-hit.com/'    },
   { id: 'anime108',      label: 'anime108',      file: 'fetch-anime108.js',      url: 'https://www.anime108.com/' },
   { id: 'animeyour',     label: 'animeyour',     file: 'fetch-animeyour.js',     url: 'https://animeyour.com/'    },
+  { id: 'fullhd24',        label: 'fullhd-24', file: 'fetch-fullhd24.js',        url: 'https://fullhd-24.com/', movieOnly: true },
+  { id: 'fullhd24-series', label: 'fullhd-24', file: 'fetch-fullhd24-series.js', url: 'https://fullhd-24.com/', seriesOnly: true },
 ];
 const LIVE_SOURCES = [
   { id: 'nunghd4k', label: 'nunghd4k', file: 'fetch-nunghd4k.js', url: 'https://www.nunghd4k.com/', movieOnly: true },
@@ -2509,8 +2511,8 @@ const LIVE_SOURCES = [
   { id: 'goseries4k', label: 'goseries4k', file: 'fetch-goseries4k.js', url: 'https://goseries4k.com/', seriesOnly: true },
 ];
 const ADD_SCRIPTS = {
-  'anime-series': ANIME_SOURCES,
-  'anime-movie':  ANIME_SOURCES,
+  'anime-series': ANIME_SOURCES.filter(s => !s.movieOnly),
+  'anime-movie':  ANIME_SOURCES.filter(s => !s.seriesOnly),
   // movieOnly / seriesOnly = เว็บ (หรือ script) รองรับแค่ประเภทเดียว → ไม่โชว์ใน tab อีกประเภท
   'series':       LIVE_SOURCES.filter(s => !s.movieOnly),
   'movie':        LIVE_SOURCES.filter(s => !s.seriesOnly),

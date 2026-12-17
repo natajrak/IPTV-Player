@@ -541,6 +541,7 @@ async function main() {
       if (!s) { console.error('❌ ไม่มี stream'); process.exit(1); }
       const partSeason = seasonNum || 1;
       const partPlaylist = io.buildPartFile({
+        stationImage: tmdb.tmdbBackdropUrl(tmdbShow),
         outputPath, season: partSeason, posterUrl, trackName,
         streamUrl: s.url, sourceUrl: urls[0],
       });

@@ -1,12 +1,22 @@
 {
-    "name": "ภาค 1",
+    "name": "ภาค 3",
     "image": "https://image.tmdb.org/t/p/original/8cdWjvZQUExUUTzyp4t6EDMubfO.jpg",
     "stations": [
         {
             "name": "พากย์ไทย",
-            "image": "https://image.tmdb.org/t/p/original/8cdWjvZQUExUUTzyp4t6EDMubfO.jpg",
-            "url": "https://shy-haze-2452.natajrak-p.workers.dev/?url=https%3A%2F%2Fmain.24playerhd.com%2Fnewplaylist%2F9f7f93d203e9ec66ee0418d8%2F9f7f93d203e9ec66ee0418d8.m3u8&referer=https%3A%2F%2Fmain.24playerhd.com%2F",
-            "referer": "https://www.123-hds.com/deadpool-wolverine"
+            "image": "https://image.tmdb.org/t/p/original/by8z9Fe8y7p4jo2YlW2SZDnptyT.jpg",
+            "url": "https://zmdb.net/embed?id=533535&type=movie",
+            "resolver": "zmdb",
+            "referer": "https://fullhd-24.com/deadpool-wolverine-2024/",
+            "release_date": "2024-07-24"
+        },
+        {
+            "name": "ซับไทย",
+            "image": "https://image.tmdb.org/t/p/original/by8z9Fe8y7p4jo2YlW2SZDnptyT.jpg",
+            "url": "https://zmdb.net/embed?id=533535&type=movie&lang=sub",
+            "resolver": "zmdb",
+            "referer": "https://fullhd-24.com/deadpool-wolverine-2024/",
+            "release_date": "2024-07-24"
         }
     ],
     "release_date": "2024-07-24",

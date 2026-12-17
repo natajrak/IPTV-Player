@@ -4,9 +4,19 @@
     "stations": [
         {
             "name": "พากย์ไทย",
-            "image": "https://image.tmdb.org/t/p/original/ufl63EFcc5XpByEV2Ecdw6WJZAI.jpg",
-            "url": "https://shy-haze-2452.natajrak-p.workers.dev/?url=https%3A%2F%2Fmain.24playerhd.com%2Fnewplaylist%2F398be78db1fb4bbe5295a6a9%2F398be78db1fb4bbe5295a6a9.m3u8&referer=https%3A%2F%2Fmain.24playerhd.com%2F",
-            "referer": "https://www.123-hds.com/aquaman"
+            "image": "https://image.tmdb.org/t/p/original/9QusGjxcYvfPD1THg6oW3RLeNn7.jpg",
+            "url": "https://zmdb.net/embed?id=297802&type=movie",
+            "resolver": "zmdb",
+            "referer": "https://fullhd-24.com/aquaman-2018/",
+            "release_date": "2018-12-07"
+        },
+        {
+            "name": "ซับไทย",
+            "image": "https://image.tmdb.org/t/p/original/9QusGjxcYvfPD1THg6oW3RLeNn7.jpg",
+            "url": "https://zmdb.net/embed?id=297802&type=movie&lang=sub",
+            "resolver": "zmdb",
+            "referer": "https://fullhd-24.com/aquaman-2018/",
+            "release_date": "2018-12-07"
         }
     ],
     "release_date": "2018-12-07",
