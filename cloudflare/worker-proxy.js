@@ -36,6 +36,10 @@ const PRE_WARM_SEGMENT_LIMIT = 40; // ภายใต้ subrequest limit ขอ
 // segment ขนาดหลาย MB ที่ส่งผ่าน worker ถูกตัดกลางทางบ่อย (seek แล้วค้าง) → ให้ browser โหลดตรง
 const DIRECT_HOSTS = /(^|\.)(akuma-cdn(-\d+)?\.xyz|fa-new\d+(-[a-z])?\.top|ani\d+\.top)$/i;
 
+// segment host ที่ต้องผ่าน worker (ไม่มี CORS) แต่ชิ้นใหญ่ ~10MB — ไม่ pre-warm ด้วยเหตุผลเดียวกับ zmdb
+// r2.torbo007.com = segment ของ player dohd007.com (goseries4k)
+const NO_WARM_HOSTS = /(^|\.)r2\.torbo007\.com$/i;
+
 // zmdb.net (fullhd-24): gateway g.zmdb.net เสิร์ฟเฉพาะ playlist (master มี token ในพาธ, playlist ย่อยมี sig+exp)
 // ส่วน segment/init (.bin) gateway ตอบ 403 เสมอ — player ของเว็บย้าย host ไป CDN ตาม playback-routing.json
 // (คนละ cluster ต่อ gw_enc: o1 → lb.cdn-osxpsmd000N.space, o4 → lbN.odyssey-cdn.com เป็นต้น)
@@ -446,8 +450,11 @@ export default {
         const isZmdbCdn = (abs) => {
           try { return !!zmdbCdnHost && new URL(abs).hostname === zmdbCdnHost; } catch (_) { return false; }
         };
+        const isNoWarmHost = (abs) => {
+          try { return NO_WARM_HOSTS.test(new URL(abs).hostname); } catch (_) { return false; }
+        };
         const collectForWarm = (abs) => {
-          if (!isDirectHost(abs) && !isZmdbCdn(abs)) upstreamUrls.push(abs);
+          if (!isDirectHost(abs) && !isZmdbCdn(abs) && !isNoWarmHost(abs)) upstreamUrls.push(abs);
         };
 
         body = body.split("\n").map(line => {
