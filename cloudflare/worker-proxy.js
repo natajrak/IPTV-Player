@@ -38,7 +38,9 @@ const PRE_WARM_SEGMENT_LIMIT = 40; // ภายใต้ subrequest limit ขอ
 // CDN segment ของ fairyanime (fa-newNN[-x].top, aniNN.top) เปิด CORS และไม่เช็ค referer เช่นกัน
 // segment ขนาดหลาย MB ที่ส่งผ่าน worker ถูกตัดกลางทางบ่อย (seek แล้วค้าง) → ให้ browser โหลดตรง
 // tiktokcdn.com = segment ของ player torbo007.com (GetPlayer รุ่น token) ปลอมเป็นรูป .image ~1.6MB เปิด CORS ไม่เช็ค referer
-const DIRECT_HOSTS = /(^|\.)(akuma-cdn(-\d+)?\.xyz|fa-new\d+(-[a-z])?\.top|ani\d+\.top|tiktokcdn\.com)$/i;
+// avxtube-N.xyz, vh012.xyz = segment ของ vdohide player (kserietv) เปิด CORS ไม่เช็ค referer
+//   ห้ามเหมาเป็น vh0NN — vh002.xyz (9nung) ตอบ 403 เมื่อไม่มี referer ของหน้า embed ต้องผ่าน worker
+const DIRECT_HOSTS = /(^|\.)(akuma-cdn(-\d+)?\.xyz|fa-new\d+(-[a-z])?\.top|ani\d+\.top|tiktokcdn\.com|avxtube-\d+\.xyz|vh012\.xyz)$/i;
 
 // segment host ที่ต้องผ่าน worker (ไม่มี CORS) แต่ชิ้นใหญ่ ~10MB — ไม่ pre-warm ด้วยเหตุผลเดียวกับ zmdb
 // r2.torbo007.com = segment ของ player dohd007.com (goseries4k)

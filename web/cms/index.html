@@ -2509,6 +2509,7 @@ const LIVE_SOURCES = [
   { id: 'fullhd24', label: 'fullhd-24', file: 'fetch-fullhd24.js', url: 'https://fullhd-24.com/', movieOnly: true },
   { id: 'fullhd24-series', label: 'fullhd-24', file: 'fetch-fullhd24-series.js', url: 'https://fullhd-24.com/', seriesOnly: true },
   { id: 'goseries4k', label: 'goseries4k', file: 'fetch-goseries4k.js', url: 'https://goseries4k.com/', seriesOnly: true },
+  { id: 'kserietv', label: 'kserietv', file: 'fetch-kserietv.js', url: 'https://kserietv.com/', seriesOnly: true },
 ];
 const ADD_SCRIPTS = {
   'anime-series': ANIME_SOURCES.filter(s => !s.movieOnly),
@@ -3916,6 +3917,7 @@ function scriptFromReferer(url, isSeries = false) {
     if (host.includes('24hd') || host.includes('player77hdfree') || host.includes('vdohls') || host.includes('vh010')) return 'fetch-24hd.js';
     if (host.includes('allinhd'))                          return 'fetch-allinhd.js';
     if (host.includes('upde') || host.includes('fpic.cc'))  return 'fetch-upde.js';
+    if (host.includes('kserietv') || host.includes('playhdhls')) return 'fetch-kserietv.js';
     if (host === '123hd.net')                                return 'fetch-123hd.js';
     if (host.includes('123av') || host.includes('javxx'))   return 'fetch-123av.js';
   } catch {}

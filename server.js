@@ -55,6 +55,7 @@ const ALLOWED_SCRIPTS = new Set([
   'fetch-fullhd24.js',
   'fetch-fullhd24-series.js',
   'fetch-goseries4k.js',
+  'fetch-kserietv.js',
 ]);
 
 const PLAYLIST_DIRS = {
