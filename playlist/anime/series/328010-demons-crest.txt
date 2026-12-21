@@ -186,6 +186,34 @@
                                     }
                                 ]
                             }
+                        },
+                        {
+                            "name": "ตอน 8 - Return",
+                            "image": "https://image.tmdb.org/t/p/original/tLum61Bus61zJQNpMjS1LJCvM7b.jpg",
+                            "url": "https://app.akuma-stream.com/watch/ad970b50-9383-4c55-a52d-30b646f00501",
+                            "resolver": "anime-hdzero",
+                            "referer": "https://ahdzero.com/",
+                            "release_date": "2026-12-18",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 83.2,
+                                        "end": 172.5
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1318.2,
+                                        "end": 1408
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1423.3,
+                                        "end": 1491
+                                    }
+                                ]
+                            }
                         }
                     ]
                 },
@@ -389,16 +417,44 @@
                                     }
                                 ]
                             }
+                        },
+                        {
+                            "name": "Ep. 8 - Return",
+                            "image": "https://image.tmdb.org/t/p/original/tLum61Bus61zJQNpMjS1LJCvM7b.jpg",
+                            "url": "https://app.akuma-stream.com/watch/e5ed4ffb-d56c-4a1f-bed5-0de013984888",
+                            "resolver": "anime-hdzero",
+                            "referer": "https://ahdzero.com/",
+                            "release_date": "2026-12-18",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 83.2,
+                                        "end": 172.5
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1318.2,
+                                        "end": 1407.9
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1423.3,
+                                        "end": 1491
+                                    }
+                                ]
+                            }
                         }
                     ]
                 }
             ],
             "release_date": "2026-11-06",
-            "updated_at": "2026-12-11T00:00:00.000Z"
+            "updated_at": "2026-12-18T00:00:00.000Z"
         }
     ],
     "release_date": "2026-11-06",
-    "updated_at": "2026-12-11T00:00:00.000Z",
+    "updated_at": "2026-12-18T00:00:00.000Z",
     "season_count": 1,
     "completion": {
         "status": "incomplete",

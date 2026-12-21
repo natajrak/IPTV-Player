@@ -550,7 +550,7 @@
             "groups": [
                 {
                     "name": "ซับไทย",
-                    "image": "https://image.tmdb.org/t/p/original/hzcmCi1hmLva2qgufNgYveblqcl.jpg",
+                    "image": "https://image.tmdb.org/t/p/original/hlRynaZrykkYA5fdYgZt0aGBnwB.jpg",
                     "referer": "https://indy-anime.net/tensei-shitara-ken-deshita-2nd/",
                     "stations": [
                         {
@@ -788,20 +788,41 @@
                                     }
                                 ]
                             }
+                        },
+                        {
+                            "name": "Ep. 12 - The Last Supper of Curry",
+                            "image": "https://image.tmdb.org/t/p/original/wuTdeMsHQFujRqvTw44V9xXJz3o.jpg",
+                            "url": "https://sv2.team-indy.net/video/UEBrXllp2p/video.mp4",
+                            "referer": "https://indy-anime.net/",
+                            "release_date": "2026-12-24",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 61.2,
+                                        "end": 150.5
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1150.2,
+                                        "end": 1235.6
+                                    }
+                                ]
+                            }
                         }
-                    ]
+                    ],
+                    "status": "completed"
                 }
             ],
             "release_date": "2026-10-08",
-            "updated_at": "2026-12-17T00:00:00.000Z"
+            "updated_at": "2026-12-24T00:00:00.000Z"
         }
     ],
     "release_date": "2022-10-05",
-    "updated_at": "2026-12-17T00:00:00.000Z",
+    "updated_at": "2026-12-24T00:00:00.000Z",
     "season_count": 2,
     "completion": {
-        "status": "incomplete",
-        "season": 2,
-        "track": null
+        "status": "completed"
     }
 }

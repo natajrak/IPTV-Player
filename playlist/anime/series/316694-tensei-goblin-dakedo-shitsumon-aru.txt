@@ -13,7 +13,7 @@
                     "stations": [
                         {
                             "name": "ตอน 1 - So What's Wrong with Getting Reborn as a Goblin?",
-                            "image": "https://image.tmdb.org/t/p/original/gIPj1uS5N2v6dzPRRSe4Mfz9VhJ.jpg",
+                            "image": "https://image.tmdb.org/t/p/original/tufVuBDtfbKdriQ2CDLGWtU657v.jpg",
                             "url": "https://app.akuma-stream.com/watch/caddd25b-9d55-4f1e-9c4d-2635e209c1cc",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
@@ -83,7 +83,7 @@
                         },
                         {
                             "name": "ตอน 4 - So What's Wrong with Being an Assassination Target?",
-                            "image": "https://image.tmdb.org/t/p/original/d1m5fWmG3LFopJ17sEaEZ7ob4Eo.jpg",
+                            "image": "https://image.tmdb.org/t/p/original/sTmOBZ4txT4jL4jLziRnLjwokXs.jpg",
                             "url": "https://app.akuma-stream.com/watch/3769689f-f817-41e9-8083-c6578a93b9fc",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
@@ -130,7 +130,7 @@
                         },
                         {
                             "name": "ตอน 6 - So What's Wrong with Waging Wardrobe Warfare?",
-                            "image": "https://image.tmdb.org/t/p/original/HW5bBtvWQO3cpKyjYLqVSOL8N5.jpg",
+                            "image": "https://image.tmdb.org/t/p/original/ab7LVorc4TTPUPNt59YX2a6jlic.jpg",
                             "url": "https://app.akuma-stream.com/watch/59c3d91c-b0ba-4c12-b220-075942a86d9f",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
@@ -214,6 +214,29 @@
                                     }
                                 ]
                             }
+                        },
+                        {
+                            "name": "ตอน 10 - So What's Wrong with a Noble Picking a Fight with Me?",
+                            "image": "https://image.tmdb.org/t/p/original/5F7DTATDkhGQOAewtpAZxQyA3aN.jpg",
+                            "url": "https://app.akuma-stream.com/watch/2cf7898b-8646-4520-878d-1798dcd17734",
+                            "resolver": "anime-hdzero",
+                            "referer": "https://ahdzero.com/",
+                            "release_date": "2026-12-07",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 0.5,
+                                        "end": 89.9
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1330.3,
+                                        "end": 1420
+                                    }
+                                ]
+                            }
                         }
                     ]
                 },
@@ -224,7 +247,7 @@
                     "stations": [
                         {
                             "name": "Ep. 1 - So What's Wrong with Getting Reborn as a Goblin?",
-                            "image": "https://image.tmdb.org/t/p/original/gIPj1uS5N2v6dzPRRSe4Mfz9VhJ.jpg",
+                            "image": "https://image.tmdb.org/t/p/original/tufVuBDtfbKdriQ2CDLGWtU657v.jpg",
                             "url": "https://app.akuma-stream.com/watch/b1b2eacc-6482-4409-b88e-b2a737bf1316",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
@@ -293,7 +316,7 @@
                         },
                         {
                             "name": "Ep. 4 - So What's Wrong with Being an Assassination Target?",
-                            "image": "https://image.tmdb.org/t/p/original/d1m5fWmG3LFopJ17sEaEZ7ob4Eo.jpg",
+                            "image": "https://image.tmdb.org/t/p/original/sTmOBZ4txT4jL4jLziRnLjwokXs.jpg",
                             "url": "https://app.akuma-stream.com/watch/ed82d117-83c9-40bc-ad97-305470031659",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
@@ -339,7 +362,7 @@
                         },
                         {
                             "name": "Ep. 6 - So What's Wrong with Waging Wardrobe Warfare?",
-                            "image": "https://image.tmdb.org/t/p/original/HW5bBtvWQO3cpKyjYLqVSOL8N5.jpg",
+                            "image": "https://image.tmdb.org/t/p/original/ab7LVorc4TTPUPNt59YX2a6jlic.jpg",
                             "url": "https://app.akuma-stream.com/watch/3f6dfd26-d12c-4966-862a-6d6b4c509600",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
@@ -446,16 +469,39 @@
                                     }
                                 ]
                             }
+                        },
+                        {
+                            "name": "Ep. 11 - So What's Wrong with Not Wanting to Let Anyone Die?",
+                            "image": "https://image.tmdb.org/t/p/original/kQdy5CyYnL7SDEyTV4sMCnKTkgt.jpg",
+                            "url": "https://app.akuma-stream.com/watch/b2445ddd-5502-4d45-9a72-c1162a978e87",
+                            "resolver": "anime-hdzero",
+                            "referer": "https://ahdzero.com/",
+                            "release_date": "2026-12-14",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 79.3,
+                                        "end": 169
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1330.3,
+                                        "end": 1420
+                                    }
+                                ]
+                            }
                         }
                     ]
                 }
             ],
             "release_date": "2026-10-05",
-            "updated_at": "2026-12-07T00:00:00.000Z"
+            "updated_at": "2026-12-14T00:00:00.000Z"
         }
     ],
     "release_date": "2026-10-05",
-    "updated_at": "2026-12-07T00:00:00.000Z",
+    "updated_at": "2026-12-14T00:00:00.000Z",
     "season_count": 1,
     "completion": {
         "status": "incomplete",

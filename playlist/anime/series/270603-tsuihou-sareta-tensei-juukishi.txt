@@ -360,6 +360,28 @@
                                     }
                                 ]
                             }
+                        },
+                        {
+                            "name": "ตอน 17 - Guildmaster Hailenn",
+                            "image": "https://image.tmdb.org/t/p/original/4ZRJ4vzEM84QF4BY6p0tHFeQLmp.jpg",
+                            "url": "https://moji.abcdxzy.xyz:8443/vod/Ca3eX3uvr0/video.mp4/playlist.m3u8",
+                            "referer": "https://animeyour.com/",
+                            "release_date": "2026-10-23",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 148.3,
+                                        "end": 237.5
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1300.3,
+                                        "end": 1389.6
+                                    }
+                                ]
+                            }
                         }
                     ]
                 },
@@ -890,16 +912,38 @@
                                     }
                                 ]
                             }
+                        },
+                        {
+                            "name": "Ep. 25 - Nightmare",
+                            "image": "https://image.tmdb.org/t/p/original/zqoZh7vj3vvn95pS0Ddsp8Blhib.jpg",
+                            "url": "https://sv2.team-indy.net/video/Zlf5ZEaJNo/video.mp4",
+                            "referer": "https://indy-anime.net/",
+                            "release_date": "2026-12-18",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 171.3,
+                                        "end": 260.5
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1298.8,
+                                        "end": 1389.4
+                                    }
+                                ]
+                            }
                         }
                     ]
                 }
             ],
             "release_date": "2026-07-03",
-            "updated_at": "2026-12-11T00:00:00.000Z"
+            "updated_at": "2026-12-18T00:00:00.000Z"
         }
     ],
     "release_date": "2026-07-03",
-    "updated_at": "2026-12-11T00:00:00.000Z",
+    "updated_at": "2026-12-18T00:00:00.000Z",
     "season_count": 1,
     "completion": {
         "status": "incomplete",

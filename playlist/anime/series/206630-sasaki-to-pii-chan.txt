@@ -752,16 +752,38 @@
                                     }
                                 ]
                             }
+                        },
+                        {
+                            "name": "Ep. 11 - Keys to Slaying the Dragon",
+                            "image": "https://image.tmdb.org/t/p/original/j9YrFcv8ZP9L53MwRX6Ioghq7dB.jpg",
+                            "url": "https://sv2.team-indy.net/video/GZqB9NtgU/video.mp4",
+                            "referer": "https://indy-anime.net/",
+                            "release_date": "2026-12-16",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 196.2,
+                                        "end": 285.5
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1330.9,
+                                        "end": 1419.9
+                                    }
+                                ]
+                            }
                         }
                     ]
                 }
             ],
             "release_date": "2026-10-07",
-            "updated_at": "2026-12-09T00:00:00.000Z"
+            "updated_at": "2026-12-16T00:00:00.000Z"
         }
     ],
     "release_date": "2024-01-05",
-    "updated_at": "2026-12-09T00:00:00.000Z",
+    "updated_at": "2026-12-16T00:00:00.000Z",
     "season_count": 2,
     "completion": {
         "status": "incomplete",

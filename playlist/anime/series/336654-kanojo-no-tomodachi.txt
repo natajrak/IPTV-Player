@@ -200,20 +200,58 @@
                                     }
                                 ]
                             }
+                        },
+                        {
+                            "name": "Ep. 11 - Episode 11",
+                            "image": "https://image.tmdb.org/t/p/original/kYxGrVR9EzEDjbJQnGK6jjzYhe3.jpg",
+                            "url": "https://sv2.team-indy.net/video/gJV2kMYRq/video.mp4",
+                            "referer": "https://indy-anime.net/",
+                            "release_date": "2026-12-14",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 97.6,
+                                        "end": 156.9
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1392.4,
+                                        "end": 1437
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "name": "Ep. 12 - Episode 12",
+                            "image": "https://image.tmdb.org/t/p/original/qLiEIaLbEd5HaP0EzBA5fVWfa3e.jpg",
+                            "url": "https://sv2.team-indy.net/video/s0J2Xiutbk/video.mp4",
+                            "referer": "https://indy-anime.net/",
+                            "release_date": "2026-12-21",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "ed",
+                                        "start": 1281.8,
+                                        "end": 1326.7
+                                    }
+                                ]
+                            }
                         }
-                    ]
+                    ],
+                    "status": "completed"
                 }
             ],
             "release_date": "2026-10-05",
-            "updated_at": "2026-12-07T00:00:00.000Z"
+            "updated_at": "2026-12-21T00:00:00.000Z"
         }
     ],
     "release_date": "2026-10-05",
-    "updated_at": "2026-12-07T00:00:00.000Z",
+    "updated_at": "2026-12-21T00:00:00.000Z",
     "season_count": 1,
     "completion": {
-        "status": "incomplete",
-        "season": 1,
-        "track": null
+        "status": "completed"
     }
 }

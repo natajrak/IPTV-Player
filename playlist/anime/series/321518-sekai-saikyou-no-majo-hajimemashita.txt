@@ -76,6 +76,28 @@
                                     }
                                 ]
                             }
+                        },
+                        {
+                            "name": "ตอน 4 - I Tried Stopping Someone's Ambition!",
+                            "image": "https://image.tmdb.org/t/p/original/uUF9YiiPfTmvL8orZwiqch1MTVS.jpg",
+                            "url": "https://sv2.team-indy.net/video/O2XFRC5MDY/video.mp4",
+                            "referer": "https://indy-anime.net/",
+                            "release_date": "2026-10-28",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 40.3,
+                                        "end": 129.5
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1330.2,
+                                        "end": 1420
+                                    }
+                                ]
+                            }
                         }
                     ]
                 },
@@ -303,16 +325,38 @@
                                     }
                                 ]
                             }
+                        },
+                        {
+                            "name": "Ep. 11 - I Tried Sightseeing Around the Royal Capital!",
+                            "image": "https://image.tmdb.org/t/p/original/3o3Ua3DTvrByWbRjBRQGBGdmoFe.jpg",
+                            "url": "https://sv2.team-indy.net/video/FVyMRnL2Lv/video.mp4",
+                            "referer": "https://indy-anime.net/",
+                            "release_date": "2026-12-16",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 99.2,
+                                        "end": 188.5
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1330.2,
+                                        "end": 1419.9
+                                    }
+                                ]
+                            }
                         }
                     ]
                 }
             ],
             "release_date": "2026-10-07",
-            "updated_at": "2026-12-09T00:00:00.000Z"
+            "updated_at": "2026-12-16T00:00:00.000Z"
         }
     ],
     "release_date": "2026-10-07",
-    "updated_at": "2026-12-09T00:00:00.000Z",
+    "updated_at": "2026-12-16T00:00:00.000Z",
     "season_count": 1,
     "completion": {
         "status": "incomplete",

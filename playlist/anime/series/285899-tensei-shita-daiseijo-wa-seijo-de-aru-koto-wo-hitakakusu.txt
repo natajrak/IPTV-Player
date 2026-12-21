@@ -93,6 +93,28 @@
                                     }
                                 ]
                             }
+                        },
+                        {
+                            "name": "ตอน 5 - Calamitous Monsters",
+                            "image": "https://image.tmdb.org/t/p/original/an713lUWXoZCMg3LMAX34yF07Az.jpg",
+                            "url": "https://sv2.team-indy.net/video/CJnBB8HcUo/video.mp4",
+                            "referer": "https://indy-anime.net/",
+                            "release_date": "2026-10-31",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 112.2,
+                                        "end": 201.5
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1325.2,
+                                        "end": 1415
+                                    }
+                                ]
+                            }
                         }
                     ]
                 },
@@ -362,20 +384,43 @@
                                     }
                                 ]
                             }
+                        },
+                        {
+                            "name": "Ep. 13 - The Great Saint of Dawn",
+                            "image": "https://image.tmdb.org/t/p/original/5tsRd2P7biVMwVVAuSLYeQBwLIL.jpg",
+                            "url": "https://sv2.team-indy.net/video/4ks2ISJgEy/video.mp4",
+                            "referer": "https://indy-anime.net/",
+                            "release_date": "2026-12-26",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 112.2,
+                                        "end": 201.5
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1325.2,
+                                        "end": 1414.4
+                                    }
+                                ]
+                            }
                         }
-                    ]
+                    ],
+                    "status": "completed"
                 }
             ],
             "release_date": "2026-10-03",
-            "updated_at": "2026-12-19T00:00:00.000Z"
+            "updated_at": "2026-12-26T00:00:00.000Z"
         }
     ],
     "release_date": "2026-10-03",
-    "updated_at": "2026-12-19T00:00:00.000Z",
+    "updated_at": "2026-12-26T00:00:00.000Z",
     "season_count": 1,
     "completion": {
         "status": "incomplete",
         "season": 1,
-        "track": null
+        "track": "th"
     }
 }

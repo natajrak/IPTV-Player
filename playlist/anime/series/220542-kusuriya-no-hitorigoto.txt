@@ -1314,6 +1314,29 @@
                                     }
                                 ]
                             }
+                        },
+                        {
+                            "name": "ตอน 59 - The Banquet",
+                            "image": "https://image.tmdb.org/t/p/original/sUFwfiSj5i2q3iXjOeI0iMaXhbL.jpg",
+                            "url": "https://app.akuma-stream.com/watch/fae940ad-b226-4499-a170-e362fc063153",
+                            "resolver": "anime-hdzero",
+                            "referer": "https://ahdzero.com/",
+                            "release_date": "2026-12-11",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 0.5,
+                                        "end": 90.5
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1336.3,
+                                        "end": 1425.6
+                                    }
+                                ]
+                            }
                         }
                     ]
                 },
@@ -2502,11 +2525,11 @@
                 }
             ],
             "release_date": "2023-10-22",
-            "updated_at": "2026-12-04T00:00:00.000Z"
+            "updated_at": "2026-12-11T00:00:00.000Z"
         }
     ],
     "release_date": "2023-10-22",
-    "updated_at": "2026-12-04T00:00:00.000Z",
+    "updated_at": "2026-12-11T00:00:00.000Z",
     "season_count": 1,
     "completion": {
         "status": "incomplete",

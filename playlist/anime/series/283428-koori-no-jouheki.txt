@@ -581,16 +581,60 @@
                                     }
                                 ]
                             }
+                        },
+                        {
+                            "name": "ตอน 25 - Weekend",
+                            "image": "https://image.tmdb.org/t/p/original/v3VZcdnLmomqWiwWotY1wbx2LCT.jpg",
+                            "url": "https://sv2.team-indy.net/video/iCcBlWEih3/video.mp4",
+                            "referer": "https://indy-anime.net/",
+                            "release_date": "2026-12-10",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 113.2,
+                                        "end": 203.1
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1335.2,
+                                        "end": 1539.2
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "name": "ตอน 26 - Existence",
+                            "image": "https://image.tmdb.org/t/p/original/zPcj0zlWqTRRC8erg60HPO5b4Ut.jpg",
+                            "url": "https://sv2.team-indy.net/video/lh4ppJ2qJV/video.mp4",
+                            "referer": "https://indy-anime.net/",
+                            "release_date": "2026-12-17",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "ed",
+                                        "start": 1277.2,
+                                        "end": 1368.1
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1424,
+                                        "end": 1539.2
+                                    }
+                                ]
+                            }
                         }
                     ]
                 }
             ],
             "release_date": "2026-04-02",
-            "updated_at": "2026-12-03T00:00:00.000Z"
+            "updated_at": "2026-12-17T00:00:00.000Z"
         }
     ],
     "release_date": "2026-04-02",
-    "updated_at": "2026-12-03T00:00:00.000Z",
+    "updated_at": "2026-12-17T00:00:00.000Z",
     "season_count": 1,
     "completion": {
         "status": "incomplete",

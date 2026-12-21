@@ -192,6 +192,29 @@
                                     }
                                 ]
                             }
+                        },
+                        {
+                            "name": "ตอน 9 - When I Say I’m Half-Joking, I’m Half-Joking, but I’m Also Half-Serious, so I’m Mostly Joking, but I’m Still 50% Serious... Please Don’t Kick Me Out...",
+                            "image": "https://image.tmdb.org/t/p/original/g0HRAXfuaxtusTEDfzT1CsUFHV2.jpg",
+                            "url": "https://app.akuma-stream.com/watch/d715d977-100d-42ba-be03-a5dc81dac3b6",
+                            "resolver": "anime-hdzero",
+                            "referer": "https://ahdzero.com/",
+                            "release_date": "2026-12-02",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 58.3,
+                                        "end": 149.5
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1330.3,
+                                        "end": 1420
+                                    }
+                                ]
+                            }
                         }
                     ]
                 },
@@ -414,16 +437,38 @@
                                     }
                                 ]
                             }
+                        },
+                        {
+                            "name": "Ep. 11 - Day After Day, I've Piled Lies Upon Lies as a Deceiving, Faking, and Betraying Useless and Scummy Royally Selected Adventurer... But I Still Wanted Someone to Acknowledge Me.",
+                            "image": "https://image.tmdb.org/t/p/original/cTY9x2s1W36LLjm1m58J2CdgBu8.jpg",
+                            "url": "https://sv2.team-indy.net/video/g54dJDkgLr/video.mp4",
+                            "referer": "https://indy-anime.net/",
+                            "release_date": "2026-12-16",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 16.2,
+                                        "end": 83.8
+                                    },
+                                    {
+                                        "type": "mixed-ed",
+                                        "start": 1330.2,
+                                        "end": 1372.8
+                                    }
+                                ]
+                            }
                         }
                     ]
                 }
             ],
             "release_date": "2026-10-07",
-            "updated_at": "2026-12-09T00:00:00.000Z"
+            "updated_at": "2026-12-16T00:00:00.000Z"
         }
     ],
     "release_date": "2026-10-07",
-    "updated_at": "2026-12-09T00:00:00.000Z",
+    "updated_at": "2026-12-16T00:00:00.000Z",
     "season_count": 1,
     "completion": {
         "status": "incomplete",

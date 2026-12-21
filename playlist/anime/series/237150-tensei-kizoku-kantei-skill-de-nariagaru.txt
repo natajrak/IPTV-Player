@@ -8,7 +8,7 @@
             "groups": [
                 {
                     "name": "พากย์ไทย",
-                    "image": "https://image.tmdb.org/t/p/original/yF9t1erLr7qZu17cTiXggyUcS3R.jpg",
+                    "image": "https://image.tmdb.org/t/p/original/uVShM9vETFKYJJ2vjalmne7em4z.jpg",
                     "referer": "https://anime-your.com/tensei-kizoku-kantei-skill-de-nariagaru-th/,https://anime-your.com/tensei-kizoku-kantei-skill-de-nariagaru-season-2-th/,https://ahdzero.com/anime/7168",
                     "stations": [
                         {
@@ -746,6 +746,29 @@
                                         "type": "ed",
                                         "start": 1315.3,
                                         "end": 1404.6
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "name": "ตอน 32 - What a King Needs",
+                            "image": "https://image.tmdb.org/t/p/original/pm7bdf06pHboem75htvLrPz8aCT.jpg",
+                            "url": "https://app.akuma-stream.com/watch/01c2ae68-07e2-46fa-a9b7-25278d4c053e",
+                            "resolver": "anime-hdzero",
+                            "referer": "https://ahdzero.com/",
+                            "release_date": "2026-11-15",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 126.3,
+                                        "end": 215.6
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1315.2,
+                                        "end": 1404.5
                                     }
                                 ]
                             }

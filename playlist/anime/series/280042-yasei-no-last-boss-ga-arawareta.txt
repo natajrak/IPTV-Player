@@ -461,6 +461,29 @@
                                     }
                                 ]
                             }
+                        },
+                        {
+                            "name": "ตอน 22 - The Goddess' Pawn Appeared!",
+                            "image": "https://image.tmdb.org/t/p/original/sHlndWEw4FVFauyL7RIpiyHVtgv.jpg",
+                            "url": "https://app.akuma-stream.com/watch/cd397245-acb7-47ac-a86c-36d0d04a48a3",
+                            "resolver": "anime-hdzero",
+                            "referer": "https://ahdzero.com/",
+                            "release_date": "2026-12-05",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 0.5,
+                                        "end": 89.6
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1330.2,
+                                        "end": 1419.9
+                                    }
+                                ]
+                            }
                         }
                     ]
                 },
