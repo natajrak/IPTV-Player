@@ -78,6 +78,7 @@
       <div class="player-spinner"></div>
     </div>
     <div id="player-notice" class="hidden" role="status" aria-live="polite"></div>
+    <div id="hold-speed-badge" aria-hidden="true">2x<i class="fi fi-sr-forward"></i></div>
 
     <!-- Episode picker panel -->
     <div id="ep-panel" class="hidden">
@@ -165,7 +166,7 @@
       document.head.appendChild(hlsFallback);
     }
   </script>
-  <script src="js/app.tv.js?v=103"></script>
+  <script src="js/app.tv.js?v=104"></script>
   <script>
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {

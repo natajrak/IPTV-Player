@@ -1,12 +1,22 @@
 {
-    "name": "ภาค 1",
-    "image": "https://image.tmdb.org/t/p/original/7AxJYvPWLlNiGH52A9eenDxQzu8.jpg",
+    "name": "ภาค 4",
+    "image": "https://image.tmdb.org/t/p/original/pzIddUEMWhWzfvLI3TwxUG2wGoi.jpg",
     "stations": [
         {
             "name": "พากย์ไทย",
             "image": "https://image.tmdb.org/t/p/original/ce3prrjh9ZehEl5JinNqr4jIeaB.jpg",
-            "url": "https://shy-haze-2452.natajrak-p.workers.dev/?url=https%3A%2F%2Fmain.24playerhd.com%2Fnewplaylist%2F59124434658c6cf76a4bbbe2%2F59124434658c6cf76a4bbbe2.m3u8&referer=https%3A%2F%2Fmain.24playerhd.com%2F",
-            "referer": "https://www.123-hds.com/captain-america-brave-new-world"
+            "url": "https://zmdb.net/embed?id=822119&type=movie",
+            "resolver": "zmdb",
+            "referer": "https://fullhd-24.com/captain-america-brave-new-world-2025/",
+            "release_date": "2025-02-12"
+        },
+        {
+            "name": "ซับไทย",
+            "image": "https://image.tmdb.org/t/p/original/ce3prrjh9ZehEl5JinNqr4jIeaB.jpg",
+            "url": "https://zmdb.net/embed?id=822119&type=movie&lang=sub",
+            "resolver": "zmdb",
+            "referer": "https://fullhd-24.com/captain-america-brave-new-world-2025/",
+            "release_date": "2025-02-12"
         }
     ],
     "release_date": "2025-02-12",

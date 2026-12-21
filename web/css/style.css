@@ -1173,6 +1173,10 @@ body.ptr-settling #ptr {
   object-fit: contain;
   /* กัน double-tap zoom ของ browser มือถือ — double tap ฝั่งซ้าย/ขวาใช้ seek */
   touch-action: manipulation;
+  /* กดค้างเพื่อเล่นเร็ว 2x — ไม่ให้เมนู/การเลือกข้อความของ iOS เด้ง */
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 /* ซับ (subtitle track ของ HLS) ยกขึ้นพ้นแถบ control ตอน control แสดง */
@@ -1266,6 +1270,39 @@ body.ptr-settling #ptr {
   z-index: 13;
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
   pointer-events: none;
+}
+
+/* ป้ายบอกว่ากำลังเล่นเร็ว 2x (กดค้างบน video) */
+#hold-speed-badge {
+  position: absolute;
+  top: 16px;
+  top: calc(16px + env(safe-area-inset-top, 0px));
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, .25);
+  color: rgba(255, 255, 255, .7);
+  font-size: .72rem;
+  font-weight: 600;
+  line-height: 1.4;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .5);
+  z-index: 12;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .15s ease-out;
+}
+
+#hold-speed-badge i {
+  margin-left: 5px;
+  font-size: .62rem;
+  line-height: 1;
+}
+
+#player-overlay.hold-speed #hold-speed-badge {
+  opacity: 1;
 }
 
 /* ===== Player Header (auto-hide) ===== */

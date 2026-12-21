@@ -2092,6 +2092,7 @@ function playEpisode(index, inheritedReferer, {
   btnEpisodes.innerHTML = `${EPISODES_ICON}<span>${index + 1}/${currentStations.length}</span>`;
   if (!epPanel.classList.contains("hidden")) renderEpPanel();
   cancelUpnext();
+  stopHoldSpeed();
   if (!isTrackSwitch) {
     resetProgress();
     showPlayerLoading(true);
@@ -3054,6 +3055,11 @@ let idleTimer = null;
 let _lastTouchEndAt = 0;
 const TOUCH_CLICK_MS = 600;
 let mouseOverPlayerControls = false;
+const HOLD_SPEED_MS = 500;
+const HOLD_SPEED_MOVE_PX = 10;
+const HOLD_SPEED_RATE = 2;
+let _holdPress = null;
+let _holdUsed = false;
 function showPlayerUI() {
   hideSeekOnlyUI();
   playerOverlay.classList.add("show-ui");
@@ -3096,6 +3102,7 @@ function hideSeekOnlyUI({
 }
 playerOverlay.addEventListener("mousemove", () => {
   if (Date.now() - _lastTouchEndAt < TOUCH_CLICK_MS) return;
+  if (_holdPress && _holdPress.active) return;
   showPlayerUI();
 });
 ["player-bar", "player-header"].forEach(id => {
@@ -3137,6 +3144,10 @@ playerOverlay.addEventListener("touchstart", e => {
   passive: true
 });
 playerOverlay.addEventListener("touchmove", e => {
+  if (_holdPress && _holdPress.active) {
+    if (e.cancelable) e.preventDefault();
+    return;
+  }
   if (!_swipeStart || e.touches.length !== 1 || !(playerVideo.duration > 0 && isFinite(playerVideo.duration))) return;
   const dx = e.touches[0].clientX - _swipeStart.x;
   const dy = e.touches[0].clientY - _swipeStart.y;
@@ -3163,6 +3174,8 @@ playerOverlay.addEventListener("touchmove", e => {
 function endSwipe(e) {
   _lastTouchEndAt = Date.now();
   _swipeStart = null;
+  stopHoldSpeed();
+  if (_holdUsed) return;
   if (!_swipeHandled) {
     const touch = e && e.type === "touchend" && e.changedTouches && e.changedTouches[0];
     if (touch && e.target === playerVideo && tapZone(touch.clientX)) return;
@@ -3220,6 +3233,7 @@ function handleSideTap(zone, singleAction) {
   };
 }
 playerVideo.addEventListener("click", e => {
+  if (_holdUsed) return;
   if (_swipeHandled) {
     _swipeHandled = false;
     return;
@@ -3240,6 +3254,70 @@ playerVideo.addEventListener("click", e => {
     return;
   }
   togglePlayPause();
+});
+function startHoldPress(x, y, touch) {
+  stopHoldSpeed();
+  _holdPress = {
+    x,
+    y,
+    touch,
+    active: false,
+    timer: setTimeout(activateHoldSpeed, HOLD_SPEED_MS)
+  };
+}
+function activateHoldSpeed() {
+  if (!_holdPress || playerVideo.paused || playerVideo.ended || docPipWindow || isCurrentlyCasting() || !epPanel.classList.contains("hidden") || !qualityMenu.classList.contains("hidden")) return;
+  _holdPress.active = true;
+  _holdUsed = true;
+  _swipeStart = null;
+  cancelSideTap();
+  clearTimeout(idleTimer);
+  playerOverlay.classList.remove("show-ui");
+  playerOverlay.classList.add("hold-speed");
+  playerVideo.playbackRate = HOLD_SPEED_RATE;
+}
+function stopHoldSpeed() {
+  if (!_holdPress) return;
+  clearTimeout(_holdPress.timer);
+  const wasActive = _holdPress.active;
+  _holdPress = null;
+  if (!wasActive) return;
+  _tapRevealedUI = false;
+  playerOverlay.classList.remove("hold-speed");
+  playerVideo.playbackRate = 1;
+}
+function cancelHoldOnMove(x, y) {
+  if (!_holdPress || _holdPress.active) return;
+  if (Math.abs(x - _holdPress.x) >= HOLD_SPEED_MOVE_PX || Math.abs(y - _holdPress.y) >= HOLD_SPEED_MOVE_PX) stopHoldSpeed();
+}
+playerOverlay.addEventListener("touchstart", e => {
+  if (e.touches.length === 1) _holdUsed = false;
+  if (e.touches.length !== 1 || e.target !== playerVideo) {
+    stopHoldSpeed();
+    return;
+  }
+  startHoldPress(e.touches[0].clientX, e.touches[0].clientY, true);
+}, {
+  passive: true
+});
+playerOverlay.addEventListener("touchmove", e => cancelHoldOnMove(e.touches[0].clientX, e.touches[0].clientY), {
+  passive: true
+});
+playerVideo.addEventListener("mousedown", e => {
+  if (Date.now() - _lastTouchEndAt < TOUCH_CLICK_MS) return;
+  _holdUsed = false;
+  if (e.button !== 0 || e.ctrlKey) return;
+  startHoldPress(e.clientX, e.clientY, false);
+});
+window.addEventListener("mousemove", e => cancelHoldOnMove(e.clientX, e.clientY));
+window.addEventListener("mouseup", stopHoldSpeed);
+window.addEventListener("blur", stopHoldSpeed);
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) stopHoldSpeed();
+});
+playerVideo.addEventListener("pause", stopHoldSpeed);
+playerVideo.addEventListener("contextmenu", e => {
+  if (_holdPress && _holdPress.touch || Date.now() - _lastTouchEndAt < TOUCH_CLICK_MS) e.preventDefault();
 });
 function resetProgress() {
   isScrubbing = false;
@@ -3722,6 +3800,7 @@ function closePlayer() {
   });
   clearTimeout(idleTimer);
   cancelSideTap();
+  stopHoldSpeed();
   mouseOverPlayerControls = false;
   document.body.style.overflow = "";
   crossSeasonQueue = [];

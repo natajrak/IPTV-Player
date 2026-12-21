@@ -2654,6 +2654,7 @@ function playEpisode(index, inheritedReferer, { keepPosition = false } = {}) {
   if (!epPanel.classList.contains("hidden")) renderEpPanel();
 
   cancelUpnext();
+  stopHoldSpeed();
   if (!isTrackSwitch) {
     resetProgress();
     showPlayerLoading(true);
@@ -4001,6 +4002,15 @@ const TOUCH_CLICK_MS = 600;
 /** เมาส์ค้างอยู่บนแถบควบคุม/หัว player → ไม่ auto-hide (นับเฉพาะ mouse — touch แตะแล้ว hover ค้าง) */
 let mouseOverPlayerControls = false;
 
+/** กดค้างบน video นานเท่านี้ (ms) โดยไม่ขยับเกิน HOLD_SPEED_MOVE_PX → เล่นเร็ว HOLD_SPEED_RATE เท่าจนกว่าจะปล่อย */
+const HOLD_SPEED_MS = 500;
+const HOLD_SPEED_MOVE_PX = 10;
+const HOLD_SPEED_RATE = 2;
+/** การกดที่ยังไม่ปล่อย: { x, y, touch, active, timer } — active = กำลังเล่นเร็วอยู่ */
+let _holdPress = null;
+/** การกดครั้งนี้กลายเป็นเล่นเร็วไปแล้ว → ตอนปล่อยต้องไม่นับเป็นแตะ/คลิก (ล้างตอนเริ่มกดครั้งใหม่) */
+let _holdUsed = false;
+
 function showPlayerUI() {
   hideSeekOnlyUI();
   playerOverlay.classList.add("show-ui");
@@ -4066,6 +4076,7 @@ function hideSeekOnlyUI({ fade = false } = {}) {
 /** เมาส์ขยับ → เรียกแถบควบคุม (ข้าม mousemove จำลองหลังแตะจอ — การแตะจัดการเองใน endSwipe / handleSideTap) */
 playerOverlay.addEventListener("mousemove", () => {
   if (Date.now() - _lastTouchEndAt < TOUCH_CLICK_MS) return;
+  if (_holdPress && _holdPress.active) return;
   showPlayerUI();
 });
 ["player-bar", "player-header"].forEach((id) => {
@@ -4127,6 +4138,10 @@ playerOverlay.addEventListener(
 playerOverlay.addEventListener(
   "touchmove",
   (e) => {
+    if (_holdPress && _holdPress.active) {
+      if (e.cancelable) e.preventDefault();
+      return;
+    }
     if (
       !_swipeStart ||
       e.touches.length !== 1 ||
@@ -4170,6 +4185,8 @@ playerOverlay.addEventListener(
 function endSwipe(e) {
   _lastTouchEndAt = Date.now();
   _swipeStart = null;
+  stopHoldSpeed();
+  if (_holdUsed) return;
   if (!_swipeHandled) {
     /** แตะบน video ฝั่งซ้าย/ขวา → ยังไม่เรียกแถบ รอ handleSideTap ตัดสินว่าแตะเดียว (เรียกแถบ) หรือ double tap (seek เงียบๆ) */
     const touch = e && e.type === "touchend" && e.changedTouches && e.changedTouches[0];
@@ -4233,6 +4250,7 @@ function handleSideTap(zone, singleAction) {
 // Click on video toggles play/pause (ยกเว้นหลัง swipe / แตะเพื่อเรียกแถบควบคุม)
 // แตะจอ (touch) ฝั่งซ้าย/ขวา → รอแยก single / double tap ก่อน (handleSideTap)
 playerVideo.addEventListener("click", (e) => {
+  if (_holdUsed) return;
   if (_swipeHandled) {
     _swipeHandled = false;
     return;
@@ -4254,6 +4272,105 @@ playerVideo.addEventListener("click", (e) => {
     return;
   }
   togglePlayPause();
+});
+
+/* ===== กดค้างเพื่อเล่นเร็ว 2x ===== */
+function startHoldPress(x, y, touch) {
+  stopHoldSpeed();
+  _holdPress = {
+    x,
+    y,
+    touch,
+    active: false,
+    timer: setTimeout(activateHoldSpeed, HOLD_SPEED_MS),
+  };
+}
+
+function activateHoldSpeed() {
+  if (
+    !_holdPress ||
+    playerVideo.paused ||
+    playerVideo.ended ||
+    docPipWindow ||
+    isCurrentlyCasting() ||
+    !epPanel.classList.contains("hidden") ||
+    !qualityMenu.classList.contains("hidden")
+  )
+    return;
+  _holdPress.active = true;
+  _holdUsed = true;
+  _swipeStart = null;
+  cancelSideTap();
+  clearTimeout(idleTimer);
+  playerOverlay.classList.remove("show-ui");
+  playerOverlay.classList.add("hold-speed");
+  playerVideo.playbackRate = HOLD_SPEED_RATE;
+}
+
+/** ปล่อย / ยกเลิกการกดค้าง → กลับความเร็วปกติ (เรียกซ้ำได้) */
+function stopHoldSpeed() {
+  if (!_holdPress) return;
+  clearTimeout(_holdPress.timer);
+  const wasActive = _holdPress.active;
+  _holdPress = null;
+  if (!wasActive) return;
+  _tapRevealedUI = false;
+  playerOverlay.classList.remove("hold-speed");
+  playerVideo.playbackRate = 1;
+}
+
+/** ขยับเกินระยะก่อนครบเวลา = ปัด/ลาก ไม่ใช่กดค้าง */
+function cancelHoldOnMove(x, y) {
+  if (!_holdPress || _holdPress.active) return;
+  if (
+    Math.abs(x - _holdPress.x) >= HOLD_SPEED_MOVE_PX ||
+    Math.abs(y - _holdPress.y) >= HOLD_SPEED_MOVE_PX
+  )
+    stopHoldSpeed();
+}
+
+playerOverlay.addEventListener(
+  "touchstart",
+  (e) => {
+    if (e.touches.length === 1) _holdUsed = false;
+    if (e.touches.length !== 1 || e.target !== playerVideo) {
+      stopHoldSpeed();
+      return;
+    }
+    startHoldPress(e.touches[0].clientX, e.touches[0].clientY, true);
+  },
+  { passive: true },
+);
+playerOverlay.addEventListener(
+  "touchmove",
+  (e) => cancelHoldOnMove(e.touches[0].clientX, e.touches[0].clientY),
+  { passive: true },
+);
+
+/** เมาส์: ข้าม mousedown ที่ browser จำลองหลังแตะจอ */
+playerVideo.addEventListener("mousedown", (e) => {
+  if (Date.now() - _lastTouchEndAt < TOUCH_CLICK_MS) return;
+  _holdUsed = false;
+  if (e.button !== 0 || e.ctrlKey) return;
+  startHoldPress(e.clientX, e.clientY, false);
+});
+window.addEventListener("mousemove", (e) =>
+  cancelHoldOnMove(e.clientX, e.clientY),
+);
+window.addEventListener("mouseup", stopHoldSpeed);
+window.addEventListener("blur", stopHoldSpeed);
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) stopHoldSpeed();
+});
+playerVideo.addEventListener("pause", stopHoldSpeed);
+
+/** กดค้างด้วยนิ้ว → ไม่ให้เมนูของ browser เด้ง (คลิกขวาด้วยเมาส์ยังใช้ได้) */
+playerVideo.addEventListener("contextmenu", (e) => {
+  if (
+    (_holdPress && _holdPress.touch) ||
+    Date.now() - _lastTouchEndAt < TOUCH_CLICK_MS
+  )
+    e.preventDefault();
 });
 
 function resetProgress() {
@@ -4866,6 +4983,7 @@ function closePlayer() {
   resetSkipSegments({ restoreFocus: false });
   clearTimeout(idleTimer);
   cancelSideTap();
+  stopHoldSpeed();
   mouseOverPlayerControls = false;
   document.body.style.overflow = "";
   crossSeasonQueue = [];
