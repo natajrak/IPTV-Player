@@ -1,0 +1,24 @@
+{
+    "name": "ภาค 1",
+    "image": "https://image.tmdb.org/t/p/original/p0BPQGSPoSa8Ml0DAf2mB2kCU0R.jpg",
+    "stations": [
+        {
+            "name": "พากย์ไทย",
+            "image": "https://image.tmdb.org/t/p/original/kFI1oF6KVnLEbUT7yLIbKXeyvu.jpg",
+            "url": "https://zmdb.net/embed?id=602&type=movie",
+            "resolver": "zmdb",
+            "referer": "https://fullhd-24.com/independence-day-1996/",
+            "release_date": "1996-07-02"
+        },
+        {
+            "name": "ซับไทย",
+            "image": "https://image.tmdb.org/t/p/original/kFI1oF6KVnLEbUT7yLIbKXeyvu.jpg",
+            "url": "https://zmdb.net/embed?id=602&type=movie&lang=sub",
+            "resolver": "zmdb",
+            "referer": "https://fullhd-24.com/independence-day-1996/",
+            "release_date": "1996-07-02"
+        }
+    ],
+    "release_date": "1996-07-02",
+    "updated_at": "1996-07-02T00:00:00.000Z"
+}
