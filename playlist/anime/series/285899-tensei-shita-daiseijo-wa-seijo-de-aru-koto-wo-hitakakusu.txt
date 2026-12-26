@@ -115,6 +115,28 @@
                                     }
                                 ]
                             }
+                        },
+                        {
+                            "name": "ตอน 6 - A Plan to Capture the Black King",
+                            "image": "https://image.tmdb.org/t/p/original/ge04YFTDskpJPe09sJ4ZisjKXhM.jpg",
+                            "url": "https://sv2.team-indy.net/video/bOK1udciqz/video.mp4",
+                            "referer": "https://indy-anime.net/",
+                            "release_date": "2026-11-07",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 261.2,
+                                        "end": 350.5
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1325.3,
+                                        "end": 1415.1
+                                    }
+                                ]
+                            }
                         }
                     ]
                 },

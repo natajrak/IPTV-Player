@@ -549,6 +549,45 @@
             "image": "https://image.tmdb.org/t/p/original/hzcmCi1hmLva2qgufNgYveblqcl.jpg",
             "groups": [
                 {
+                    "name": "พากย์ไทย",
+                    "image": "https://image.tmdb.org/t/p/original/hlRynaZrykkYA5fdYgZt0aGBnwB.jpg",
+                    "referer": "https://ahdzeroo.com/anime/7186",
+                    "stations": [
+                        {
+                            "name": "ตอน 1 - The Floating Island",
+                            "image": "https://image.tmdb.org/t/p/original/eYxv70lw3yGqJyGwCk3QedN5puk.jpg",
+                            "url": "https://app.akuma-stream.com/watch/c6d26195-e344-4dce-a2b1-ea986b370b6a",
+                            "resolver": "anime-hdzero",
+                            "referer": "https://ahdzero.com/",
+                            "release_date": "2026-10-08"
+                        },
+                        {
+                            "name": "ตอน 2 - Jean du Vix Knows His Stuff",
+                            "image": "https://image.tmdb.org/t/p/original/kaIaxnsrOJH0Qtd9SJLsS0KSoJC.jpg",
+                            "url": "https://app.akuma-stream.com/watch/ac2658e3-dfda-4b64-8b0c-872fe141b90a",
+                            "resolver": "anime-hdzero",
+                            "referer": "https://ahdzero.com/",
+                            "release_date": "2026-10-15"
+                        },
+                        {
+                            "name": "ตอน 3 - The Undead Monster Was Tough as Nails",
+                            "image": "https://image.tmdb.org/t/p/original/v1aZz4Rn4CwQVAQGmoRbYOgRCUP.jpg",
+                            "url": "https://app.akuma-stream.com/watch/d25c1dd8-8a08-448d-9dba-be53b7d461e7",
+                            "resolver": "anime-hdzero",
+                            "referer": "https://ahdzero.com/",
+                            "release_date": "2026-10-22"
+                        },
+                        {
+                            "name": "ตอน 4 - The Hopeless Battle Against the Undead King",
+                            "image": "https://image.tmdb.org/t/p/original/A3o0DeNUwWfQEpCwGOj5GDfVZ6n.jpg",
+                            "url": "https://app.akuma-stream.com/watch/5bd99e6a-17c8-4307-a3d2-38c9e2d7f7fe",
+                            "resolver": "anime-hdzero",
+                            "referer": "https://ahdzero.com/",
+                            "release_date": "2026-10-29"
+                        }
+                    ]
+                },
+                {
                     "name": "ซับไทย",
                     "image": "https://image.tmdb.org/t/p/original/hlRynaZrykkYA5fdYgZt0aGBnwB.jpg",
                     "referer": "https://indy-anime.net/tensei-shitara-ken-deshita-2nd/",
@@ -823,6 +862,8 @@
     "updated_at": "2026-12-24T00:00:00.000Z",
     "season_count": 2,
     "completion": {
-        "status": "completed"
+        "status": "incomplete",
+        "season": 2,
+        "track": "th"
     }
 }

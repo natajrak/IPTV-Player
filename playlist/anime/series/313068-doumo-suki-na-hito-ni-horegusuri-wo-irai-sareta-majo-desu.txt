@@ -190,6 +190,29 @@
                                     }
                                 ]
                             }
+                        },
+                        {
+                            "name": "ตอน 9 - The Witch and the Wedding Celebration",
+                            "image": "https://image.tmdb.org/t/p/original/27NOARPS3I0tLO83WBrvux1uPdX.jpg",
+                            "url": "https://app.akuma-stream.com/watch/a13d1604-da2b-4ca5-b121-9f64a3b53e9f",
+                            "resolver": "anime-hdzero",
+                            "referer": "https://ahdzero.com/",
+                            "release_date": "2026-11-30",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 122.4,
+                                        "end": 211.5
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1330.2,
+                                        "end": 1420
+                                    }
+                                ]
+                            }
                         }
                     ]
                 },
@@ -310,7 +333,7 @@
                         },
                         {
                             "name": "Ep. 6 - The Witch and the Promised Love Potion",
-                            "image": "https://image.tmdb.org/t/p/original/lK7cNFZyRHfa8VR0rXC7LJDSm5c.jpg",
+                            "image": "https://image.tmdb.org/t/p/original/uVwo17CU73pPt3rB6gfal52VYUf.jpg",
                             "url": "https://sv2.team-indy.net/video/uVH4fZkVLq/video.mp4",
                             "referer": "https://indy-anime.net/",
                             "release_date": "2026-11-09",
@@ -412,20 +435,65 @@
                                     }
                                 ]
                             }
+                        },
+                        {
+                            "name": "Ep. 11 - The Knight's True Feelings and the Witch's Lies",
+                            "image": "https://image.tmdb.org/t/p/original/i3tdsWzGnFrmIgGo2Ml75WXBOh2.jpg",
+                            "url": "https://sv2.team-indy.net/video/G905lZkWMc/video.mp4",
+                            "referer": "https://indy-anime.net/",
+                            "release_date": "2026-12-14",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 49.3,
+                                        "end": 138.5
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1330.2,
+                                        "end": 1420
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "name": "Ep. 12 - The Witch, the Knight, and the Love Potion",
+                            "image": "https://image.tmdb.org/t/p/original/vbWgyfZwGMmeevMBB6EBiz8aE9e.jpg",
+                            "url": "https://sv2.team-indy.net/video/SgfgCzaGi7/video.mp4",
+                            "referer": "https://indy-anime.net/",
+                            "release_date": "2026-12-21",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 113.2,
+                                        "end": 202.5
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1342.8,
+                                        "end": 1419.9
+                                    }
+                                ]
+                            }
                         }
-                    ]
+                    ],
+                    "status": "completed"
                 }
             ],
             "release_date": "2026-10-05",
-            "updated_at": "2026-12-07T00:00:00.000Z"
+            "updated_at": "2026-12-21T00:00:00.000Z"
         }
     ],
     "release_date": "2026-10-05",
-    "updated_at": "2026-12-07T00:00:00.000Z",
+    "updated_at": "2026-12-21T00:00:00.000Z",
     "season_count": 1,
     "completion": {
         "status": "incomplete",
         "season": 1,
-        "track": null
+        "track": "th"
     }
 }

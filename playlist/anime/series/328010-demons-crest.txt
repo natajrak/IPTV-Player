@@ -189,7 +189,7 @@
                         },
                         {
                             "name": "ตอน 8 - Return",
-                            "image": "https://image.tmdb.org/t/p/original/tLum61Bus61zJQNpMjS1LJCvM7b.jpg",
+                            "image": "https://image.tmdb.org/t/p/original/113Qgbh0mwn4eEujqabfSk5iRGs.jpg",
                             "url": "https://app.akuma-stream.com/watch/ad970b50-9383-4c55-a52d-30b646f00501",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
@@ -211,6 +211,34 @@
                                         "type": "ed",
                                         "start": 1423.3,
                                         "end": 1491
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "name": "ตอน 9 - Power",
+                            "image": "https://image.tmdb.org/t/p/original/k3iPdQQGYtfUuVAjC0vhRWgUEYG.jpg",
+                            "url": "https://app.akuma-stream.com/watch/393af913-0702-483c-b1b9-b8e4a350e322",
+                            "resolver": "anime-hdzero",
+                            "referer": "https://ahdzero.com/",
+                            "release_date": "2026-12-25",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 188.2,
+                                        "end": 277.5
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1318.2,
+                                        "end": 1408.3
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1423.4,
+                                        "end": 1491.1
                                     }
                                 ]
                             }
@@ -420,7 +448,7 @@
                         },
                         {
                             "name": "Ep. 8 - Return",
-                            "image": "https://image.tmdb.org/t/p/original/tLum61Bus61zJQNpMjS1LJCvM7b.jpg",
+                            "image": "https://image.tmdb.org/t/p/original/113Qgbh0mwn4eEujqabfSk5iRGs.jpg",
                             "url": "https://app.akuma-stream.com/watch/e5ed4ffb-d56c-4a1f-bed5-0de013984888",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
@@ -445,16 +473,44 @@
                                     }
                                 ]
                             }
+                        },
+                        {
+                            "name": "Ep. 9 - Power",
+                            "image": "https://image.tmdb.org/t/p/original/k3iPdQQGYtfUuVAjC0vhRWgUEYG.jpg",
+                            "url": "https://app.akuma-stream.com/watch/894b8bf4-e5db-4356-ba8f-d7aa9d4baf15",
+                            "resolver": "anime-hdzero",
+                            "referer": "https://ahdzero.com/",
+                            "release_date": "2026-12-25",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 188.2,
+                                        "end": 277.5
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1318.2,
+                                        "end": 1408.3
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1423.1,
+                                        "end": 1491.1
+                                    }
+                                ]
+                            }
                         }
                     ]
                 }
             ],
             "release_date": "2026-11-06",
-            "updated_at": "2026-12-18T00:00:00.000Z"
+            "updated_at": "2026-12-25T00:00:00.000Z"
         }
     ],
     "release_date": "2026-11-06",
-    "updated_at": "2026-12-18T00:00:00.000Z",
+    "updated_at": "2026-12-25T00:00:00.000Z",
     "season_count": 1,
     "completion": {
         "status": "incomplete",

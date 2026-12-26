@@ -510,20 +510,36 @@
                                     }
                                 ]
                             }
+                        },
+                        {
+                            "name": "Ep. 12 - Imperial Sword \"Royal Guard\"",
+                            "image": "https://image.tmdb.org/t/p/original/jNv4BOyVGA9VwCGV3GsHKEJ94Wf.jpg",
+                            "url": "https://sv2.team-indy.net/video/ni5WJhLVx0/video.mp4",
+                            "referer": "https://indy-anime.net/",
+                            "release_date": "2026-12-24",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "ed",
+                                        "start": 1303.2,
+                                        "end": 1392.9
+                                    }
+                                ]
+                            }
                         }
-                    ]
+                    ],
+                    "status": "completed"
                 }
             ],
             "release_date": "2026-10-08",
-            "updated_at": "2026-12-17T00:00:00.000Z"
+            "updated_at": "2026-12-24T00:00:00.000Z"
         }
     ],
     "release_date": "2023-10-08",
-    "updated_at": "2026-12-17T00:00:00.000Z",
+    "updated_at": "2026-12-24T00:00:00.000Z",
     "season_count": 2,
     "completion": {
-        "status": "incomplete",
-        "season": 2,
-        "track": null
+        "status": "completed"
     }
 }
