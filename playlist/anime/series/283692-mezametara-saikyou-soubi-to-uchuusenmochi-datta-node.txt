@@ -236,14 +236,44 @@
                             "image": "https://image.tmdb.org/t/p/original/phG0KYjJwy1O6elYWPBLuoawR4x.jpg",
                             "url": "https://sv2.team-indy.net/video/Nl9MdZAZis/video.mp4",
                             "referer": "https://indy-anime.net/",
-                            "release_date": "2026-12-13"
+                            "release_date": "2026-12-13",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 158.2,
+                                        "end": 247.5
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1325.2,
+                                        "end": 1420
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "Ep. 12 - What Happens Twice Happens Thrice",
                             "image": "https://image.tmdb.org/t/p/original/cCYKFRZms3yNlyc7BX8TSNTvEI4.jpg",
                             "url": "https://sv2.team-indy.net/video/iCw6qm5vkI/video.mp4",
                             "referer": "https://indy-anime.net/",
-                            "release_date": "2026-12-20"
+                            "release_date": "2026-12-20",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 65.2,
+                                        "end": 154.5
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1325.4,
+                                        "end": 1419.9
+                                    }
+                                ]
+                            }
                         }
                     ]
                 }

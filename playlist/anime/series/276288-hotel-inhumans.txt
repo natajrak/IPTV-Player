@@ -634,7 +634,17 @@
                             "url": "https://app.akuma-stream.com/watch/dd2ea84c-0bcf-47d0-ae18-20dd2890588b",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2026-10-04"
+                            "release_date": "2026-10-04",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "ed",
+                                        "start": 1320.3,
+                                        "end": 1409.6
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "ตอน 2 - บทเรียนเปียโน สอง",
@@ -642,7 +652,22 @@
                             "url": "https://app.akuma-stream.com/watch/30843a03-0b06-4e8c-a391-f343af5a23ea",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2026-10-11"
+                            "release_date": "2026-10-11",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 157.4,
+                                        "end": 247.5
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1283.2,
+                                        "end": 1372.5
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "ตอน 3 - งานแสนอ่อนหัด หนึ่ง",
@@ -650,7 +675,22 @@
                             "url": "https://app.akuma-stream.com/watch/49203d43-bf54-466f-a8d2-29979efee54d",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2026-10-18"
+                            "release_date": "2026-10-18",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 107.1,
+                                        "end": 197.5
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1317.8,
+                                        "end": 1409.5
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "ตอน 4 - งานแสนอ่อนหัด สอง / แขกท่านแรก",
@@ -658,7 +698,22 @@
                             "url": "https://app.akuma-stream.com/watch/d2a7e92d-31ec-4e05-90b3-463575185f36",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2026-10-25"
+                            "release_date": "2026-10-25",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 306.6,
+                                        "end": 396.5
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1320.2,
+                                        "end": 1409.5
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "ตอน 5 - Follow-up",
@@ -666,7 +721,22 @@
                             "url": "https://app.akuma-stream.com/watch/2e446212-1454-4dc5-9df5-153eb04d8eca",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2026-11-01"
+                            "release_date": "2026-11-01",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 361.1,
+                                        "end": 451
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1277.3,
+                                        "end": 1366.6
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "ตอน 6 - Don't Cry, Baby",
@@ -674,7 +744,22 @@
                             "url": "https://app.akuma-stream.com/watch/1dfcf285-481d-4272-857f-284db02fd36c",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2026-11-08"
+                            "release_date": "2026-11-08",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 40.2,
+                                        "end": 130.2
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1194.2,
+                                        "end": 1283.4
+                                    }
+                                ]
+                            }
                         }
                     ]
                 },
@@ -873,7 +958,22 @@
                             "url": "https://app.akuma-stream.com/watch/7a29295f-9dc4-488e-98a2-0e4fcb3f055e",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2026-11-29"
+                            "release_date": "2026-11-29",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 202,
+                                        "end": 291.6
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1320.4,
+                                        "end": 1410.1
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "Ep. 10 - Birthday Song (1)",
@@ -881,7 +981,27 @@
                             "url": "https://app.akuma-stream.com/watch/99358cdd-c07f-4f9a-a83c-ddd6bbe004de",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2026-12-06"
+                            "release_date": "2026-12-06",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 85.4,
+                                        "end": 174.9
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1278.2,
+                                        "end": 1367.6
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1415.2,
+                                        "end": 1425
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "Ep. 11 - Birthday Song (2)",
@@ -889,7 +1009,22 @@
                             "url": "https://app.akuma-stream.com/watch/16352f41-4a8e-4e9a-9c47-7a71ade4d79d",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2026-12-13"
+                            "release_date": "2026-12-13",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 208.5,
+                                        "end": 299.1
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1320.4,
+                                        "end": 1410.1
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "Ep. 12 - Birthday Song (3)",
@@ -897,7 +1032,22 @@
                             "url": "https://app.akuma-stream.com/watch/31caae41-7f7b-40b6-8d77-5962b0cb14ca",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2026-12-20"
+                            "release_date": "2026-12-20",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 166.2,
+                                        "end": 255.6
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1320.2,
+                                        "end": 1409.5
+                                    }
+                                ]
+                            }
                         }
                     ]
                 }
