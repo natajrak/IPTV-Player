@@ -292,7 +292,17 @@
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
                             "release_date": "2013-12-25",
-                            "image": "https://image.tmdb.org/t/p/original/1cTTvU3FTIlbY4noBP0yoSZA0aB.jpg"
+                            "image": "https://image.tmdb.org/t/p/original/1cTTvU3FTIlbY4noBP0yoSZA0aB.jpg",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "ed",
+                                        "start": 1325.2,
+                                        "end": 1415.2
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "Ep. 2 - Vol. II ~Inori Has an Accident at the Open-Air Bath~",
@@ -300,7 +310,22 @@
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
                             "release_date": "2014-01-29",
-                            "image": "https://image.tmdb.org/t/p/original/fcfr7IYOxV6j8JwQzNBixZE5Jib.jpg"
+                            "image": "https://image.tmdb.org/t/p/original/fcfr7IYOxV6j8JwQzNBixZE5Jib.jpg",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 12.2,
+                                        "end": 101.2
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1325.9,
+                                        "end": 1414.2
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "Ep. 3 - Vol. III ~Charl, Frey, and the Bathroom of Terror~",
@@ -308,7 +333,22 @@
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
                             "release_date": "2014-02-26",
-                            "image": "https://image.tmdb.org/t/p/original/bXXK6J7CUg7k6TWnORnCrYJAj9v.jpg"
+                            "image": "https://image.tmdb.org/t/p/original/bXXK6J7CUg7k6TWnORnCrYJAj9v.jpg",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 72.5,
+                                        "end": 161.5
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1325.8,
+                                        "end": 1413.9
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "Ep. 4 - Vol. IV ~Nadeshiko Akabane, Midsummer Night's Dream~",
@@ -316,7 +356,22 @@
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
                             "release_date": "2014-03-26",
-                            "image": "https://image.tmdb.org/t/p/original/lnpJJxozAgQllZd3XxuOeiuT1NC.jpg"
+                            "image": "https://image.tmdb.org/t/p/original/lnpJJxozAgQllZd3XxuOeiuT1NC.jpg",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 12.1,
+                                        "end": 100.1
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1325.8,
+                                        "end": 1414.9
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "Ep. 5 - Vol. V - Private Lesson ~Two Beauties in an Infirmary~",
@@ -324,7 +379,22 @@
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
                             "release_date": "2014-04-25",
-                            "image": "https://image.tmdb.org/t/p/original/nznvfIpEhCQu1dBwD8et8ZgwHfC.jpg"
+                            "image": "https://image.tmdb.org/t/p/original/nznvfIpEhCQu1dBwD8et8ZgwHfC.jpg",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 49.3,
+                                        "end": 138.6
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1325,
+                                        "end": 1415.8
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "Ep. 6 - Vol. VI ~Pretty Girls Gather! Swimsuit-Studded Pandemonium~",
@@ -332,7 +402,17 @@
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
                             "release_date": "2014-05-28",
-                            "image": "https://image.tmdb.org/t/p/original/gkl7wsC3dzeawF2dc6BFCBlAHH0.jpg"
+                            "image": "https://image.tmdb.org/t/p/original/gkl7wsC3dzeawF2dc6BFCBlAHH0.jpg",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "mixed-op",
+                                        "start": 445.3,
+                                        "end": 479.4
+                                    }
+                                ]
+                            }
                         }
                     ],
                     "image": "https://image.tmdb.org/t/p/original/Ai3duy68zPbvy2ah8a6gtJ7QKJF.jpg",
