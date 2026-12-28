@@ -2797,6 +2797,7 @@ function setupVideoSource(
     let failedUntil = -1;
     hls = new Hls({
       capLevelToPlayerSize: false,
+      preserveManualLevelOnError: true,
       backBufferLength: 30,
       // 60s ทนช่วง CDN ตอบช้า (เช่น akuma-cdn ไม่ cache ที่ edge ความเร็วแกว่ง)
       // เพดาน memory จริงยังคุมด้วย maxBufferSize 60MB เท่าเดิม — ปลอดภัยกับทีวีเก่า
@@ -2837,8 +2838,14 @@ function setupVideoSource(
     );
     hls.on(Hls.Events.MANIFEST_PARSED, () => {
       if (hls?.levels?.length > 0) {
-        hls.startLevel = hls.levels.length - 1;
-        hls.currentLevel = -1;
+        const preferred = pickPreferredQualityLevel();
+        if (preferred >= 0) {
+          hls.startLevel = preferred;
+          hls.loadLevel = preferred;
+        } else {
+          hls.startLevel = hls.levels.length - 1;
+          hls.currentLevel = -1;
+        }
       }
       applyHlsAudioPref(activeTrackMode);
       applyHlsSubtitlePref(activeTrackMode);
@@ -3389,6 +3396,26 @@ function getQualityOptions() {
   return [...byHeight.values()].sort((a, b) => b.height - a.height);
 }
 
+/**
+ * quality ที่ผู้ใช้เลือกไว้ (จำตลอด session ทุกหมวด ไม่บันทึกลงเครื่อง)
+ * null = ยังไม่เลือก → lock ระดับสูงสุด, -1 = อัตโนมัติ (ABR), > 0 = ความสูงที่เลือก (px)
+ * @type {number|null}
+ */
+let preferredQualityHeight = null;
+
+/**
+ * level ที่จะ lock ตอนเปิด stream ใหม่ตาม preferredQualityHeight
+ * ความสูงเท่าเดิม → ใช้เลย, ไม่มี → สูงสุดที่ไม่เกินค่าเดิม, ไม่มีอีก → ต่ำสุดที่มี
+ * @returns {number} index ใน hls.levels หรือ -1 = ใช้อัตโนมัติ (เลือก Auto ไว้ / มีให้เลือกไม่ถึง 2 ระดับ)
+ */
+function pickPreferredQualityLevel() {
+  const options = getQualityOptions();
+  if (options.length < 2 || preferredQualityHeight === -1) return -1;
+  if (preferredQualityHeight === null) return options[0].idx;
+  const fit = options.find((o) => o.height <= preferredQualityHeight);
+  return (fit || options[options.length - 1]).idx;
+}
+
 /** ชื่อเรียกตามความสูง (ใช้เป็นบรรทัดรองในเมนู) */
 function qualityTierName(height) {
   if (height >= 2160) return "4K";
@@ -3461,6 +3488,7 @@ function buildQualityMenu() {
 /** idx = index ใน hls.levels, -1 = อัตโนมัติ (ABR) */
 function applyQualityLevel(idx) {
   if (!hls) return;
+  preferredQualityHeight = idx < 0 ? -1 : Number(hls.levels[idx]?.height) || null;
   hls.currentLevel = idx;
   closeQualityMenu({ restoreFocus: true });
   updateQualityLabel();

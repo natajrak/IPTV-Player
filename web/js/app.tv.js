@@ -2174,6 +2174,7 @@ function setupVideoSource(url, referer, {
     let failedUntil = -1;
     hls = new Hls({
       capLevelToPlayerSize: false,
+      preserveManualLevelOnError: true,
       backBufferLength: 30,
       maxBufferLength: 60,
       maxMaxBufferLength: 120,
@@ -2200,8 +2201,14 @@ function setupVideoSource(url, referer, {
     hls.on(Hls.Events.MANIFEST_PARSED, () => {
       var _hls;
       if (((_hls = hls) === null || _hls === void 0 || (_hls = _hls.levels) === null || _hls === void 0 ? void 0 : _hls.length) > 0) {
-        hls.startLevel = hls.levels.length - 1;
-        hls.currentLevel = -1;
+        const preferred = pickPreferredQualityLevel();
+        if (preferred >= 0) {
+          hls.startLevel = preferred;
+          hls.loadLevel = preferred;
+        } else {
+          hls.startLevel = hls.levels.length - 1;
+          hls.currentLevel = -1;
+        }
       }
       applyHlsAudioPref(activeTrackMode);
       applyHlsSubtitlePref(activeTrackMode);
@@ -2620,6 +2627,14 @@ function getQualityOptions() {
   });
   return [...byHeight.values()].sort((a, b) => b.height - a.height);
 }
+let preferredQualityHeight = null;
+function pickPreferredQualityLevel() {
+  const options = getQualityOptions();
+  if (options.length < 2 || preferredQualityHeight === -1) return -1;
+  if (preferredQualityHeight === null) return options[0].idx;
+  const fit = options.find(o => o.height <= preferredQualityHeight);
+  return (fit || options[options.length - 1]).idx;
+}
 function qualityTierName(height) {
   if (height >= 2160) return "4K";
   if (height >= 1440) return "2K";
@@ -2674,7 +2689,9 @@ function buildQualityMenu() {
   });
 }
 function applyQualityLevel(idx) {
+  var _hls$levels$idx;
   if (!hls) return;
+  preferredQualityHeight = idx < 0 ? -1 : Number((_hls$levels$idx = hls.levels[idx]) === null || _hls$levels$idx === void 0 ? void 0 : _hls$levels$idx.height) || null;
   hls.currentLevel = idx;
   closeQualityMenu({
     restoreFocus: true
