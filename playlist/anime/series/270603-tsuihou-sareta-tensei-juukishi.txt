@@ -388,7 +388,22 @@
                             "image": "https://image.tmdb.org/t/p/original/4u58kUcxeT4mDWNryWBwcKYKNKw.jpg",
                             "url": "https://moji.abcdxzy.xyz:8443/vod/3BwwQAN1Lm/video.mp4/playlist.m3u8",
                             "referer": "https://animeyour.com/",
-                            "release_date": "2026-10-30"
+                            "release_date": "2026-10-30",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 62.3,
+                                        "end": 151.6
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1300.6,
+                                        "end": 1389.6
+                                    }
+                                ]
+                            }
                         }
                     ]
                 },
@@ -947,7 +962,22 @@
                             "image": "https://image.tmdb.org/t/p/original/6KQ9rBi4dJpFUu1E5shU1KtuPCt.jpg",
                             "url": "https://sv2.team-indy.net/video/qB0pm2idlA/video.mp4",
                             "referer": "https://indy-anime.net/",
-                            "release_date": "2026-12-25"
+                            "release_date": "2026-12-25",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 77.2,
+                                        "end": 166.5
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1300.3,
+                                        "end": 1390
+                                    }
+                                ]
+                            }
                         }
                     ],
                     "status": "completed"

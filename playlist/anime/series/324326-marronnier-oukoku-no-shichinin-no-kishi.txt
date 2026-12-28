@@ -286,14 +286,54 @@
                             "image": "https://image.tmdb.org/t/p/original/bE1n3T5d7hRtn8TjfKdYChGVg70.jpg",
                             "url": "https://sv2.team-indy.net/video/srxjKIk1rK/video.mp4",
                             "referer": "https://indy-anime.net/",
-                            "release_date": "2026-12-19"
+                            "release_date": "2026-12-19",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 66.3,
+                                        "end": 155.5
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1396.2,
+                                        "end": 1485.5
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1501.2,
+                                        "end": 1574.1
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "ตอน 12 - A Girl and I",
                             "image": "https://image.tmdb.org/t/p/original/rDN5rg0K4r0ELGqRCFSrpy0fYrh.jpg",
                             "url": "https://sv2.team-indy.net/video/K13SWFsDNr/video.mp4",
                             "referer": "https://indy-anime.net/",
-                            "release_date": "2026-12-26"
+                            "release_date": "2026-12-26",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 59.2,
+                                        "end": 148.5
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1389.2,
+                                        "end": 1478.5
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1494.2,
+                                        "end": 1571.1
+                                    }
+                                ]
+                            }
                         }
                     ]
                 },
@@ -588,7 +628,27 @@
                             "url": "https://app.akuma-stream.com/watch/cdbd17f1-e38c-40b1-b13d-3038e153277a",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2026-12-19"
+                            "release_date": "2026-12-19",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 66.3,
+                                        "end": 155.5
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1396.2,
+                                        "end": 1485.5
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1501.2,
+                                        "end": 1574.1
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "Ep. 12 - A Girl and I",
@@ -596,7 +656,27 @@
                             "url": "https://app.akuma-stream.com/watch/f0c8d3d9-9bbe-48a1-9920-fab40fda9535",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2026-12-26"
+                            "release_date": "2026-12-26",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 66.3,
+                                        "end": 155.5
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1396.2,
+                                        "end": 1485.5
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1501.2,
+                                        "end": 1576.1
+                                    }
+                                ]
+                            }
                         }
                     ]
                 }

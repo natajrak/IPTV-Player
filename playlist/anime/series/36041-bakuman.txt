@@ -1279,7 +1279,22 @@
                             "url": "https://app.akuma-stream.com/watch/cc94ff01-f09b-4206-8708-4915a3d1ddf1",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2012-10-06"
+                            "release_date": "2012-10-06",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 33.3,
+                                        "end": 123.7
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1362.3,
+                                        "end": 1454.6
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "Ep. 2 - Every Night and Unite",
@@ -1287,7 +1302,22 @@
                             "url": "https://app.akuma-stream.com/watch/02d1cb63-2502-45c7-9671-285fb9aa1fbb",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2012-10-13"
+                            "release_date": "2012-10-13",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 46.6,
+                                        "end": 137
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1362.6,
+                                        "end": 1454.9
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "Ep. 3 - Last and Cipher",
@@ -1295,7 +1325,17 @@
                             "url": "https://app.akuma-stream.com/watch/52ed77e9-65e7-43b9-880f-d54671ec2917",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2012-10-20"
+                            "release_date": "2012-10-20",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 111.6,
+                                        "end": 202.1
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "Ep. 4 - Margin and Pitfall",
@@ -1303,7 +1343,22 @@
                             "url": "https://app.akuma-stream.com/watch/fe02ffbc-14ab-4ded-b932-596eaff2d144",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2012-10-27"
+                            "release_date": "2012-10-27",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 93.7,
+                                        "end": 174.2
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1362.7,
+                                        "end": 1455
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "Ep. 5 - Step and Watch",
@@ -1311,7 +1366,22 @@
                             "url": "https://app.akuma-stream.com/watch/9c537f68-ce80-426f-856b-40ff456511ca",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2012-11-03"
+                            "release_date": "2012-11-03",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 84.7,
+                                        "end": 165.1
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1362.7,
+                                        "end": 1455
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "Ep. 6 - Punch and Independence",
@@ -1319,7 +1389,22 @@
                             "url": "https://app.akuma-stream.com/watch/7aaf422c-67ab-4cf4-b4be-1164acb95488",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2012-11-10"
+                            "release_date": "2012-11-10",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 77.7,
+                                        "end": 158.2
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1374.1,
+                                        "end": 1455
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "Ep. 7 - Commemorative Photo Shoot and Classroom",
@@ -1327,7 +1412,22 @@
                             "url": "https://app.akuma-stream.com/watch/2bf0b0a3-f053-48e1-86ca-718069170a0f",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2012-11-17"
+                            "release_date": "2012-11-17",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 60.3,
+                                        "end": 140.7
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1356.2,
+                                        "end": 1454.6
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "Ep. 8 - Aims and Evaluation",
@@ -1335,7 +1435,22 @@
                             "url": "https://app.akuma-stream.com/watch/a735f575-250d-45a4-88bc-6e37c8d0eb9d",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2012-11-24"
+                            "release_date": "2012-11-24",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 38.4,
+                                        "end": 118.7
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1362.3,
+                                        "end": 1454.6
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "Ep. 9 - Confidence and Resolve",
@@ -1343,7 +1458,22 @@
                             "url": "https://app.akuma-stream.com/watch/d197e526-2402-4e3d-8eeb-dbdfd9f7a51f",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2012-12-01"
+                            "release_date": "2012-12-01",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 73.7,
+                                        "end": 154.1
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1362.6,
+                                        "end": 1454.9
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "Ep. 10 - Examination and Provocation",
@@ -1351,7 +1481,22 @@
                             "url": "https://app.akuma-stream.com/watch/fda3b4f8-1f00-4a2f-aa10-2c63131415bc",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2012-12-08"
+                            "release_date": "2012-12-08",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 80.4,
+                                        "end": 160.7
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1373.8,
+                                        "end": 1454.6
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "Ep. 11 - Impatience and Comeback",
@@ -1359,7 +1504,22 @@
                             "url": "https://app.akuma-stream.com/watch/694a2466-1a58-4a3b-ab8a-b64192cd9037",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2012-12-15"
+                            "release_date": "2012-12-15",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 107.1,
+                                        "end": 187.7
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1371.2,
+                                        "end": 1454.6
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "Ep. 12 - Zeal and Utter Defeat",
@@ -1367,7 +1527,22 @@
                             "url": "https://app.akuma-stream.com/watch/ecd28c88-a55e-4137-8a79-b3c0c5fc0c06",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2012-12-22"
+                            "release_date": "2012-12-22",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 37.7,
+                                        "end": 128.1
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1374.1,
+                                        "end": 1455
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "Ep. 13 - Imitation and Unconsciousness",
@@ -1375,7 +1550,22 @@
                             "url": "https://app.akuma-stream.com/watch/86508b11-08ed-4396-9499-a7c822a5f6db",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2012-12-29"
+                            "release_date": "2012-12-29",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 64.3,
+                                        "end": 154.7
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1373.8,
+                                        "end": 1454.6
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "Ep. 14 - Continuity and Obstruction",
@@ -1383,7 +1573,22 @@
                             "url": "https://app.akuma-stream.com/watch/c42bfc23-3511-4ad7-9baf-86ded01dc7c2",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2013-01-05"
+                            "release_date": "2013-01-05",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 46.6,
+                                        "end": 125.8
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1371.3,
+                                        "end": 1454.9
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "Ep. 15 - Cover and Center",
@@ -1391,7 +1596,22 @@
                             "url": "https://app.akuma-stream.com/watch/460dbc05-c7e2-455d-a1d9-455f1c54f65f",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2013-01-12"
+                            "release_date": "2013-01-12",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 63.5,
+                                        "end": 155
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1371.4,
+                                        "end": 1455
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "Ep. 16 - Last Chapter and Comments",
@@ -1399,7 +1619,22 @@
                             "url": "https://app.akuma-stream.com/watch/30a45617-3a3d-44c6-a07c-cab52fd4ce9f",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2013-01-19"
+                            "release_date": "2013-01-19",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 75.5,
+                                        "end": 154.9
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1371.2,
+                                        "end": 1454.7
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "Ep. 17 - Zombies and Demons",
@@ -1407,7 +1642,22 @@
                             "url": "https://app.akuma-stream.com/watch/25a89890-7020-4e95-b407-722574c59e54",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2013-01-26"
+                            "release_date": "2013-01-26",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 60.2,
+                                        "end": 151.6
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1371.2,
+                                        "end": 1454.7
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "Ep. 18 - Weekly and Monthly",
@@ -1415,7 +1665,22 @@
                             "url": "https://app.akuma-stream.com/watch/cd7f65f6-1315-44ce-b5ae-e72a01b0e83e",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2013-02-02"
+                            "release_date": "2013-02-02",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 101.4,
+                                        "end": 192.8
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1371.2,
+                                        "end": 1454.8
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "Ep. 19 - Drawn Out and All at Once",
@@ -1423,7 +1688,22 @@
                             "url": "https://app.akuma-stream.com/watch/a1ab9603-1411-487c-9f5c-9463554d0812",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2013-02-09"
+                            "release_date": "2013-02-09",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 67.5,
+                                        "end": 159
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1374.9,
+                                        "end": 1454.9
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "Ep. 20 - Breather and Party",
@@ -1431,7 +1711,22 @@
                             "url": "https://app.akuma-stream.com/watch/e2039b6e-70ce-4b0f-aa7c-3f54458738fe",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2013-02-16"
+                            "release_date": "2013-02-16",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 62.3,
+                                        "end": 153.8
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1371.3,
+                                        "end": 1454.9
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "Ep. 21 - Hot Spring and Confirmation",
@@ -1439,7 +1734,22 @@
                             "url": "https://app.akuma-stream.com/watch/ce949a54-c53c-4342-a19f-bccc9e0a1570",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2013-02-23"
+                            "release_date": "2013-02-23",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 31.5,
+                                        "end": 122.9
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1371.5,
+                                        "end": 1455.1
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "Ep. 22 - Correction and Declaration",
@@ -1447,7 +1757,22 @@
                             "url": "https://app.akuma-stream.com/watch/a6964236-d06b-4fd8-b2b5-4cd411329f86",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2013-03-02"
+                            "release_date": "2013-03-02",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 23.4,
+                                        "end": 115
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1371.4,
+                                        "end": 1455
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "Ep. 23 - Mic and Script",
@@ -1455,7 +1780,22 @@
                             "url": "https://app.akuma-stream.com/watch/ef12f25c-4fed-4c20-9e3f-9acf37e395fb",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2013-03-09"
+                            "release_date": "2013-03-09",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 75.2,
+                                        "end": 166.7
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1371.2,
+                                        "end": 1454.7
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "Ep. 24 - How It Should Be and How It Ends",
@@ -1463,7 +1803,22 @@
                             "url": "https://app.akuma-stream.com/watch/d8f3983a-27a7-4693-a8ab-79de0e10a12d",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2013-03-16"
+                            "release_date": "2013-03-16",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 31.1,
+                                        "end": 122.7
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1371,
+                                        "end": 1454.6
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "Ep. 25 - Dreams and Reality",
@@ -1471,7 +1826,17 @@
                             "url": "https://app.akuma-stream.com/watch/40366d91-0a76-482b-8a42-f44394be95a8",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2013-03-30"
+                            "release_date": "2013-03-30",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 28.5,
+                                        "end": 120.1
+                                    }
+                                ]
+                            }
                         }
                     ],
                     "status": "completed"

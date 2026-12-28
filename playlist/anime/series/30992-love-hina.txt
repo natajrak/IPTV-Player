@@ -17,7 +17,22 @@
                             "url": "https://app.akuma-stream.com/watch/a9843e89-4923-417a-8081-65f2aae9e53a",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2000-04-19"
+                            "release_date": "2000-04-19",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 0.7,
+                                        "end": 89.5
+                                    },
+                                    {
+                                        "type": "mixed-ed",
+                                        "start": 1235.1,
+                                        "end": 1292.5
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "ตอน 2 - The Hinata's New Resident Shinobu: Arrow Signs",
@@ -25,7 +40,22 @@
                             "url": "https://app.akuma-stream.com/watch/58ddc4ff-2968-4589-a913-78dba5d539d7",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2000-04-26"
+                            "release_date": "2000-04-26",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 0.6,
+                                        "end": 89.6
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1235.4,
+                                        "end": 1292.5
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "ตอน 3 - Kendo Girl in Love?: Swordplay",
@@ -33,7 +63,22 @@
                             "url": "https://app.akuma-stream.com/watch/398419a6-45b1-4c3a-83be-5e146e0fbaa9",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2000-05-03"
+                            "release_date": "2000-05-03",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "mixed-op",
+                                        "start": 12.8,
+                                        "end": 89.6
+                                    },
+                                    {
+                                        "type": "mixed-ed",
+                                        "start": 1235.3,
+                                        "end": 1292.3
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "ตอน 4 - The Tokyo U Promise from 15 Years Ago: Diary",
@@ -41,7 +86,22 @@
                             "url": "https://app.akuma-stream.com/watch/2839babd-f859-4762-8084-1c93aeaf3ea4",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2000-05-10"
+                            "release_date": "2000-05-10",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "mixed-op",
+                                        "start": 6.8,
+                                        "end": 89.5
+                                    },
+                                    {
+                                        "type": "mixed-ed",
+                                        "start": 1235.4,
+                                        "end": 1295
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "ตอน 5 - Wow, a Trip to Kyoto! Exciting",
@@ -49,7 +109,22 @@
                             "url": "https://app.akuma-stream.com/watch/deafbf76-dfe6-43a3-9b01-11824fb3e12a",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2000-05-17"
+                            "release_date": "2000-05-17",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "mixed-op",
+                                        "start": 32,
+                                        "end": 89.5
+                                    },
+                                    {
+                                        "type": "mixed-ed",
+                                        "start": 1235.5,
+                                        "end": 1296
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "ตอน 6 - Keitaro's First Kiss is with...? Journey",
@@ -57,7 +132,22 @@
                             "url": "https://app.akuma-stream.com/watch/7a4c83f0-bb44-4994-8b1a-23965da6c5a8",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2000-05-24"
+                            "release_date": "2000-05-24",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "mixed-op",
+                                        "start": 0.5,
+                                        "end": 89.6
+                                    },
+                                    {
+                                        "type": "mixed-ed",
+                                        "start": 1235.4,
+                                        "end": 1292.2
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "ตอน 7 - First Date, Keitaro's True Feelings: Nowadays",
@@ -65,7 +155,22 @@
                             "url": "https://app.akuma-stream.com/watch/4c972eb3-b3f9-4fad-aa46-9a6e1a637721",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2000-05-31"
+                            "release_date": "2000-05-31",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "mixed-op",
+                                        "start": 6.8,
+                                        "end": 89.5
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1235.4,
+                                        "end": 1295
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "ตอน 8 - Kendo Girl and the Legend of the Dragon Palace: Is This a Dream?",
@@ -73,7 +178,22 @@
                             "url": "https://app.akuma-stream.com/watch/9b5607c0-b623-4a17-8337-65f6ef92c466",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2000-06-07"
+                            "release_date": "2000-06-07",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "mixed-op",
+                                        "start": 5.6,
+                                        "end": 89.6
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1235.4,
+                                        "end": 1295
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "ตอน 9 - The Case of the Missing Hinata Apartment Money: A Mystery",
@@ -81,7 +201,22 @@
                             "url": "https://app.akuma-stream.com/watch/1a82cf81-1bac-47e4-a5d5-54616f258ce8",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2000-06-14"
+                            "release_date": "2000-06-14",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "mixed-op",
+                                        "start": 12.9,
+                                        "end": 89.6
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1235.2,
+                                        "end": 1292.3
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "ตอน 10 - Who Is the Beautiful Woman Wandering in the Moonlight? Transformation",
@@ -89,7 +224,22 @@
                             "url": "https://app.akuma-stream.com/watch/0529cbbe-18e1-4fe0-a1e2-48c5a4e49399",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2000-06-21"
+                            "release_date": "2000-06-21",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "mixed-op",
+                                        "start": 6.5,
+                                        "end": 89.5
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1235.4,
+                                        "end": 1292.4
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "ตอน 11 - The Idol Shooting for Tokyo U is a Prep School Student: Sing",
@@ -97,7 +247,22 @@
                             "url": "https://app.akuma-stream.com/watch/25d0f4b2-2cb0-4e1d-a6f7-7273529282f9",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2000-06-28"
+                            "release_date": "2000-06-28",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "mixed-op",
+                                        "start": 12.5,
+                                        "end": 90
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1235.4,
+                                        "end": 1295
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "ตอน 12 - Changing After the Wedding? Swordmaster Motoko's Sunday Best: Feminine",
@@ -105,7 +270,22 @@
                             "url": "https://app.akuma-stream.com/watch/e19b6eee-c5bd-4a55-b1ee-8f642b9b4000",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2000-07-05"
+                            "release_date": "2000-07-05",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "mixed-op",
+                                        "start": 6.5,
+                                        "end": 89.5
+                                    },
+                                    {
+                                        "type": "mixed-ed",
+                                        "start": 1235.4,
+                                        "end": 1295
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "ตอน 13 - The First Kiss Tastes Like Lemon? Marshmallow? Adult",
@@ -113,7 +293,22 @@
                             "url": "https://app.akuma-stream.com/watch/3dee99d0-7e65-499e-8f8e-57a61a1810fa",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2000-07-12"
+                            "release_date": "2000-07-12",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "mixed-op",
+                                        "start": 12.7,
+                                        "end": 90.1
+                                    },
+                                    {
+                                        "type": "mixed-ed",
+                                        "start": 1235,
+                                        "end": 1294.9
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "ตอน 14 - Naru's Crush Is Now a Tokyo U Professor: Turning Into Love?",
@@ -121,7 +316,22 @@
                             "url": "https://app.akuma-stream.com/watch/a64a78a2-5d5f-42a4-b0f9-fe4110c569d3",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2000-07-19"
+                            "release_date": "2000-07-19",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "mixed-op",
+                                        "start": 12.7,
+                                        "end": 89.5
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1235.4,
+                                        "end": 1295
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "ตอน 15 - I Love You! Romantic Confession Inside a Cave: Tall Tale",
@@ -129,7 +339,17 @@
                             "url": "https://app.akuma-stream.com/watch/1270b27d-48d6-44e4-b0e4-5df829b9349b",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2000-07-26"
+                            "release_date": "2000-07-26",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "ed",
+                                        "start": 1235.4,
+                                        "end": 1296
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "ตอน 16 - Monkey Performance at the Seaside Teahouse Hinata: A Kiss?",
@@ -137,7 +357,22 @@
                             "url": "https://app.akuma-stream.com/watch/a033fcfb-9e85-4e55-b1a3-b7f517e5b1ca",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2000-08-02"
+                            "release_date": "2000-08-02",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "mixed-op",
+                                        "start": 31.5,
+                                        "end": 89.6
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1235.7,
+                                        "end": 1295
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "ตอน 17 - Mesmerized by Naru on the Haunted Island! Something's Fishy!",
@@ -145,7 +380,22 @@
                             "url": "https://app.akuma-stream.com/watch/e220ee04-bcf9-4855-bcec-2fa8fcad3f9f",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2000-08-09"
+                            "release_date": "2000-08-09",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "mixed-op",
+                                        "start": 27.8,
+                                        "end": 89.1
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1235.4,
+                                        "end": 1295
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "ตอน 18 - Girls Dressed in Yukata for the Summer Festival: Let's!",
@@ -153,7 +403,22 @@
                             "url": "https://app.akuma-stream.com/watch/44236be6-7cc6-425d-a23c-39da3fea2fd0",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2000-08-16"
+                            "release_date": "2000-08-16",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "mixed-op",
+                                        "start": 13.3,
+                                        "end": 89.7
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1235.1,
+                                        "end": 1294.9
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "ตอน 19 - Marry into Money? A Prince from Across the Sea: Warm",
@@ -161,7 +426,22 @@
                             "url": "https://app.akuma-stream.com/watch/885b1384-379b-4883-92f5-bdf7365eb9b3",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2000-08-23"
+                            "release_date": "2000-08-23",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "mixed-op",
+                                        "start": 12.6,
+                                        "end": 89.5
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1235.4,
+                                        "end": 1295
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "ตอน 20 - A Sepia-colored Promise with a Sleeping Girl: A Trick?",
@@ -169,7 +449,22 @@
                             "url": "https://app.akuma-stream.com/watch/ff601c19-3a50-4385-9737-38345ded80b3",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2000-08-30"
+                            "release_date": "2000-08-30",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "mixed-op",
+                                        "start": 1.4,
+                                        "end": 91.6
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1235.4,
+                                        "end": 1296
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "ตอน 21 - Jealous Outburst? Two Lovebirds on a Boat: Tremble",
@@ -177,7 +472,22 @@
                             "url": "https://app.akuma-stream.com/watch/9c5b0c4d-8e3e-4a50-814b-5936ef387e42",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2000-09-06"
+                            "release_date": "2000-09-06",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "mixed-op",
+                                        "start": 12.7,
+                                        "end": 89.6
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1235.4,
+                                        "end": 1295
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "ตอน 22 - Little Sister Mei's Devious Plan: It Can't Be!",
@@ -185,7 +495,22 @@
                             "url": "https://app.akuma-stream.com/watch/d5f04aa6-6883-45ae-a68d-0ec4bdc89da3",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2000-09-13"
+                            "release_date": "2000-09-13",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "mixed-op",
+                                        "start": 0.5,
+                                        "end": 89.5
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1235.4,
+                                        "end": 1295
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "ตอน 23 - Naru Narusegawa - Her Wavering Heart and Keitaro: Crushed",
@@ -193,7 +518,22 @@
                             "url": "https://app.akuma-stream.com/watch/f8a548b6-de0a-493f-8293-542a4d24c631",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2000-09-20"
+                            "release_date": "2000-09-20",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "mixed-op",
+                                        "start": 12.9,
+                                        "end": 89.5
+                                    },
+                                    {
+                                        "type": "mixed-ed",
+                                        "start": 1235.2,
+                                        "end": 1292.1
+                                    }
+                                ]
+                            }
                         },
                         {
                             "name": "ตอน 24 - Celebrate! Are the Blooming Flowers Tokyo U? Love? Everybody",
@@ -201,7 +541,17 @@
                             "url": "https://app.akuma-stream.com/watch/295fa81c-fa39-481e-9508-81d7760e9df0",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2000-09-27"
+                            "release_date": "2000-09-27",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "mixed-op",
+                                        "start": 12.5,
+                                        "end": 89.5
+                                    }
+                                ]
+                            }
                         }
                     ],
                     "status": "completed"

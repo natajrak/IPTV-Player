@@ -222,7 +222,22 @@
                             "url": "https://app.akuma-stream.com/watch/3637140d-a3a4-4dc7-bcf5-9f9c2bef253a",
                             "resolver": "anime-hdzero",
                             "referer": "https://ahdzero.com/",
-                            "release_date": "2026-12-09"
+                            "release_date": "2026-12-09",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 110.3,
+                                        "end": 199.5
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1330.3,
+                                        "end": 1420
+                                    }
+                                ]
+                            }
                         }
                     ]
                 },
@@ -473,7 +488,17 @@
                             "image": "https://image.tmdb.org/t/p/original/aTRifeRroLgp5f2kM2eKwq9rQCT.jpg",
                             "url": "https://sv2.team-indy.net/video/rY6Nt6U6b/video.mp4",
                             "referer": "https://indy-anime.net/",
-                            "release_date": "2026-12-23"
+                            "release_date": "2026-12-23",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "ed",
+                                        "start": 1221.8,
+                                        "end": 1291.2
+                                    }
+                                ]
+                            }
                         }
                     ],
                     "status": "completed"
