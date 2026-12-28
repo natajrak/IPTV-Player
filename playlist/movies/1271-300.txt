@@ -1,0 +1,24 @@
+{
+    "name": "ภาค 1",
+    "image": "https://image.tmdb.org/t/p/original/h7Lcio0c9ohxPhSZg42eTlKIVVY.jpg",
+    "stations": [
+        {
+            "name": "พากย์ไทย",
+            "image": "https://image.tmdb.org/t/p/original/lgBZlJ1LHQel5nneNQMoesmvc7l.jpg",
+            "url": "https://zmdb.net/embed?id=1271&type=movie",
+            "resolver": "zmdb",
+            "referer": "https://fullhd-24.com/300-2007/",
+            "release_date": "2007-03-07"
+        },
+        {
+            "name": "ซับไทย",
+            "image": "https://image.tmdb.org/t/p/original/lgBZlJ1LHQel5nneNQMoesmvc7l.jpg",
+            "url": "https://zmdb.net/embed?id=1271&type=movie&lang=sub",
+            "resolver": "zmdb",
+            "referer": "https://fullhd-24.com/300-2007/",
+            "release_date": "2007-03-07"
+        }
+    ],
+    "release_date": "2007-03-07",
+    "updated_at": "2007-03-07T00:00:00.000Z"
+}

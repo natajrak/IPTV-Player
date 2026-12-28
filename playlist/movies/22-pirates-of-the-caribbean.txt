@@ -1,0 +1,24 @@
+{
+    "name": "ภาค 1",
+    "image": "https://image.tmdb.org/t/p/original/poHwCZeWzJCShH7tOjg8RIoyjcw.jpg",
+    "stations": [
+        {
+            "name": "พากย์ไทย",
+            "image": "https://image.tmdb.org/t/p/original/uRNgkJSkNBFbbn9fPsEjDIy8Sh3.jpg",
+            "url": "https://zmdb.net/embed?id=22&type=movie",
+            "resolver": "zmdb",
+            "referer": "https://fullhd-24.com/pirates-of-the-caribbean-the-curse-of-the-black-pearl-1-2003/",
+            "release_date": "2003-07-09"
+        },
+        {
+            "name": "ซับไทย",
+            "image": "https://image.tmdb.org/t/p/original/uRNgkJSkNBFbbn9fPsEjDIy8Sh3.jpg",
+            "url": "https://zmdb.net/embed?id=22&type=movie&lang=sub",
+            "resolver": "zmdb",
+            "referer": "https://fullhd-24.com/pirates-of-the-caribbean-the-curse-of-the-black-pearl-1-2003/",
+            "release_date": "2003-07-09"
+        }
+    ],
+    "release_date": "2003-07-09",
+    "updated_at": "2003-07-09T00:00:00.000Z"
+}

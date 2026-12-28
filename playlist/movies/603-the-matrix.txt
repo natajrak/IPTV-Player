@@ -1,0 +1,24 @@
+{
+    "name": "ภาค 1",
+    "image": "https://image.tmdb.org/t/p/original/dXNAPwY7VrqMAo51EKhhCJfaGb5.jpg",
+    "stations": [
+        {
+            "name": "พากย์ไทย",
+            "image": "https://image.tmdb.org/t/p/original/bFrAd2tAgmuS81EOSrNobqZ0eks.jpg",
+            "url": "https://zmdb.net/embed?id=603&type=movie",
+            "resolver": "zmdb",
+            "referer": "https://fullhd-24.com/the-matrix-2199-1999/",
+            "release_date": "1999-03-31"
+        },
+        {
+            "name": "ซับไทย",
+            "image": "https://image.tmdb.org/t/p/original/bFrAd2tAgmuS81EOSrNobqZ0eks.jpg",
+            "url": "https://zmdb.net/embed?id=603&type=movie&lang=sub",
+            "resolver": "zmdb",
+            "referer": "https://fullhd-24.com/the-matrix-2199-1999/",
+            "release_date": "1999-03-31"
+        }
+    ],
+    "release_date": "1999-03-31",
+    "updated_at": "1999-03-31T00:00:00.000Z"
+}
