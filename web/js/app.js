@@ -2797,7 +2797,6 @@ function setupVideoSource(
     let failedUntil = -1;
     hls = new Hls({
       capLevelToPlayerSize: false,
-      preserveManualLevelOnError: true,
       backBufferLength: 30,
       // 60s ทนช่วง CDN ตอบช้า (เช่น akuma-cdn ไม่ cache ที่ edge ความเร็วแกว่ง)
       // เพดาน memory จริงยังคุมด้วย maxBufferSize 60MB เท่าเดิม — ปลอดภัยกับทีวีเก่า
@@ -2826,6 +2825,23 @@ function setupVideoSource(
       mediaRetries = 0;
       failedUntil = -1;
     });
+    hls.on(Hls.Events.FRAG_BUFFERED, (_event, data) => {
+      if (data?.frag?.type !== "main") return;
+      const wanted = pickPreferredQualityLevel();
+      if (wanted >= 0 && data.frag.level === wanted) {
+        qualityRelocks = 0;
+      } else if (
+        wanted >= 0 &&
+        hls.autoLevelEnabled &&
+        qualityRelocks < QUALITY_RELOCK_LIMIT &&
+        hls.levels[wanted]?.details &&
+        bufferedAheadSeconds() >= QUALITY_RELOCK_MIN_BUFFER
+      ) {
+        qualityRelocks += 1;
+        hls.loadLevel = wanted;
+      }
+      updateQualityLabel();
+    });
     hls.on(Hls.Events.LEVEL_SWITCHED, updateQualityLabel);
     hls.on(Hls.Events.AUDIO_TRACKS_UPDATED, () =>
       applyHlsAudioPref(activeTrackMode),
@@ -2837,6 +2853,7 @@ function setupVideoSource(
       applyHlsSubtitlePref(activeTrackMode),
     );
     hls.on(Hls.Events.MANIFEST_PARSED, () => {
+      qualityRelocks = 0;
       if (hls?.levels?.length > 0) {
         const preferred = pickPreferredQualityLevel();
         if (preferred >= 0) {
@@ -3404,6 +3421,31 @@ function getQualityOptions() {
 let preferredQualityHeight = null;
 
 /**
+ * hls.js ปลด lock เป็น Auto เองเมื่อโหลด level ที่ lock ไว้ไม่ได้ → พอ segment ระดับอื่นโหลดสำเร็จ จะ lock คืน
+ * ยอมแพ้ (ปล่อย Auto ทั้ง source) เมื่อ lock คืนครบจำนวนนี้โดยไม่มี segment ของระดับที่ต้องการโหลดสำเร็จเลย
+ */
+const QUALITY_RELOCK_LIMIT = 3;
+
+/**
+ * lock คืนเฉพาะตอนมีภาพโหลดไว้ล่วงหน้าอย่างน้อยเท่านี้ (วินาที) — ระดับที่ lock คืนค้าง/ตอบช้า ภาพยังเล่นจาก buffer ได้
+ * และกระจายการลองออกไป ไม่หมดโควตาในช่วงเน็ตสะดุดสั้นๆ
+ */
+const QUALITY_RELOCK_MIN_BUFFER = 10;
+
+/** จำนวนครั้งที่ lock คืนไปแล้วใน source ปัจจุบัน — นับใหม่เมื่อเปิด source ใหม่ หรือผู้ใช้เลือก quality เอง */
+let qualityRelocks = 0;
+
+/** วินาทีของภาพที่โหลดไว้แล้วข้างหน้าตำแหน่งเล่นปัจจุบัน */
+function bufferedAheadSeconds() {
+  const t = Number(playerVideo.currentTime) || 0;
+  const ranges = playerVideo.buffered;
+  for (let i = 0; i < ranges.length; i++) {
+    if (t >= ranges.start(i) - 0.5 && t <= ranges.end(i)) return ranges.end(i) - t;
+  }
+  return 0;
+}
+
+/**
  * level ที่จะ lock ตอนเปิด stream ใหม่ตาม preferredQualityHeight
  * ความสูงเท่าเดิม → ใช้เลย, ไม่มี → สูงสุดที่ไม่เกินค่าเดิม, ไม่มีอีก → ต่ำสุดที่มี
  * @returns {number} index ใน hls.levels หรือ -1 = ใช้อัตโนมัติ (เลือก Auto ไว้ / มีให้เลือกไม่ถึง 2 ระดับ)
@@ -3489,6 +3531,7 @@ function buildQualityMenu() {
 function applyQualityLevel(idx) {
   if (!hls) return;
   preferredQualityHeight = idx < 0 ? -1 : Number(hls.levels[idx]?.height) || null;
+  qualityRelocks = 0;
   hls.currentLevel = idx;
   closeQualityMenu({ restoreFocus: true });
   updateQualityLabel();

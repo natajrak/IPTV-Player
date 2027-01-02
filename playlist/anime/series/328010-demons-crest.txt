@@ -242,6 +242,34 @@
                                     }
                                 ]
                             }
+                        },
+                        {
+                            "name": "ตอน 10 - Determination",
+                            "image": "https://image.tmdb.org/t/p/original/cl0BRp9Mqt6aY8TP5YBIXheewXv.jpg",
+                            "url": "https://app.akuma-stream.com/watch/7f6a8701-af34-4bf9-b6a0-0acf5073913e",
+                            "resolver": "anime-hdzero",
+                            "referer": "https://ahdzero.com/",
+                            "release_date": "2027-01-01",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 81.2,
+                                        "end": 170.5
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1318.3,
+                                        "end": 1408.2
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1423.4,
+                                        "end": 1491.1
+                                    }
+                                ]
+                            }
                         }
                     ]
                 },
@@ -501,16 +529,44 @@
                                     }
                                 ]
                             }
+                        },
+                        {
+                            "name": "Ep. 10 - Determination",
+                            "image": "https://image.tmdb.org/t/p/original/cl0BRp9Mqt6aY8TP5YBIXheewXv.jpg",
+                            "url": "https://app.akuma-stream.com/watch/db01f471-962b-4a08-a7a3-5ce35bed2af3",
+                            "resolver": "anime-hdzero",
+                            "referer": "https://ahdzero.com/",
+                            "release_date": "2027-01-01",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 81.2,
+                                        "end": 170.5
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1318.2,
+                                        "end": 1408.1
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1423.3,
+                                        "end": 1491.1
+                                    }
+                                ]
+                            }
                         }
                     ]
                 }
             ],
             "release_date": "2026-11-06",
-            "updated_at": "2026-12-25T00:00:00.000Z"
+            "updated_at": "2027-01-01T00:00:00.000Z"
         }
     ],
     "release_date": "2026-11-06",
-    "updated_at": "2026-12-25T00:00:00.000Z",
+    "updated_at": "2027-01-01T00:00:00.000Z",
     "season_count": 1,
     "completion": {
         "status": "incomplete",

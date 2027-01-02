@@ -120,6 +120,28 @@
                                     }
                                 ]
                             }
+                        },
+                        {
+                            "name": "ตอน 6 - ลองเป็นพระเจ้า",
+                            "image": "https://image.tmdb.org/t/p/original/9s8k0JpUfBuvL0vJepE5O1RdFw0.jpg",
+                            "url": "https://sv2.team-indy.net/video/4qyTY0bMzn/video.mp4",
+                            "referer": "https://indy-anime.net/",
+                            "release_date": "2026-11-11",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 35.2,
+                                        "end": 124.5
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1330.2,
+                                        "end": 1420
+                                    }
+                                ]
+                            }
                         }
                     ]
                 },

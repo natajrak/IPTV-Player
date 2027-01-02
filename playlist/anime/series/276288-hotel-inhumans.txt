@@ -760,6 +760,52 @@
                                     }
                                 ]
                             }
+                        },
+                        {
+                            "name": "ตอน 7 - Motorcycle Diaries (1)",
+                            "image": "https://image.tmdb.org/t/p/original/jyO4Xy9B6ZMHK1xwvg7eSA174G5.jpg",
+                            "url": "https://app.akuma-stream.com/watch/0e6e3fb6-4d42-406e-9c30-82fca974deee",
+                            "resolver": "anime-hdzero",
+                            "referer": "https://ahdzero.com/",
+                            "release_date": "2026-11-15",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 148.4,
+                                        "end": 239.2
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1320.3,
+                                        "end": 1409.6
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "name": "ตอน 8 - Motorcycles Diaries (2)",
+                            "image": "https://image.tmdb.org/t/p/original/kEiQaaPASMeyfYQJFZ9mgV1bVih.jpg",
+                            "url": "https://app.akuma-stream.com/watch/4a0c3156-d01d-4b5f-91a3-ff8632010b9a",
+                            "resolver": "anime-hdzero",
+                            "referer": "https://ahdzero.com/",
+                            "release_date": "2026-11-22",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 318.4,
+                                        "end": 409
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1265.2,
+                                        "end": 1354.5
+                                    }
+                                ]
+                            }
                         }
                     ]
                 },
@@ -1048,20 +1094,44 @@
                                     }
                                 ]
                             }
+                        },
+                        {
+                            "name": "Ep. 13 - Birthday Song (4)",
+                            "image": "https://image.tmdb.org/t/p/original/dJTBsqZtRpg8GVwss65k53Ys04A.jpg",
+                            "url": "https://app.akuma-stream.com/watch/72afb619-eddf-4edf-bfe7-d43fb89bd1c4",
+                            "resolver": "anime-hdzero",
+                            "referer": "https://ahdzero.com/",
+                            "release_date": "2026-12-27",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 147.3,
+                                        "end": 236.6
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1320.3,
+                                        "end": 1410.1
+                                    }
+                                ]
+                            }
                         }
-                    ]
+                    ],
+                    "status": "completed"
                 }
             ],
             "release_date": "2026-10-04",
-            "updated_at": "2026-12-20T00:00:00.000Z"
+            "updated_at": "2026-12-27T00:00:00.000Z"
         }
     ],
     "release_date": "2025-07-06",
-    "updated_at": "2026-12-20T00:00:00.000Z",
+    "updated_at": "2026-12-27T00:00:00.000Z",
     "season_count": 2,
     "completion": {
         "status": "incomplete",
         "season": 2,
-        "track": null
+        "track": "th"
     }
 }

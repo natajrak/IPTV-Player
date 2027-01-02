@@ -213,6 +213,29 @@
                                     }
                                 ]
                             }
+                        },
+                        {
+                            "name": "ตอน 10 - A Witch and a Knight's Long Night",
+                            "image": "https://image.tmdb.org/t/p/original/f00zv5e7AaXLhnbLgw1Kki0cqe5.jpg",
+                            "url": "https://app.akuma-stream.com/watch/a6aa9e2f-d9c8-4f58-84c0-03eacc041da3",
+                            "resolver": "anime-hdzero",
+                            "referer": "https://ahdzero.com/",
+                            "release_date": "2026-12-07",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 158.2,
+                                        "end": 247.6
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1330.2,
+                                        "end": 1420
+                                    }
+                                ]
+                            }
                         }
                     ]
                 },

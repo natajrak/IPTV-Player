@@ -812,8 +812,31 @@
                                     }
                                 ]
                             }
+                        },
+                        {
+                            "name": "ตอน 37 - แฟนฉันคือ...",
+                            "image": "https://image.tmdb.org/t/p/original/vOpsL7lREhvnrpp9QYmT30t6Gfb.jpg",
+                            "url": "https://sv2.team-indy.net/video/2d3T8Wsok/video.mp4",
+                            "referer": "https://indy-anime.net/",
+                            "release_date": "2026-12-27",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 181.3,
+                                        "end": 270.5
+                                    },
+                                    {
+                                        "type": "ed",
+                                        "start": 1357.9,
+                                        "end": 1530.1
+                                    }
+                                ]
+                            }
                         }
-                    ]
+                    ],
+                    "status": "completed"
                 },
                 {
                     "name": "ซับไทย",
@@ -1379,15 +1402,15 @@
                 }
             ],
             "release_date": "2024-10-03",
-            "updated_at": "2026-12-20T00:00:00.000Z"
+            "updated_at": "2026-12-27T00:00:00.000Z"
         }
     ],
     "release_date": "2024-10-03",
-    "updated_at": "2026-12-20T00:00:00.000Z",
+    "updated_at": "2026-12-27T00:00:00.000Z",
     "season_count": 1,
     "completion": {
         "status": "incomplete",
         "season": 1,
-        "track": null
+        "track": "sub"
     }
 }

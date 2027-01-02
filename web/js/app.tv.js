@@ -2174,7 +2174,6 @@ function setupVideoSource(url, referer, {
     let failedUntil = -1;
     hls = new Hls({
       capLevelToPlayerSize: false,
-      preserveManualLevelOnError: true,
       backBufferLength: 30,
       maxBufferLength: 60,
       maxMaxBufferLength: 120,
@@ -2194,12 +2193,25 @@ function setupVideoSource(url, referer, {
       mediaRetries = 0;
       failedUntil = -1;
     });
+    hls.on(Hls.Events.FRAG_BUFFERED, (_event, data) => {
+      var _data$frag2, _hls$levels$wanted;
+      if ((data === null || data === void 0 || (_data$frag2 = data.frag) === null || _data$frag2 === void 0 ? void 0 : _data$frag2.type) !== "main") return;
+      const wanted = pickPreferredQualityLevel();
+      if (wanted >= 0 && data.frag.level === wanted) {
+        qualityRelocks = 0;
+      } else if (wanted >= 0 && hls.autoLevelEnabled && qualityRelocks < QUALITY_RELOCK_LIMIT && (_hls$levels$wanted = hls.levels[wanted]) !== null && _hls$levels$wanted !== void 0 && _hls$levels$wanted.details && bufferedAheadSeconds() >= QUALITY_RELOCK_MIN_BUFFER) {
+        qualityRelocks += 1;
+        hls.loadLevel = wanted;
+      }
+      updateQualityLabel();
+    });
     hls.on(Hls.Events.LEVEL_SWITCHED, updateQualityLabel);
     hls.on(Hls.Events.AUDIO_TRACKS_UPDATED, () => applyHlsAudioPref(activeTrackMode));
     hls.on(Hls.Events.SUBTITLE_TRACKS_UPDATED, () => applyHlsSubtitlePref(activeTrackMode));
     hls.on(Hls.Events.SUBTITLE_TRACK_SWITCH, () => applyHlsSubtitlePref(activeTrackMode));
     hls.on(Hls.Events.MANIFEST_PARSED, () => {
       var _hls;
+      qualityRelocks = 0;
       if (((_hls = hls) === null || _hls === void 0 || (_hls = _hls.levels) === null || _hls === void 0 ? void 0 : _hls.length) > 0) {
         const preferred = pickPreferredQualityLevel();
         if (preferred >= 0) {
@@ -2227,13 +2239,13 @@ function setupVideoSource(url, referer, {
       });
     });
     hls.on(Hls.Events.ERROR, (_event, data) => {
-      var _data$frag2, _data$context, _data$response, _data$response2, _data$err, _hls$levels, _data$response3, _data$err2;
+      var _data$frag3, _data$context, _data$response, _data$response2, _data$err, _hls$levels, _data$response3, _data$err2;
       console.warn("[HLS error]", {
         fatal: data === null || data === void 0 ? void 0 : data.fatal,
         type: data === null || data === void 0 ? void 0 : data.type,
         details: data === null || data === void 0 ? void 0 : data.details,
         reason: data === null || data === void 0 ? void 0 : data.reason,
-        url: (data === null || data === void 0 ? void 0 : data.url) || (data === null || data === void 0 || (_data$frag2 = data.frag) === null || _data$frag2 === void 0 ? void 0 : _data$frag2.url) || (data === null || data === void 0 || (_data$context = data.context) === null || _data$context === void 0 ? void 0 : _data$context.url),
+        url: (data === null || data === void 0 ? void 0 : data.url) || (data === null || data === void 0 || (_data$frag3 = data.frag) === null || _data$frag3 === void 0 ? void 0 : _data$frag3.url) || (data === null || data === void 0 || (_data$context = data.context) === null || _data$context === void 0 ? void 0 : _data$context.url),
         responseCode: data === null || data === void 0 || (_data$response = data.response) === null || _data$response === void 0 ? void 0 : _data$response.code,
         responseText: data === null || data === void 0 || (_data$response2 = data.response) === null || _data$response2 === void 0 ? void 0 : _data$response2.text,
         err: (data === null || data === void 0 || (_data$err = data.err) === null || _data$err === void 0 ? void 0 : _data$err.message) || (data === null || data === void 0 ? void 0 : data.err)
@@ -2628,6 +2640,17 @@ function getQualityOptions() {
   return [...byHeight.values()].sort((a, b) => b.height - a.height);
 }
 let preferredQualityHeight = null;
+const QUALITY_RELOCK_LIMIT = 3;
+const QUALITY_RELOCK_MIN_BUFFER = 10;
+let qualityRelocks = 0;
+function bufferedAheadSeconds() {
+  const t = Number(playerVideo.currentTime) || 0;
+  const ranges = playerVideo.buffered;
+  for (let i = 0; i < ranges.length; i++) {
+    if (t >= ranges.start(i) - 0.5 && t <= ranges.end(i)) return ranges.end(i) - t;
+  }
+  return 0;
+}
 function pickPreferredQualityLevel() {
   const options = getQualityOptions();
   if (options.length < 2 || preferredQualityHeight === -1) return -1;
@@ -2692,6 +2715,7 @@ function applyQualityLevel(idx) {
   var _hls$levels$idx;
   if (!hls) return;
   preferredQualityHeight = idx < 0 ? -1 : Number((_hls$levels$idx = hls.levels[idx]) === null || _hls$levels$idx === void 0 ? void 0 : _hls$levels$idx.height) || null;
+  qualityRelocks = 0;
   hls.currentLevel = idx;
   closeQualityMenu({
     restoreFocus: true

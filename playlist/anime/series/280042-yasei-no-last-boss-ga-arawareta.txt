@@ -484,8 +484,39 @@
                                     }
                                 ]
                             }
+                        },
+                        {
+                            "name": "ตอน 23 - Lufas Maphaahl Appeared!",
+                            "image": "https://image.tmdb.org/t/p/original/y7X5XSBRmpdjDywEJRQmlqiEFjE.jpg",
+                            "url": "https://app.akuma-stream.com/watch/d1deb221-a94a-4900-9940-a1a237fb3094",
+                            "resolver": "anime-hdzero",
+                            "referer": "https://ahdzero.com/",
+                            "release_date": "2026-12-12",
+                            "skip": {
+                                "source": "audit",
+                                "segments": [
+                                    {
+                                        "type": "op",
+                                        "start": 129.2,
+                                        "end": 218.6
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "name": "ตอน 24 - And So a New Journey to Defeat the Goddess Begins!",
+                            "image": "https://image.tmdb.org/t/p/original/6A88f7elfvTpecxndmP17rLGtmj.jpg",
+                            "url": "https://app.akuma-stream.com/watch/3539cf6c-4da6-4013-995b-a1e461fe8cd9",
+                            "resolver": "anime-hdzero",
+                            "referer": "https://ahdzero.com/",
+                            "release_date": "2026-12-19",
+                            "skip": {
+                                "source": "audit",
+                                "segments": []
+                            }
                         }
-                    ]
+                    ],
+                    "status": "completed"
                 },
                 {
                     "name": "ซับไทย",
@@ -1020,8 +1051,6 @@
     "updated_at": "2026-12-19T00:00:00.000Z",
     "season_count": 1,
     "completion": {
-        "status": "incomplete",
-        "season": 1,
-        "track": "th"
+        "status": "completed"
     }
 }
